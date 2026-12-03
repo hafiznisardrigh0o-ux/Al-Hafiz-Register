@@ -11,10 +11,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- Google Analytics GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TPCNPWH9BM"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-TPCNPWH9BM');
+ window.dataLayer = window.dataLayer || [];
+ function gtag(){dataLayer.push(arguments);}
+ gtag('js', new Date());
+ gtag('config', 'G-TPCNPWH9BM');
 </script>
 <!-- End Google Analytics GA4 -->
 
@@ -25,156 +25,876 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Al Hafiz Register</title>
 <link rel="manifest" href="manifest.json">
 <style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #0f172a;
-    --muted: #64748b;
-    --primary: #0f766e;
-    --primary-light: #ccfbf1;
-    --accent: #f59e0b;
-    --danger: #ef4444;
-    --success: #10b981;
-    --border: #e2e8f0;
-  }
-  [data-theme="dark"] {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --primary: #14b8a6;
-    --primary-light: #134e4a;
-    --accent: #fbbf24;
-    --danger: #f87171;
-    --success: #34d399;
-    --border: #334155;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 85px; transition: 0.2s; }
+ :root {
+ --bg: #f1f5f9;
+ --card: #ffffff;
+ --text: #0f172a;
+ --muted: #64748b;
+ --primary: #0f766e;
+ --primary-light: #ccfbf1;
+ --accent: #f59e0b;
+ --danger: #ef4444;
+ --success: #10b981;
+ --border: #e2e8f0;
+ }
+ [data-theme="dark"] {
+ --bg: #0f172a;
+ --card: #1e293b;
+ --text: #f8fafc;
+ --muted: #94a3b8;
+ --primary: #14b8a6;
+ --primary-light: #134e4a;
+ --accent: #fbbf24;
+ --danger: #f87171;
+ --success: #34d399;
+ --border: #334155;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+ body { background: var(--bg); color: var(--text); padding-bottom: 85px; transition: 0.2s; }
 
-  /* Header & Ticker */
-  header { background: var(--primary); color: #fff; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-  header h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
-  .controls { display: flex; gap: 6px; align-items: center; }
-  select, button { border: none; border-radius: 6px; padding: 6px 9px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
-  .lang-select { background: rgba(255,255,255,0.2); color: #fff; }
-  .lang-select option { color: #000; }
-  .icon-btn { background: rgba(255,255,255,0.2); color: #fff; font-size: 0.92rem; }
+ /* Beautified Header & Top Controls */
+:root { --slide-duration: 50s; }
+header {
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0d9488 100%);
+  color: #fff;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+header h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.controls {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+select, button {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.lang-select {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(8px);
+}
+.lang-select:hover {
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+.lang-select option { color: #0f172a; background: #ffffff; }
+.icon-btn {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.12));
+  color: #fff;
+  font-size: 0.94rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  min-width: 36px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-btn:hover {
+  transform: translateY(-1.5px);
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+}
+.icon-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+.speed-pill {
+  background: rgba(254, 240, 138, 0.2);
+  color: #fef08a;
+  border: 1px solid rgba(254, 240, 138, 0.45);
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+.speed-pill:hover {
+  background: rgba(254, 240, 138, 0.3);
+  transform: translateY(-1px);
+}
 
-  .ticker { background: var(--card); border-bottom: 1px solid var(--border); padding: 8px 0; overflow: hidden; white-space: nowrap; font-size: 0.96rem; color: var(--primary); font-weight: 700; direction: rtl; }
-  .ticker span { display: inline-block; padding-left: 100%; animation: marquee 36s linear infinite; }
-  .ticker:hover span { animation-play-state: paused; }
-  @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+/* Continuous Arabic Slide: Left Side Corner -> Right Side Corner */
+.ticker {
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.08), var(--card), rgba(15, 118, 110, 0.08));
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.96rem;
+  color: var(--primary);
+  font-weight: 700;
+  direction: ltr !important;
+  position: relative;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.ticker span {
+  position: absolute;
+  left: 0;
+  display: inline-block;
+  direction: rtl;
+  unicode-bidi: isolate;
+  will-change: transform;
+  animation: slideLeftToRight var(--slide-duration, 50s) linear infinite;
+}
+@keyframes slideLeftToRight {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(100vw, 0, 0); }
+}
 
-  /* Tabs */
-  .tabs { display: flex; background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 48px; z-index: 90; overflow-x: auto; }
-  .tab { flex: 1; text-align: center; padding: 10px 6px; font-size: 0.78rem; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; }
-  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+/* 3D Menu / Tab Buttons */
+.tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--header-h, 54px);
+  z-index: 90;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+.tab {
+  flex: 1 0 auto;
+  min-width: 124px;
+  max-width: none;
+  overflow: visible;
+  text-align: center;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+  border: 1px solid var(--border);
+  border-bottom: 4px solid #cbd5e1;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: 0 7px 14px rgba(15, 118, 110, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+.tab:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.14);
+}
+.tab.active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+  border-color: #0f766e;
+  border-bottom: 4px solid #064e3b;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
 
-  /* Sections */
-  .section { display: none; padding: 12px; max-width: 1020px; margin: 0 auto; }
-  .section.active { display: block; }
+ /* Sections */
+ .section { display: none; padding: 12px; max-width: 1020px; margin: 0 auto; }
+ .section.active { display: block; }
 
-  /* Cards & Forms */
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-  .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stat-box { background: var(--bg); padding: 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
-  .stat-val { font-size: 1.02rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
-  .stat-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+ /* Cards & Forms */
+ .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+ .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+ .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+ .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+ .stat-box { background: var(--bg); padding: 10px; border-radius: 8px; text-align: center; border: 1px solid var(--border); }
+ .stat-val { font-size: 1.02rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+ .stat-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 
-  .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: stretch; }
-  input, select.inline-sel { flex: 1; min-width: 95px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.86rem; }
-  input:focus, select.inline-sel:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-danger { background: var(--danger); color: #fff; padding: 4px 8px; font-size: 0.75rem; }
-  .btn-accent { background: var(--accent); color: #000; }
-  .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 5px 8px; font-size: 0.76rem; }
+ .form-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; align-items: stretch; }
+ input, select.inline-sel { flex: 1; min-width: 95px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-size: 0.86rem; }
+ input:focus, select.inline-sel:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+ .btn-primary { background: var(--primary); color: #fff; }
+ .btn-danger { background: var(--danger); color: #fff; padding: 4px 8px; font-size: 0.75rem; }
+ .btn-accent { background: var(--accent); color: #000; }
+ .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); padding: 5px 8px; font-size: 0.76rem; }
 
-  /* Aligned 3-Box Row */
-  .aligned-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }
-  .aligned-box {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 82px;
-  }
-  .aligned-box.highlight-box {
-    border-color: var(--primary);
-    background: var(--primary-light);
-  }
-  .aligned-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
-  .aligned-value { font-size: 1.08rem; font-weight: 800; color: var(--primary); margin-top: 6px; }
-  .aligned-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
+ /* Aligned 3-Box Row */
+ .aligned-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }
+ .aligned-box {
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 10px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ min-height: 82px;
+ }
+ .aligned-box.highlight-box {
+ border-color: var(--primary);
+ background: var(--primary-light);
+ }
+ .aligned-label { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+ .aligned-value { font-size: 1.08rem; font-weight: 800; color: var(--primary); margin-top: 6px; }
+ .aligned-sub { font-size: 0.72rem; color: var(--muted); margin-top: 3px; }
 
-  /* Day Chips */
-  .day-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
-  .day-chip {
-    flex: 1;
-    min-width: 68px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 7px 6px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .day-chip.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-  }
-  .day-chip small { display: block; font-size: 0.68rem; margin-top: 2px; opacity: 0.92; }
+ /* Day Chips */
+ .day-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+ .day-chip {
+ flex: 1;
+ min-width: 68px;
+ background: var(--bg);
+ border: 1px solid var(--border);
+ border-radius: 8px;
+ padding: 7px 6px;
+ text-align: center;
+ cursor: pointer;
+ font-size: 0.76rem;
+ font-weight: 700;
+ color: var(--muted);
+ }
+ .day-chip.active {
+ background: var(--primary);
+ color: #fff;
+ border-color: var(--primary);
+ }
+ .day-chip small { display: block; font-size: 0.68rem; margin-top: 2px; opacity: 0.92; }
 
-  /* Smart Advisor / Alerts */
-  .alert-box { border-left: 4px solid var(--primary); background: var(--bg); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; line-height: 1.5; }
-  .alert-warn { border-left-color: var(--danger); }
-  .alert-good { border-left-color: var(--success); }
-  .alert-tip { border-left-color: var(--accent); }
+ /* Smart Advisor / Alerts */
+ .alert-box { border-left: 4px solid var(--primary); background: var(--bg); padding: 10px 12px; border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; line-height: 1.5; }
+ .alert-warn { border-left-color: var(--danger); }
+ .alert-good { border-left-color: var(--success); }
+ .alert-tip { border-left-color: var(--accent); }
 
-  .auto-summary-banner {
-    background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(16,185,129,0.08));
-    border: 1px solid var(--primary);
-    border-radius: 10px;
-    padding: 12px;
-    margin-bottom: 12px;
-    font-size: 0.88rem;
-    line-height: 1.55;
-  }
+ .auto-summary-banner {
+ background: linear-gradient(135deg, rgba(15,118,110,0.12), rgba(16,185,129,0.08));
+ border: 1px solid var(--primary);
+ border-radius: 10px;
+ padding: 12px;
+ margin-bottom: 12px;
+ font-size: 0.88rem;
+ line-height: 1.55;
+ }
 
-  /* Horizontal Matrix Table */
-  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 680px; }
-  th, td { border: 1px solid var(--border); padding: 6px 4px; text-align: center; }
-  th { background: var(--primary); color: #fff; font-weight: 600; position: sticky; top: 0; }
-  td.sticky-col, th.sticky-col { position: sticky; left: 0; z-index: 10; background: var(--card); text-align: left; padding-left: 8px; min-width: 118px; font-weight: 600; }
-  th.sticky-col { background: var(--primary); z-index: 11; }
-  .cell-in { width: 44px; padding: 5px 2px; text-align: center; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.82rem; }
-  .cell-in:focus { outline: 2px solid var(--primary); background: var(--card); }
-  .sub-th { font-size: 0.7rem; background: var(--primary-light); color: var(--text); }
+ /* Horizontal Matrix Table */
+ .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+ table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 680px; }
+ th, td { border: 1px solid var(--border); padding: 6px 4px; text-align: center; }
+ th { background: var(--primary); color: #fff; font-weight: 600; position: sticky; top: 0; }
+ td.sticky-col, th.sticky-col { position: sticky; left: 0; z-index: 10; background: var(--card); text-align: left; padding-left: 8px; min-width: 118px; font-weight: 600; }
+ th.sticky-col { background: var(--primary); z-index: 11; }
+ .cell-in { width: 44px; padding: 5px 2px; text-align: center; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); font-size: 0.82rem; }
+ .cell-in:focus { outline: 2px solid var(--primary); background: var(--card); }
+ .sub-th { font-size: 0.7rem; background: var(--primary-light); color: var(--text); }
 
-  /* Expense & History List */
-  .exp-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; gap: 8px; }
-  .exp-item:last-child { border-bottom: none; }
-  .badge-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: var(--primary-light); color: var(--primary); margin-left: 4px; }
-  .mode-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: rgba(245,158,11,0.18); color: var(--accent); margin-left: 4px; }
+ /* Expense & History List */
+ .exp-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; gap: 8px; }
+ .exp-item:last-child { border-bottom: none; }
+ .badge-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: var(--primary-light); color: var(--primary); margin-left: 4px; }
+ .mode-pill { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 0.7rem; font-weight: 700; background: rgba(245,158,11,0.18); color: var(--accent); margin-left: 4px; }
 
-  /* Progress Bar for Bank Goal */
-  .progress-wrap { background: var(--border); border-radius: 99px; height: 14px; overflow: hidden; margin: 10px 0; }
-  .progress-bar { height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease; }
-  .goal-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-top: 6px; }
+ /* Progress Bar for Bank Goal */
+ .progress-wrap { background: var(--border); border-radius: 99px; height: 14px; overflow: hidden; margin: 10px 0; }
+ .progress-bar { height: 100%; background: var(--success); width: 0%; transition: width 0.3s ease; }
+ .goal-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; margin-top: 6px; }
 
-  @media (max-width: 640px) {
-    .aligned-row { grid-template-columns: 1fr; }
-  }
+ @media (max-width: 640px) {
+ .aligned-row { grid-template-columns: 1fr; }
+ }
+
+.btn-primary, .btn-accent, .btn-outline {
+  border-bottom-width: 3px !important;
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.btn-primary:hover, .btn-accent:hover, .btn-outline:hover {
+  transform: translateY(-1.5px);
+}
+.btn-primary:active, .btn-accent:active, .btn-outline:active {
+  transform: translateY(1.5px);
+  border-bottom-width: 1px !important;
+}
+
+
+.pause-pill {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+.pause-pill:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+.ticker.paused span {
+  animation-play-state: paused !important;
+}
+.quick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.toast-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, #064e3b, #0f766e);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 300;
+}
+.toast-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+.card {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-bottom: 4px solid rgba(15, 118, 110, 0.22);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+.aligned-box, .stat-box {
+  border-radius: 12px;
+  border-bottom: 3px solid #cbd5e1;
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.aligned-box:hover, .stat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-bottom: 4px solid #064e3b;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+  min-width: 680px;
+}
+th, td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 5px;
+  text-align: center;
+}
+th {
+  background: linear-gradient(180deg, #14b8a6 0%, #0f766e 100%);
+  color: #fff;
+  font-weight: 800;
+  position: sticky;
+  top: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+tbody tr:nth-child(even) td {
+  background: rgba(15, 118, 110, 0.025);
+}
+tbody tr:hover td {
+  background: rgba(20, 184, 166, 0.09);
+}
+td.sticky-col, th.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: var(--card);
+  text-align: left;
+  padding-left: 10px;
+  min-width: 124px;
+  font-weight: 700;
+  box-shadow: 3px 0 8px rgba(15, 23, 42, 0.08);
+}
+th.sticky-col {
+  background: linear-gradient(180deg, #0f766e 0%, #064e3b 100%);
+  z-index: 11;
+}
+.cell-in {
+  width: 46px;
+  padding: 6px 3px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid #cbd5e1;
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+.cell-in:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+.assistant-hero {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.14), rgba(20, 184, 166, 0.12));
+  border: 1px solid var(--primary);
+  border-bottom: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+}
+
+
+.card {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 118, 110, 0.22);
+  border-bottom: 5px solid rgba(6, 78, 59, 0.35);
+  background: linear-gradient(180deg, var(--card) 0%, rgba(241, 245, 249, 0.55) 100%);
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.11),
+    0 3px 8px rgba(15, 118, 110, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.85);
+}
+[data-theme="dark"] .card {
+  background: linear-gradient(180deg, #1e293b 0%, #162032 100%);
+  border-color: rgba(45, 212, 191, 0.22);
+  border-bottom-color: #090d16;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  border-bottom: 6px solid #064e3b;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow:
+    0 16px 32px rgba(15, 23, 42, 0.16),
+    0 6px 14px rgba(15, 118, 110, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.83rem;
+  min-width: 680px;
+}
+th {
+  background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 52%, #065f46 100%);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.25px;
+  position: sticky;
+  top: 0;
+  padding: 8px 6px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 2px solid #064e3b;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 6px rgba(6, 78, 59, 0.2);
+}
+tr.sub-th th {
+  background: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%);
+  color: #064e3b;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  font-size: 0.73rem;
+  font-weight: 900;
+  border-bottom: 2px solid #0f766e;
+}
+[data-theme="dark"] tr.sub-th th {
+  background: linear-gradient(180deg, #115e59 0%, #0f766e 100%);
+  color: #f0fdfa;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+td {
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 5px;
+  text-align: center;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+tbody tr:nth-child(even) td {
+  background: rgba(15, 118, 110, 0.035);
+}
+tbody tr:hover td {
+  background: rgba(20, 184, 166, 0.12);
+}
+td.sticky-col, th.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 12;
+  text-align: left;
+  padding-left: 11px;
+  min-width: 128px;
+  font-weight: 800;
+  box-shadow: 4px 0 10px rgba(15, 23, 42, 0.14);
+}
+td.sticky-col {
+  background: linear-gradient(90deg, var(--card) 90%, rgba(241, 245, 249, 0.95) 100%);
+}
+[data-theme="dark"] td.sticky-col {
+  background: linear-gradient(90deg, #1e293b 90%, #172033 100%);
+}
+th.sticky-col {
+  background: linear-gradient(180deg, #14b8a6 0%, #0f766e 55%, #064e3b 100%);
+  z-index: 14;
+}
+.cell-in {
+  width: 48px;
+  padding: 6px 3px;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-bottom: 3px solid #94a3b8;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  font-size: 0.83rem;
+  font-weight: 800;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+[data-theme="dark"] .cell-in {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-color: #475569;
+  border-bottom-color: #0f172a;
+}
+.cell-in:hover {
+  transform: translateY(-1px);
+  border-color: #0d9488;
+}
+.cell-in:focus {
+  outline: none;
+  transform: translateY(-1.5px);
+  border-color: #0f766e;
+  border-bottom-color: #0f766e;
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25), 0 0 0 3px rgba(20, 184, 166, 0.28);
+}
+.aligned-box, .stat-box {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-bottom: 4px solid #cbd5e1;
+  background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+.aligned-box.highlight-box {
+  border-color: #0d9488;
+  border-bottom: 4px solid #065f46;
+  background: linear-gradient(180deg, rgba(204, 251, 241, 0.75) 0%, rgba(153, 246, 228, 0.45) 100%);
+}
+[data-theme="dark"] .aligned-box.highlight-box {
+  background: linear-gradient(180deg, rgba(19, 78, 74, 0.75) 0%, rgba(15, 118, 110, 0.35) 100%);
+}
+
+
+#expenses .day-strip {
+  gap: 8px;
+  padding: 4px 2px 8px;
+}
+#expenses .day-chip {
+  position: relative;
+  flex: 1;
+  min-width: 72px;
+  border-radius: 12px;
+  padding: 9px 7px;
+  border: 1px solid rgba(15, 118, 110, 0.24);
+  border-bottom: 4px solid #cbd5e1;
+  background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+}
+[data-theme="dark"] #expenses .day-chip {
+  background: linear-gradient(180deg, #1e293b 0%, #162032 100%);
+  border-color: rgba(45, 212, 191, 0.22);
+  border-bottom-color: #090d16;
+}
+#expenses .day-chip:hover {
+  transform: translateY(-2px);
+  border-color: #0d9488;
+}
+#expenses .day-chip.active {
+  color: #ffffff;
+  background: linear-gradient(180deg, #2dd4bf 0%, #0f766e 55%, #065f46 100%);
+  border-color: #0f766e;
+  border-bottom: 4px solid #064e3b;
+  box-shadow: 0 8px 16px rgba(15, 118, 110, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+#expenses input, #expenses select.inline-sel {
+  border: 1px solid #cbd5e1;
+  border-bottom: 3px solid #94a3b8;
+  border-radius: 10px;
+  padding: 9px 11px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  font-weight: 700;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+[data-theme="dark"] #expenses input, [data-theme="dark"] #expenses select.inline-sel {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  color: #f8fafc;
+  border-color: #475569;
+  border-bottom-color: #0f172a;
+}
+#expenses input:focus, #expenses select.inline-sel:focus {
+  outline: none;
+  transform: translateY(-1.5px);
+  border-color: #0f766e;
+  border-bottom-color: #0f766e;
+  box-shadow: 0 5px 12px rgba(15, 118, 110, 0.24), 0 0 0 3px rgba(20, 184, 166, 0.25);
+}
+#expenses .exp-item {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-bottom: 3px solid rgba(15, 118, 110, 0.22);
+  background: linear-gradient(180deg, var(--card) 0%, var(--bg) 100%);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+[data-theme="dark"] #expenses .exp-item {
+  background: linear-gradient(180deg, #1e293b 0%, #162032 100%);
+  border-bottom-color: #090d16;
+}
+#expenses .exp-item:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.12);
+}
+
+
+/* Enhanced 3D Craft for Home & Exp (#expenses) and Right-Side Pages (#summary, #coach, #assistant) */
+#expenses .card-title,
+#summary .card-title,
+#coach .card-title,
+#assistant .card-title {
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(15, 118, 110, 0.22);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+[data-theme="dark"] #expenses .card-title,
+[data-theme="dark"] #summary .card-title,
+[data-theme="dark"] #coach .card-title,
+[data-theme="dark"] #assistant .card-title {
+  text-shadow: none;
+  border-bottom-color: rgba(45, 212, 191, 0.2);
+}
+
+#expenses .card,
+#summary .card,
+#coach .card,
+#assistant .card {
+  border-radius: 17px;
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  border-bottom: 6px solid rgba(6, 78, 59, 0.42);
+  background: linear-gradient(180deg, var(--card) 0%, rgba(240, 253, 250, 0.45) 100%);
+  box-shadow:
+    0 14px 30px rgba(15, 23, 42, 0.13),
+    0 4px 10px rgba(15, 118, 110, 0.1),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+[data-theme="dark"] #expenses .card,
+[data-theme="dark"] #summary .card,
+[data-theme="dark"] #coach .card,
+[data-theme="dark"] #assistant .card {
+  background: linear-gradient(180deg, #1e293b 0%, #131c2e 100%);
+  border-color: rgba(45, 212, 191, 0.25);
+  border-bottom-color: #070b14;
+  box-shadow:
+    0 16px 32px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+#expenses .aligned-box, #expenses .stat-box,
+#summary .aligned-box, #summary .stat-box,
+#coach .aligned-box, #coach .stat-box,
+#assistant .aligned-box, #assistant .stat-box {
+  border-radius: 14px;
+  border: 1px solid rgba(15, 118, 110, 0.2);
+  border-bottom: 4px solid #94a3b8;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.1),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+[data-theme="dark"] #expenses .aligned-box, [data-theme="dark"] #expenses .stat-box,
+[data-theme="dark"] #summary .aligned-box, [data-theme="dark"] #summary .stat-box,
+[data-theme="dark"] #coach .aligned-box, [data-theme="dark"] #coach .stat-box,
+[data-theme="dark"] #assistant .aligned-box, [data-theme="dark"] #assistant .stat-box {
+  background: linear-gradient(180deg, #263349 0%, #192336 100%);
+  border-color: #334155;
+  border-bottom-color: #0b1120;
+  box-shadow:
+    0 10px 20px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+#expenses .aligned-box:hover,
+#summary .aligned-box:hover,
+#coach .aligned-box:hover,
+#assistant .aligned-box:hover {
+  transform: translateY(-2.5px);
+  border-color: #0d9488;
+  box-shadow:
+    0 12px 24px rgba(15, 118, 110, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+#expenses .aligned-box.highlight-box,
+#summary .aligned-box.highlight-box,
+#coach .aligned-box.highlight-box,
+#assistant .aligned-box.highlight-box {
+  border-color: #0d9488;
+  border-bottom: 4px solid #065f46;
+  background: linear-gradient(180deg, #ccfbf1 0%, #99f6e4 100%);
+  box-shadow:
+    0 10px 22px rgba(15, 118, 110, 0.22),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme="dark"] #expenses .aligned-box.highlight-box,
+[data-theme="dark"] #summary .aligned-box.highlight-box,
+[data-theme="dark"] #coach .aligned-box.highlight-box,
+[data-theme="dark"] #assistant .aligned-box.highlight-box {
+  background: linear-gradient(180deg, #115e59 0%, #0f766e 100%);
+  border-color: #2dd4bf;
+  border-bottom-color: #042f2e;
+}
+
+#expenses .alert-box,
+#coach .alert-box,
+#coach .auto-summary-banner,
+#assistant .alert-box,
+#assistant .assistant-hero {
+  border-radius: 14px;
+  border-bottom: 3px solid rgba(15, 118, 110, 0.25);
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+#summary .progress-wrap {
+  height: 18px;
+  border-radius: 999px;
+  padding: 2px;
+  background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 100%);
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.22);
+}
+[data-theme="dark"] #summary .progress-wrap {
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+#summary .progress-bar {
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+#summary .goal-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border-bottom: 3px solid rgba(15, 23, 42, 0.22);
+  box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+
+/* Regal Visual Polish Across Pages (v12) */
+#summary .card:nth-of-type(3) {
+  border: 2px solid #0d9488;
+  border-bottom: 6px solid #064e3b;
+  background: linear-gradient(165deg, rgba(204, 251, 241, 0.55) 0%, var(--card) 42%, rgba(254, 243, 199, 0.35) 100%);
+  box-shadow:
+    0 18px 34px rgba(15, 118, 110, 0.18),
+    0 6px 14px rgba(245, 158, 11, 0.12),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+[data-theme="dark"] #summary .card:nth-of-type(3) {
+  background: linear-gradient(165deg, rgba(19, 78, 74, 0.65) 0%, #172236 48%, rgba(120, 53, 15, 0.25) 100%);
+  border-color: #2dd4bf;
+  border-bottom-color: #042f2e;
+}
+.goal-pct-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #064e3b;
+  background: linear-gradient(180deg, #99f6e4 0%, #5eead4 100%);
+  border: 1px solid rgba(15, 118, 110, 0.35);
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.18);
+}
+[data-theme="dark"] .goal-pct-pill {
+  color: #ecfdf5;
+  background: linear-gradient(180deg, #0f766e 0%, #115e59 100%);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+#expenses .badge-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border-bottom: 2px solid rgba(15, 118, 110, 0.25);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+}
+#expenses .mode-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(254, 243, 199, 0.9) 0%, rgba(253, 230, 138, 0.65) 100%);
+  color: #92400e;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-bottom: 2px solid rgba(180, 83, 9, 0.3);
+  box-shadow: 0 2px 5px rgba(245, 158, 11, 0.14);
+}
+[data-theme="dark"] #expenses .mode-pill {
+  background: linear-gradient(180deg, rgba(146, 64, 14, 0.65) 0%, rgba(120, 53, 15, 0.55) 100%);
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.35);
+}
+#coach .auto-summary-banner,
+#assistant .assistant-hero {
+  border-left: 5px solid #0d9488;
+}
+#coach .alert-good,
+#assistant .alert-good {
+  border-left: 5px solid #10b981;
+}
+#coach .alert-warn,
+#assistant .alert-warn {
+  border-left: 5px solid #ef4444;
+}
+#coach .alert-tip,
+#assistant .alert-tip {
+  border-left: 5px solid #f59e0b;
+}
+
 </style>
 </head>
 <body>
@@ -185,1231 +905,1540 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <header>
-  <h1 id="appTitle">Al Hafiz Register <small style="font-size:0.68rem;opacity:0.9;">V10 · V 0.01</small></h1>
-  <div class="controls">
-    <select id="langSelect" class="lang-select" onchange="changeLang()">
-      <option value="en">English</option>
-      <option value="ur">اردو</option>
-      <option value="sd">سنڌي</option>
-    </select>
-    <button class="icon-btn" onclick="window.print()" title="Print / Save PDF">🖨️</button>
-    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">🌙</button>
-  </div>
+ <h1 id="appTitle">Al Hafiz Register <small style="font-size:0.68rem;opacity:0.9;">V12 · V 0.01</small></h1>
+ <div class="controls">
+<select id="langSelect" class="lang-select" onchange="changeLang()" title="Language">
+<option value="en">🌐 English</option>
+<option value="ur">🌐 اردو</option>
+<option value="sd">🌐 سنڌي</option>
+</select>
+
+
+<button type="button" class="icon-btn" onclick="window.print()" title="Print / Save PDF">🖨️</button>
+<button type="button" class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Theme">🌙</button>
+</div></div>
 </header>
 
 <div class="ticker">
-  <span id="tickerText" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ</span>
+ <span id="tickerText" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ</span>
 </div>
 
 <div class="tabs">
-  <div class="tab active" onclick="switchTab('coach', this)" id="tabCoach">Smart Coach</div>
-  <div class="tab" onclick="switchTab('backmilk', this)" id="tabBack">Back Dudh</div>
-  <div class="tab" onclick="switchTab('supply', this)" id="tabCust">Customers</div>
-  <div class="tab" onclick="switchTab('expenses', this)" id="tabExp">Home & Exp</div>
-  <div class="tab" onclick="switchTab('summary', this)" id="tabSum">Results & Bank</div>
+ <div class="tab active" onclick="switchTab('backmilk', this)" id="tabBack">Back Dudh</div>
+ <div class="tab" onclick="switchTab('supply', this)" id="tabCust">Customers</div>
+ <div class="tab" onclick="switchTab('expenses', this)" id="tabExp">Home & Exp</div>
+ <div class="tab" onclick="switchTab('summary', this)" id="tabSum">Results & Bank</div>
+ <div class="tab" onclick="switchTab('coach', this)" id="tabCoach">Smart Coach</div>
+ <div class="tab" onclick="switchTab('assistant', this)" id="tabAssistant">💼 Assistant</div>
 </div>
 
 <!-- SMART COACH & AUTO ENGINE TAB -->
-<div id="coach" class="section active">
-  <div class="auto-summary-banner" id="autoRateReport"></div>
+<div id="coach" class="section">
+ <div class="auto-summary-banner" id="autoRateReport"></div>
 
-  <div class="aligned-row" style="margin-bottom: 12px;">
-    <div class="aligned-box">
-      <div class="aligned-label" id="lblAutoAvgBuy">Auto Avg Buy Rate</div>
-      <div class="aligned-value" id="autoAvgBuy" style="color: var(--danger);">Rs 0/L</div>
-      <div class="aligned-sub" id="subBuyCount">Back Dudh Weighted Avg</div>
-    </div>
-    <div class="aligned-box">
-      <div class="aligned-label" id="lblAutoAvgSell">Auto Avg Sell Rate</div>
-      <div class="aligned-value" id="autoAvgSell" style="color: var(--success);">Rs 0/L</div>
-      <div class="aligned-sub" id="subSellCount">Customer Weighted Avg</div>
-    </div>
-    <div class="aligned-box highlight-box">
-      <div class="aligned-label" id="lblAutoSpread">Auto Net Spread / L</div>
-      <div class="aligned-value" id="autoSpread">Rs 0/L</div>
-      <div class="aligned-sub" id="subSpreadHint">Sell Avg − Buy Avg</div>
-    </div>
-  </div>
+ <div class="aligned-row" style="margin-bottom: 12px;">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblAutoAvgBuy">Auto Avg Buy Rate</div>
+ <div class="aligned-value" id="autoAvgBuy" style="color: var(--danger);">Rs 0/L</div>
+ <div class="aligned-sub" id="subBuyCount">Back Dudh Weighted Avg</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblAutoAvgSell">Auto Avg Sell Rate</div>
+ <div class="aligned-value" id="autoAvgSell" style="color: var(--success);">Rs 0/L</div>
+ <div class="aligned-sub" id="subSellCount">Customer Weighted Avg</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label" id="lblAutoSpread">Auto Net Spread / L</div>
+ <div class="aligned-value" id="autoSpread">Rs 0/L</div>
+ <div class="aligned-sub" id="subSpreadHint">Sell Avg − Buy Avg</div>
+ </div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secCoachRules">Smart Coach Auto-Detection & Action Alerts</div>
-    <div id="coachAlerts"></div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secCoachRules">Smart Coach Auto-Detection & Action Alerts</div>
+ <div id="coachAlerts"></div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secFormulaBox">Auto Target Simulator (Based on Actual Entries)</div>
-    <div class="aligned-row">
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblCurMargin">Actual Margin / L</div>
-        <div class="aligned-value" id="simAvgMargin">Rs 0/L</div>
-        <div class="aligned-sub">Live rate spread</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblLiters50k">Liters Needed (50k Save)</div>
-        <div class="aligned-value" id="simLiters50k">0 L</div>
-        <div class="aligned-sub">Weekly milk volume</div>
-      </div>
-      <div class="aligned-box highlight-box">
-        <div class="aligned-label" id="lblLiters100k">Liters Needed (100k Save)</div>
-        <div class="aligned-value" id="simLiters100k">0 L</div>
-        <div class="aligned-sub">Weekly milk volume</div>
-      </div>
-    </div>
-    <div style="margin-top:10px; font-size:0.82rem; color:var(--muted);" id="simNote"></div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secFormulaBox">Auto Target Simulator (Based on Actual Entries)</div>
+ <div class="aligned-row">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblCurMargin">Actual Margin / L</div>
+ <div class="aligned-value" id="simAvgMargin">Rs 0/L</div>
+ <div class="aligned-sub">Live rate spread</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblLiters50k">Liters Needed (50k Save)</div>
+ <div class="aligned-value" id="simLiters50k">0 L</div>
+ <div class="aligned-sub">Weekly milk volume</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label" id="lblLiters100k">Liters Needed (100k Save)</div>
+ <div class="aligned-value" id="simLiters100k">0 L</div>
+ <div class="aligned-sub">Weekly milk volume</div>
+ </div>
+ </div>
+ <div style="margin-top:10px; font-size:0.82rem; color:var(--muted);" id="simNote"></div>
+ </div>
+ <div class="card" style="border: 2px solid var(--success);">
+ <div class="card-title">🏦 Weekly Rs 50,000 Bank Deposit Money Manager (Daily Spend Limit)</div>
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Gross Milk Margin (Sales − Cost)</div>
+ <div class="aligned-value" id="mmGrossMargin" style="color: var(--primary);">Rs 0</div>
+ <div class="aligned-sub">Weekly kamai before expenses</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Safe Weekly Spend Budget (Ghar + Biz)</div>
+ <div class="aligned-value" id="mmSafeWeeklySpend" style="color: var(--success);">Rs 0</div>
+ <div class="aligned-sub">Gross Margin − Rs 50,000 Bank Goal</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Max Daily Spend Limit (Ghar + Biz)</div>
+ <div class="aligned-value" id="mmSafeDailySpend" style="color: var(--accent);">Rs 0/day</div>
+ <div class="aligned-sub" id="mmDailyRemaining">Remaining today: Rs 0</div>
+ </div>
+ </div>
+ <div id="mmActionAdvice" class="alert-box alert-good" style="margin-bottom: 0;"></div>
+ </div>
+</div>
+
+
+
+<!-- DEDICATED LIVE MONEY ASSISTANT TAB -->
+<div id="assistant" class="section">
+ <div class="assistant-hero" id="asstLiveHeadline"></div>
+
+ <div class="aligned-row" style="margin-bottom: 12px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Aaj / Selected Day Milk Margin</div>
+ <div class="aligned-value" id="asstTodayMargin" style="color: var(--primary);">Rs 0</div>
+ <div class="aligned-sub" id="asstTodayMilkSub">Day milk sales − cost</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Rozana Target Pace (50k/Wk)</div>
+ <div class="aligned-value" id="asstDailyTargetPace" style="color: var(--success);">Rs 0/day</div>
+ <div class="aligned-sub">50,000 bank goal daily share</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Aaj Ki Kharch / Extra Limit</div>
+ <div class="aligned-value" id="asstTodayAllowance" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="asstTodayAllowanceSub">Live guidance</div>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">🤖 Live Karobari Money Assistant (Kamai Kam vs Zyada Guidance)</div>
+ <div id="asstGuidanceList"></div>
+ </div>
+
+ <div class="card" style="padding: 8px;">
+ <div class="card-title" style="padding: 4px 6px 0;">📊 7-Day Live Earning vs Daily 50k Target Breakdown</div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th>Day</th>
+ <th>Day Milk Margin</th>
+ <th>50k Daily Share</th>
+ <th>Today Kharcha</th>
+ <th>Assistant Guidance</th>
+ </tr>
+ </thead>
+ <tbody id="asstDayTableBody"></tbody>
+ </table>
+ </div>
+ </div>
 </div>
 
 <!-- BACK MILK (PURCHASE / COLLECTION) TAB -->
-<div id="backmilk" class="section">
-  <div class="card">
-    <form class="form-row" style="margin-bottom: 8px;" onsubmit="event.preventDefault(); addParty('suppliers');">
-      <input type="text" id="supName" placeholder="Supplier / Goth Name" enterkeyhint="next" autocomplete="off">
-      <input type="number" id="supRate" placeholder="Buy Rate (e.g. 120, 130, 110)" value="120" enterkeyhint="done" inputmode="decimal">
-      <button type="submit" class="btn-primary" id="btnAddSup">+ Add</button>
-      <button type="button" class="btn-accent" onclick="saveAndResetWeek()" id="btnNewWeek1">Close & New Week</button>
-    </form>
-    <div class="form-row" style="margin-bottom: 0;">
-      <input type="text" id="supSearch" placeholder="🔍 Search supplier or rate..." oninput="renderMatrix('suppliers', 'supBody', 'var(--danger)')" autocomplete="off">
-      <button type="button" class="btn-outline" onclick="clearZeros('suppliers')" id="btnClrSup">Clear Zeros</button>
-    </div>
-  </div>
+<div id="backmilk" class="section active">
+ <div class="card">
+ <form class="form-row" style="margin-bottom: 8px;" onsubmit="event.preventDefault(); addParty('suppliers');">
+ <input type="text" id="supName" placeholder="Supplier / Goth Name" enterkeyhint="next" autocomplete="off">
+ <input type="number" id="supRate" placeholder="Buy Rate (e.g. 120, 130, 110)" value="120" enterkeyhint="done" inputmode="decimal">
+ <button type="submit" class="btn-primary" id="btnAddSup">+ Add</button>
+ <button type="button" class="btn-outline" onclick="save(); showToast('Saved locally & synced!'); if(typeof pushToCloud==='function') pushToCloud();" id="btnQuickSave1">💾 Save</button>
+ <button type="button" class="btn-accent" onclick="saveAndResetWeek()" id="btnNewWeek1">Close & New Week</button>
+ </form>
+ <div class="form-row" style="margin-bottom: 0;">
+ <input type="text" id="supSearch" placeholder="🔍 Search supplier or rate..." oninput="renderMatrix('suppliers', 'supBody', 'var(--danger)')" autocomplete="off">
+ <button type="button" class="btn-outline" onclick="clearZeros('suppliers')" id="btnClrSup">Clear Zeros</button>
+ </div>
+ </div>
 
-  <div class="card" style="padding: 6px;">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2" class="sticky-col" id="thSup">Back Dudh (In)</th>
-            <th colspan="2">Thu</th><th colspan="2">Fri</th><th colspan="2">Sat</th>
-            <th colspan="2">Sun</th><th colspan="2">Mon</th><th colspan="2">Tue</th><th colspan="2">Wed</th>
-            <th rowspan="2" class="thQty">Qty</th>
-            <th rowspan="2" class="thAmt">Cost</th>
-            <th rowspan="2">Del</th>
-          </tr>
-          <tr class="sub-th">
-            <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
-            <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
-          </tr>
-        </thead>
-        <tbody id="supBody"></tbody>
-      </table>
-    </div>
-  </div>
+ <div class="card" style="padding: 6px;">
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th rowspan="2" class="sticky-col" id="thSup">Back Dudh (In)</th>
+ <th colspan="2">Thu</th><th colspan="2">Fri</th><th colspan="2">Sat</th>
+ <th colspan="2">Sun</th><th colspan="2">Mon</th><th colspan="2">Tue</th><th colspan="2">Wed</th>
+ <th rowspan="2" class="thQty">Qty</th>
+ <th rowspan="2" class="thAmt">Cost</th>
+ <th rowspan="2">Del</th>
+ </tr>
+ <tr class="sub-th">
+ <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
+ <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
+ </tr>
+ </thead>
+ <tbody id="supBody"></tbody>
+ </table>
+ </div>
+ </div>
 </div>
 
 <!-- CUSTOMERS (SUPPLY / SALES) TAB -->
 <div id="supply" class="section">
-  <div class="card">
-    <form class="form-row" style="margin-bottom: 8px;" onsubmit="event.preventDefault(); addParty('customers');">
-      <input type="text" id="custName" placeholder="Customer Name" enterkeyhint="next" autocomplete="off">
-      <input type="number" id="custRate" placeholder="Sell Rate (e.g. 160, 180, 220)" value="160" enterkeyhint="done" inputmode="decimal">
-      <button type="submit" class="btn-primary" id="btnAddCust">+ Add</button>
-      <button type="button" class="btn-accent" onclick="saveAndResetWeek()" id="btnNewWeek2">Close & New Week</button>
-    </form>
-    <div class="form-row" style="margin-bottom: 0;">
-      <input type="text" id="custSearch" placeholder="🔍 Search customer or rate..." oninput="renderMatrix('customers', 'custBody', 'var(--success)')" autocomplete="off">
-      <button type="button" class="btn-outline" onclick="clearZeros('customers')" id="btnClrCust">Clear Zeros</button>
-    </div>
-  </div>
+ <div class="card">
+ <form class="form-row" style="margin-bottom: 8px;" onsubmit="event.preventDefault(); addParty('customers');">
+ <input type="text" id="custName" placeholder="Customer Name" enterkeyhint="next" autocomplete="off">
+ <input type="number" id="custRate" placeholder="Sell Rate (e.g. 160, 180, 220)" value="160" enterkeyhint="done" inputmode="decimal">
+ <button type="submit" class="btn-primary" id="btnAddCust">+ Add</button>
+ <button type="button" class="btn-outline" onclick="save(); showToast('Saved locally & synced!'); if(typeof pushToCloud==='function') pushToCloud();" id="btnQuickSave2">💾 Save</button>
+ <button type="button" class="btn-accent" onclick="saveAndResetWeek()" id="btnNewWeek2">Close & New Week</button>
+ </form>
+ <div class="form-row" style="margin-bottom: 0;">
+ <input type="text" id="custSearch" placeholder="🔍 Search customer or rate..." oninput="renderMatrix('customers', 'custBody', 'var(--success)')" autocomplete="off">
+ <button type="button" class="btn-outline" onclick="clearZeros('customers')" id="btnClrCust">Clear Zeros</button>
+ </div>
+ </div>
 
-  <div class="card" style="padding: 6px;">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th rowspan="2" class="sticky-col" id="thCust">Customer (Out)</th>
-            <th colspan="2">Thu</th><th colspan="2">Fri</th><th colspan="2">Sat</th>
-            <th colspan="2">Sun</th><th colspan="2">Mon</th><th colspan="2">Tue</th><th colspan="2">Wed</th>
-            <th rowspan="2" class="thQty">Qty</th>
-            <th rowspan="2" class="thAmt">Bill</th>
-            <th rowspan="2">Del</th>
-          </tr>
-          <tr class="sub-th">
-            <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
-            <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
-          </tr>
-        </thead>
-        <tbody id="custBody"></tbody>
-      </table>
-    </div>
-  </div>
+ <div class="card" style="padding: 6px;">
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th rowspan="2" class="sticky-col" id="thCust">Customer (Out)</th>
+ <th colspan="2">Thu</th><th colspan="2">Fri</th><th colspan="2">Sat</th>
+ <th colspan="2">Sun</th><th colspan="2">Mon</th><th colspan="2">Tue</th><th colspan="2">Wed</th>
+ <th rowspan="2" class="thQty">Qty</th>
+ <th rowspan="2" class="thAmt">Bill</th>
+ <th rowspan="2">Del</th>
+ </tr>
+ <tr class="sub-th">
+ <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
+ <th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th><th>M</th><th>E</th>
+ </tr>
+ </thead>
+ <tbody id="custBody"></tbody>
+ </table>
+ </div>
+ </div>
 </div>
 
 <!-- EXPENSES & HOME BUDGET TAB -->
 <div id="expenses" class="section">
-  <div class="card">
-    <div class="card-title" id="secBudgetSet">Auto Daily & Weekly Expense Alignment (Ghar + Biz)</div>
-    <div class="day-strip" id="daySelector"></div>
+ <div class="card">
+ <div class="card-title" id="secBudgetSet">Auto Daily & Weekly Expense Alignment (Ghar + Biz)</div>
+ <div class="day-strip" id="daySelector"></div>
 
-    <!-- Three Aligned Boxes -->
-    <div class="aligned-row" style="margin-bottom: 10px;">
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblSelectedDayTotal">Selected Day Ghar Kharcha</div>
-        <div class="aligned-value" id="valSelectedDayGhar" style="color: var(--accent);">Rs 0</div>
-        <div class="aligned-sub" id="subSelectedDayInfo">Thu • 0 entries</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblWeeklyGharAuto">Weekly Ghar Kharcha (Auto)</div>
-        <div class="aligned-value" id="valWeeklyGharAuto" style="color: var(--accent);">Rs 0</div>
-        <div class="aligned-sub" id="subWeeklyGharHint">Sum of Thu–Wed Ghar entries</div>
-      </div>
-      <div class="aligned-box highlight-box">
-        <div class="aligned-label" id="lblWeeklyBizAuto">Weekly Biz Expense (Auto)</div>
-        <div class="aligned-value" id="valWeeklyBizAuto" style="color: var(--danger);">Rs 0</div>
-        <div class="aligned-sub" id="subWeeklyBizHint">Fuel, Ice, Shop & Biz items</div>
-      </div>
-    </div>
+ <!-- Three Aligned Boxes -->
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblSelectedDayTotal">Selected Day Ghar Kharcha</div>
+ <div class="aligned-value" id="valSelectedDayGhar" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="subSelectedDayInfo">Thu • 0 entries</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblWeeklyGharAuto">Weekly Ghar Kharcha (Auto)</div>
+ <div class="aligned-value" id="valWeeklyGharAuto" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="subWeeklyGharHint">Sum of Thu–Wed Ghar entries</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label" id="lblWeeklyBizAuto">Weekly Biz Expense (Auto)</div>
+ <div class="aligned-value" id="valWeeklyBizAuto" style="color: var(--danger);">Rs 0</div>
+ <div class="aligned-sub" id="subWeeklyBizHint">Fuel, Ice, Shop & Biz items</div>
+ </div>
+ </div>
 
-    <div class="grid-2">
-      <div>
-        <label class="stat-lbl" id="lblMinSaveInput">Min Bank Target (Rs)</label>
-        <input type="number" id="minTarget" value="50000" onchange="updateTargets()" enterkeyhint="next" inputmode="numeric" style="width:100%; margin-top:4px;">
-      </div>
-      <div>
-        <label class="stat-lbl" id="lblMaxSaveInput">Max Bank Target (Rs)</label>
-        <input type="number" id="maxTarget" value="100000" onchange="updateTargets()" enterkeyhint="done" inputmode="numeric" style="width:100%; margin-top:4px;">
-      </div>
-    </div>
-  </div>
+ <div class="grid-2">
+ <div>
+ <label class="stat-lbl" id="lblMinSaveInput">Min Bank Target (Rs)</label>
+ <input type="number" id="minTarget" value="50000" onchange="updateTargets()" enterkeyhint="next" inputmode="numeric" style="width:100%; margin-top:4px;">
+ </div>
+ <div>
+ <label class="stat-lbl" id="lblMaxSaveInput">Max Bank Target (Rs)</label>
+ <input type="number" id="maxTarget" value="100000" onchange="updateTargets()" enterkeyhint="done" inputmode="numeric" style="width:100%; margin-top:4px;">
+ </div>
+ </div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secBizExp">Add Daily Expense (Ghar Sabzi/Ration or Biz Petrol/Ice)</div>
-    <form class="form-row" onsubmit="event.preventDefault(); addExpense();">
-      <select id="expScope" class="inline-sel" style="max-width:130px;">
-        <option value="home" id="optScopeHome">🏠 Ghar</option>
-        <option value="biz" id="optScopeBiz">💼 Biz</option>
-      </select>
-      <input type="text" id="expTitle" placeholder="e.g. Petrol 200, Ghar Sabzi 300" enterkeyhint="next" autocomplete="off">
-      <select id="expCat" class="inline-sel" style="max-width:130px;">
-        <option value="Ghar/Sabzi">🥬 Ghar/Sabzi</option>
-        <option value="Fuel">⛽ Fuel</option>
-        <option value="Ice/Chiller">🧊 Ice/Chiller</option>
-        <option value="Staff/Shop">🏪 Shop/Staff</option>
-        <option value="Other">📦 Other</option>
-      </select>
-      <select id="expMode" class="inline-sel" style="max-width:110px;">
-        <option value="Cash">💵 Cash</option>
-        <option value="Raast">📲 Raast</option>
-        <option value="Udhar">📒 Udhar</option>
-      </select>
-      <input type="number" id="expAmount" placeholder="Amount (Rs)" enterkeyhint="done" inputmode="numeric">
-      <button type="submit" class="btn-primary" id="btnAddExp">+ Add</button>
-    </form>
+ <div class="card">
+ <div class="card-title" id="secBizExp">Add Daily Expense (Ghar Sabzi/Ration or Biz Petrol/Ice)</div>
+ <form class="form-row" onsubmit="event.preventDefault(); addExpense();">
+ <select id="expScope" class="inline-sel" style="max-width:130px;">
+ <option value="home" id="optScopeHome">🏠 Ghar</option>
+ <option value="biz" id="optScopeBiz">💼 Biz</option>
+ </select>
+ <input type="text" id="expTitle" placeholder="e.g. Petrol 200, Ghar Sabzi 300" enterkeyhint="next" autocomplete="off">
+ <select id="expCat" class="inline-sel" style="max-width:130px;">
+ <option value="Ghar/Sabzi">🥬 Ghar/Sabzi</option>
+ <option value="Fuel">⛽ Fuel</option>
+ <option value="Ice/Chiller">🧊 Ice/Chiller</option>
+ <option value="Staff/Shop">🏪 Shop/Staff</option>
+ <option value="Other">📦 Other</option>
+ </select>
+ <select id="expMode" class="inline-sel" style="max-width:110px;">
+ <option value="Cash">💵 Cash</option>
+ <option value="Raast">📲 Raast</option>
+ <option value="Udhar">📒 Udhar</option>
+ </select>
+ <input type="number" id="expAmount" placeholder="Amount (Rs)" enterkeyhint="done" inputmode="numeric">
+ <button type="submit" class="btn-primary" id="btnAddExp">+ Add</button>
+ </form>
 
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
-      <small style="color:var(--muted); font-weight:600;" id="lblExpDayFilter">Showing entries for active day:</small>
-      <div style="display:flex; gap:6px;">
-        <button type="button" class="btn-outline" onclick="toggleExpViewMode()" id="btnExpViewMode">Show All Week (Thu–Wed)</button>
-      </div>
-    </div>
-    <div id="expenseList"></div>
-  </div>
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+ <small style="color:var(--muted); font-weight:600;" id="lblExpDayFilter">Showing entries for active day:</small>
+ <div style="display:flex; gap:6px;">
+ <button type="button" class="btn-outline" onclick="toggleExpViewMode()" id="btnExpViewMode">Show All Week (Thu–Wed)</button>
+ </div>
+ </div>
+ <div id="expenseList"></div>
+ </div>
 </div>
 
 <!-- RESULTS & MONEY MANAGEMENT TAB -->
 <div id="summary" class="section">
-  <div class="card">
-    <div class="card-title" id="secMilkVol">1. Milk Volume Result</div>
-    <div class="aligned-row">
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblBackQty">Back Dudh (Total In)</div>
-        <div class="aligned-value" id="resBackQty">0 L</div>
-        <div class="aligned-sub">Peechay se liya gaya</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblCustQty">Customer Supply (Total Out)</div>
-        <div class="aligned-value" id="resCustQty">0 L</div>
-        <div class="aligned-sub">Aagay diya gaya</div>
-      </div>
-      <div class="aligned-box highlight-box">
-        <div class="aligned-label" id="lblDiffQty">Milk Gain (+) / Shortage (-)</div>
-        <div class="aligned-value" id="resDiffQty">0 L</div>
-        <div class="aligned-sub">Out − In (+ Green / − Red)</div>
-      </div>
-    </div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secMilkVol">1. Milk Volume Result</div>
+ <div class="aligned-row">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblBackQty">Back Dudh (Total In)</div>
+ <div class="aligned-value" id="resBackQty">0 L</div>
+ <div class="aligned-sub">Peechay se liya gaya</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblCustQty">Customer Supply (Total Out)</div>
+ <div class="aligned-value" id="resCustQty">0 L</div>
+ <div class="aligned-sub">Aagay diya gaya</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label" id="lblDiffQty">Milk Gain (+) / Shortage (-)</div>
+ <div class="aligned-value" id="resDiffQty">0 L</div>
+ <div class="aligned-sub">Out − In (+ Green / − Red)</div>
+ </div>
+ </div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secFinRes">2. Business Profit & Loss</div>
-    <div class="aligned-row">
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblCustBill">Total Customer Sales (+)</div>
-        <div class="aligned-value" id="resSales" style="color: var(--success);">Rs 0</div>
-        <div class="aligned-sub">Customer bills</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblBackCost">Total Back Dudh Cost (-)</div>
-        <div class="aligned-value" id="resBackCost" style="color: var(--danger);">Rs 0</div>
-        <div class="aligned-sub">Supplier milk cost</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblTotExp">Weekly Biz Expenses (-)</div>
-        <div class="aligned-value" id="resExp" style="color: var(--danger);">Rs 0</div>
-        <div class="aligned-sub">Auto summed from daily</div>
-      </div>
-    </div>
-    <div class="stat-box" style="margin-top: 10px;">
-      <div class="stat-lbl" id="lblBizProfit">Total Business Net Profit (Kamai)</div>
-      <div class="stat-val" id="resBizProfit" style="font-size: 1.2rem;">Rs 0</div>
-    </div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secFinRes">2. Business Profit & Loss</div>
+ <div class="aligned-row">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblCustBill">Total Customer Sales (+)</div>
+ <div class="aligned-value" id="resSales" style="color: var(--success);">Rs 0</div>
+ <div class="aligned-sub">Customer bills</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblBackCost">Total Back Dudh Cost (-)</div>
+ <div class="aligned-value" id="resBackCost" style="color: var(--danger);">Rs 0</div>
+ <div class="aligned-sub">Supplier milk cost</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblTotExp">Weekly Biz Expenses (-)</div>
+ <div class="aligned-value" id="resExp" style="color: var(--danger);">Rs 0</div>
+ <div class="aligned-sub">Auto summed from daily</div>
+ </div>
+ </div>
+ <div class="stat-box" style="margin-top: 10px;">
+ <div class="stat-lbl" id="lblBizProfit">Total Business Net Profit (Kamai)</div>
+ <div class="stat-val" id="resBizProfit" style="font-size: 1.2rem;">Rs 0</div>
+ </div>
+ </div>
 
-  <div class="card" style="border: 2px solid var(--primary);">
-    <div class="card-title" id="secMoneyMgmt">3. Money Management (Weekly Ghar Auto + Bank Saving)</div>
-    <div class="aligned-row">
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblHomeAlloc">Weekly Ghar Kharcha (Auto -)</div>
-        <div class="aligned-value" id="resHomeAlloc" style="color: var(--accent);">Rs 0</div>
-        <div class="aligned-sub" id="subResGharDetail">Day-by-day Ghar total</div>
-      </div>
-      <div class="aligned-box highlight-box">
-        <div class="aligned-label" id="lblBankSave">Net Bank Saving (Bachat)</div>
-        <div class="aligned-value" id="resBankSave" style="font-size: 1.25rem;">Rs 0</div>
-        <div class="aligned-sub">Profit − Weekly Ghar</div>
-      </div>
-      <div class="aligned-box">
-        <div class="aligned-label" id="lblUdharTrack">Udhar / Digital Breakdown</div>
-        <div class="aligned-value" id="resUdharTotal" style="font-size: 0.95rem; color: var(--text);">Rs 0</div>
-        <div class="aligned-sub" id="subUdharDetail">Cash / Raast / Udhar</div>
-      </div>
-    </div>
+ <div class="card" style="border: 2px solid var(--primary);">
+ <div class="card-title" id="secMoneyMgmt">3. Money Management (Weekly Ghar Auto + Bank Saving)</div>
+ <div class="aligned-row">
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblHomeAlloc">Weekly Ghar Kharcha (Auto -)</div>
+ <div class="aligned-value" id="resHomeAlloc" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="subResGharDetail">Day-by-day Ghar total</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label" id="lblBankSave">Net Bank Saving (Bachat)</div>
+ <div class="aligned-value" id="resBankSave" style="font-size: 1.25rem;">Rs 0</div>
+ <div class="aligned-sub">Profit − Weekly Ghar</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label" id="lblUdharTrack">Udhar / Digital Breakdown</div>
+ <div class="aligned-value" id="resUdharTotal" style="font-size: 0.95rem; color: var(--text);">Rs 0</div>
+ <div class="aligned-sub" id="subUdharDetail">Cash / Raast / Udhar</div>
+ </div>
+ </div>
 
-    <div style="margin-top: 12px;">
-      <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:var(--muted);">
-        <span>Rs 0</span>
-        <span id="lblTargetRange">Target: Rs 50,000 - 100,000</span>
-      </div>
-      <div class="progress-wrap">
-        <div class="progress-bar" id="bankProgress"></div>
-      </div>
-      <div style="text-align: center;">
-        <span class="goal-badge" id="goalStatus">Target Status</span>
-      </div>
-      <div style="margin-top: 8px; font-size: 0.8rem; color: var(--muted); text-align: center;" id="dailyReqTip"></div>
-    </div>
-  </div>
+ <div style="margin-top: 12px;">
+ <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:700; color:var(--muted);">
+ <span>Rs 0</span>
+ <span id="lblTargetRange">Target: Rs 50,000 - 100,000</span><span id="bankGoalPctBadge" class="goal-pct-pill">0%</span>
+ </div>
+ <div class="progress-wrap">
+ <div class="progress-bar" id="bankProgress"></div>
+ </div>
+ <div style="text-align: center;">
+ <span class="goal-badge" id="goalStatus">Target Status</span>
+ </div>
+ <div style="margin-top: 8px; font-size: 0.8rem; color: var(--muted); text-align: center;" id="dailyReqTip"></div>
+ </div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secHistory">4. Saved Weeks History (Rolled Up Below)</div>
-    <div id="historyList"><small style="color:var(--muted)">No closed weeks yet. Use "Close & New Week" to archive a week.</small></div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secHistory">4. Saved Weeks History (Rolled Up Below)</div>
+ <div id="historyList"><small style="color:var(--muted)">No closed weeks yet. Use "Close & New Week" to archive a week.</small></div>
+ </div>
 
-  <div class="card">
-    <div class="card-title" id="secTools">5. Backup, Restore & Reports</div>
-    <div class="grid-2" style="margin-bottom:8px;">
-      <button class="btn-primary" onclick="exportBackup()" id="btnBackup">Download Backup (JSON)</button>
-      <button class="btn-accent" onclick="exportCSV()" id="btnCSV">Export Full Excel (CSV)</button>
-    </div>
-    <div class="grid-2">
-      <button class="btn-outline" onclick="document.getElementById('restoreFile').click()" id="btnRestore">📥 Restore Backup (JSON)</button>
-      <button class="btn-outline" onclick="window.print()" id="btnPrint">🖨️ Print / Save PDF</button>
-      <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="importBackup(event)">
-    </div>
-    <div class="grid-2" style="margin-top:8px;">
-      <button type="button" class="btn-primary" onclick="pushToCloud()" id="btnCloudSave">☁️ Cloud Save (Firebase)</button>
-      <button type="button" class="btn-outline" onclick="pullFromCloud()" id="btnCloudLoad">☁️ Cloud Restore (Firebase)</button>
-    </div>
-    <div id="cloudStatusMsg" style="margin-top:6px; font-size:0.78rem; color:var(--muted);"></div>
-  </div>
+ <div class="card">
+ <div class="card-title" id="secTools">5. Backup, Restore & Reports</div>
+ <div class="grid-2" style="margin-bottom:8px;">
+ <button class="btn-primary" onclick="exportBackup()" id="btnBackup">Download Backup (JSON)</button>
+ <button class="btn-accent" onclick="exportCSV()" id="btnCSV">Export Full Excel (CSV)</button>
+ </div>
+ <div class="grid-2">
+ <button class="btn-outline" onclick="document.getElementById('restoreFile').click()" id="btnRestore">📥 Restore Backup (JSON)</button>
+ <button class="btn-outline" onclick="window.print()" id="btnPrint">🖨️ Print / Save PDF</button>
+ <input type="file" id="restoreFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+ </div>
+ <div class="grid-2" style="margin-top:8px;">
+ <button type="button" class="btn-primary" onclick="pushToCloud()" id="btnCloudSave">☁️ Cloud Save (Firebase)</button>
+ <button type="button" class="btn-outline" onclick="pullFromCloud()" id="btnCloudLoad">☁️ Cloud Restore (Firebase)</button>
+ </div>
+ <div id="cloudStatusMsg" style="margin-top:6px; font-size:0.78rem; color:var(--muted);"></div>
+ <div class="quick-bar">
+ <button type="button" class="btn-primary" onclick="copyWeeklyReport()">📋 Copy Weekly Summary</button>
+ <button type="button" class="btn-accent" onclick="shareWhatsAppReport()">📲 Share on WhatsApp</button>
+ </div>
+
+ </div>
 </div>
 
 <script>
 const DAYS = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
 
 const i18n = {
-  en: {
-    appTitle: "Al Hafiz Register",
-    tabCoach: "Smart Coach", tabBack: "Back Dudh", tabCust: "Customers", tabExp: "Home & Exp", tabSum: "Results & Bank",
-    supName: "Back Dudh / Supplier Name", custName: "Customer Name", rate: "Rate",
-    btnAdd: "+ Add", btnNewWeek: "Close & New Week",
-    thSup: "Back Dudh (In)", thCust: "Customer (Out)",
-    lblAutoAvgBuy: "Auto Avg Buy Rate", lblAutoAvgSell: "Auto Avg Sell Rate", lblAutoSpread: "Auto Net Spread / L",
-    secCoachRules: "Smart Coach Auto-Detection & Action Alerts",
-    secFormulaBox: "Auto Target Simulator (Based on Actual Entries)",
-    lblCurMargin: "Actual Margin / L", lblLiters50k: "Weekly Liters (50k)", lblLiters100k: "Weekly Liters (100k)",
-    secBudgetSet: "Auto Daily & Weekly Expense Alignment (Ghar + Biz)",
-    lblSelectedDayTotal: "Selected Day Ghar Kharcha",
-    lblWeeklyGharAuto: "Weekly Ghar Kharcha (Auto)",
-    lblWeeklyBizAuto: "Weekly Biz Expense (Auto)",
-    lblMinSaveInput: "Min Bank Target", lblMaxSaveInput: "Max Bank Target",
-    secBizExp: "Add Daily Expense (Ghar Sabzi/Ration or Biz Petrol/Ice)", expTitle: "e.g. Petrol 200, Ghar Sabzi 300", expAmount: "Amount (Rs)",
-    secMilkVol: "1. Milk Volume Result",
-    lblBackQty: "Back Dudh (Total In)", lblCustQty: "Customer Supply (Total Out)", lblDiffQty: "Milk Gain (+) / Shortage (-)",
-    secFinRes: "2. Business Profit & Loss",
-    lblCustBill: "Total Customer Sales (+)", lblBackCost: "Total Back Dudh Cost (-)", lblTotExp: "Weekly Biz Expenses (-)",
-    lblBizProfit: "Total Business Net Profit (Kamai)",
-    secMoneyMgmt: "3. Money Management (Weekly Ghar Auto + Bank Saving)",
-    lblHomeAlloc: "Weekly Ghar Kharcha (Auto -)", lblBankSave: "Net Bank Saving (Bachat)",
-    secHistory: "4. Saved Weeks History (Rolled Up Below)",
-    secTools: "5. Backup, Restore & Reports",
-    ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
-  },
-  ur: {
-    appTitle: "الحافظ رجسٹر",
-    tabCoach: "سمارٹ کوچ", tabBack: "بیک دودھ", tabCust: "کسٹمرز", tabExp: "گھر و خرچ", tabSum: "رزلٹ و بینک",
-    supName: "بیک دودھ سپلائر کا نام", custName: "گاہک کا نام", rate: "ریٹ",
-    btnAdd: "+ شامل کریں", btnNewWeek: "ہفتہ مکمل / نیا ہفتہ",
-    thSup: "بیک دودھ (آمد)", thCust: "گاہک (سپلائی)",
-    lblAutoAvgBuy: "آٹو اوسط خرید ریٹ", lblAutoAvgSell: "آٹو اوسط فروخت ریٹ", lblAutoSpread: "آٹو فی لیٹر فرق",
-    secCoachRules: "سمارٹ کوچ آٹو ڈیٹیکشن اور الرٹس",
-    secFormulaBox: "آٹو ٹارگٹ کیلکولیٹر (آپ کی اصل انٹری کے مطابق)",
-    lblCurMargin: "اصل مارجن / لیٹر", lblLiters50k: "ہفتہ وار لیٹر (50 ہزار)", lblLiters100k: "ہفتہ وار لیٹر (1 لاکھ)",
-    secBudgetSet: "روزانہ اور ہفتہ وار آٹو خرچہ الائنمنٹ (گھر + کاروبار)",
-    lblSelectedDayTotal: "منتخب دن کا گھر خرچہ",
-    lblWeeklyGharAuto: "ہفتہ وار گھر خرچہ (آٹو)",
-    lblWeeklyBizAuto: "ہفتہ وار کاروباری خرچ (آٹو)",
-    lblMinSaveInput: "کم از کم بینک بچت", lblMaxSaveInput: "زیادہ سے زیادہ بچت",
-    secBizExp: "روزانہ خرچہ شامل کریں (گھر سبزی/راشن یا کاروبار پٹرول/برف)", expTitle: "مثلاً پٹرول 200، گھر سبزی 300", expAmount: "رقم",
-    secMilkVol: "1. دودھ کی مقدار کا رزلٹ",
-    lblBackQty: "کل بیک دودھ (لیا)", lblCustQty: "کل کسٹمر سپلائی (دیا)", lblDiffQty: "دودھ بچت (+) / گھاٹا (-)",
-    secFinRes: "2. کاروباری کمائی (منافع اور نقصان)",
-    lblCustBill: "کسٹمرز بل (+)", lblBackCost: "بیک دودھ کی قیمت (-)", lblTotExp: "ہفتہ وار کاروباری خرچ (-)",
-    lblBizProfit: "کل کاروباری منافع (کمائی)",
-    secMoneyMgmt: "3. منی مینجمنٹ (آٹو ہفتہ وار گھر خرچہ + بینک بچت)",
-    lblHomeAlloc: "ہفتہ وار گھر خرچہ (آٹو -)", lblBankSave: "بینک میں خالص بچت",
-    secHistory: "4. محفوظ شدہ ہفتوں کا ریکارڈ (نیچے جمع شدہ)",
-    secTools: "5. بیک اپ، ریسٹور اور رپورٹ",
-    ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
-  },
-  sd: {
-    appTitle: "الحافظ رجسٽر",
-    tabCoach: "سمارٽ ڪوچ", tabBack: "بيڪ کير", tabCust: "گراهڪ", tabExp: "گهر ۽ خرچ", tabSum: "رزلٽ ۽ بينڪ",
-    supName: "بيڪ کير سپلائر جو نالو", custName: "گراهڪ جو نالو", rate: "ريٽ",
-    btnAdd: "+ شامل ڪريو", btnNewWeek: "هفتو مڪمل / نئون",
-    thSup: "بيڪ کير (آمد)", thCust: "گراهڪ (وڪرو)",
-    lblAutoAvgBuy: "آٽو سراسري خريد ريٽ", lblAutoAvgSell: "آٽو سراسري وڪرو ريٽ", lblAutoSpread: "آٽو في ليٽر فرق",
-    secCoachRules: "سمارٽ ڪوچ آٽو ڊيٽيڪشن ۽ الرٽس",
-    secFormulaBox: "آٽو ٽارگيٽ ڪيلڪوليٽر (توهان جي انٽري موجب)",
-    lblCurMargin: "اصل مارجن / ليٽر", lblLiters50k: "هفتيوار ليٽر (50 هزار)", lblLiters100k: "هفتيوار ليٽر (1 لک)",
-    secBudgetSet: "روزاني ۽ هفتيوار آٽو خرچ الائنمينٽ (گهر + ڪاروبار)",
-    lblSelectedDayTotal: "چونڊيل ڏينهن جو گهر خرچ",
-    lblWeeklyGharAuto: "هفتيوار گهر خرچ (آٽو)",
-    lblWeeklyBizAuto: "هفتيوار ڪاروباري خرچ (آٽو)",
-    lblMinSaveInput: "گھٽ ۾ گھٽ بچت", lblMaxSaveInput: "وڌ ۾ وڌ بچت",
-    secBizExp: "روزاني خرچ شامل ڪريو (گهر ڀاڄي يا ڪاروبار پيٽرول/برف)", expTitle: "مثال: پيٽرول 200، گهر ڀاڄي 300", expAmount: "رقم",
-    secMilkVol: "1. کير جي مقدار جو رزلٽ",
-    lblBackQty: "ڪل بيڪ کير (ورتو)", lblCustQty: "ڪل گراهڪ سپلاءِ (ڏنو)", lblDiffQty: "کير بچت (+) / گھاٽو (-)",
-    secFinRes: "2. ڪاروباري ڪمائي (منافعو)",
-    lblCustBill: "گراهڪن جو بل (+)", lblBackCost: "بيڪ کير جي قيمت (-)", lblTotExp: "هفتيوار ڪاروباري خرچ (-)",
-    lblBizProfit: "ڪل ڪاروباري منافعو",
-    secMoneyMgmt: "3. مني مئنيجمينٽ (آٽو هفتيوار گهر خرچ + بينڪ بچت)",
-    lblHomeAlloc: "هفتيوار گهر خرچ (آٽو -)", lblBankSave: "بينڪ ۾ خالص بچت",
-    secHistory: "4. محفوظ ٿيل هفتن جو رڪارڊ (هيٺ جمع ٿيل)",
-    secTools: "5. بيڪ اپ، ريسٽور ۽ رپورٽ",
-    ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
-  }
+ en: {
+ tabAssistant: "💼 Assistant",
+ appTitle: "Al Hafiz Register",
+ tabCoach: "Smart Coach", tabBack: "Back Dudh", tabCust: "Customers", tabExp: "Home & Exp", tabSum: "Results & Bank",
+ supName: "Back Dudh / Supplier Name", custName: "Customer Name", rate: "Rate",
+ btnAdd: "+ Add", btnNewWeek: "Close & New Week",
+ thSup: "Back Dudh (In)", thCust: "Customer (Out)",
+ lblAutoAvgBuy: "Auto Avg Buy Rate", lblAutoAvgSell: "Auto Avg Sell Rate", lblAutoSpread: "Auto Net Spread / L",
+ secCoachRules: "Smart Coach Auto-Detection & Action Alerts",
+ secFormulaBox: "Auto Target Simulator (Based on Actual Entries)",
+ lblCurMargin: "Actual Margin / L", lblLiters50k: "Weekly Liters (50k)", lblLiters100k: "Weekly Liters (100k)",
+ secBudgetSet: "Auto Daily & Weekly Expense Alignment (Ghar + Biz)",
+ lblSelectedDayTotal: "Selected Day Ghar Kharcha",
+ lblWeeklyGharAuto: "Weekly Ghar Kharcha (Auto)",
+ lblWeeklyBizAuto: "Weekly Biz Expense (Auto)",
+ lblMinSaveInput: "Min Bank Target", lblMaxSaveInput: "Max Bank Target",
+ secBizExp: "Add Daily Expense (Ghar Sabzi/Ration or Biz Petrol/Ice)", expTitle: "e.g. Petrol 200, Ghar Sabzi 300", expAmount: "Amount (Rs)",
+ secMilkVol: "1. Milk Volume Result",
+ lblBackQty: "Back Dudh (Total In)", lblCustQty: "Customer Supply (Total Out)", lblDiffQty: "Milk Gain (+) / Shortage (-)",
+ secFinRes: "2. Business Profit & Loss",
+ lblCustBill: "Total Customer Sales (+)", lblBackCost: "Total Back Dudh Cost (-)", lblTotExp: "Weekly Biz Expenses (-)",
+ lblBizProfit: "Total Business Net Profit (Kamai)",
+ secMoneyMgmt: "3. Money Management (Weekly Ghar Auto + Bank Saving)",
+ lblHomeAlloc: "Weekly Ghar Kharcha (Auto -)", lblBankSave: "Net Bank Saving (Bachat)",
+ secHistory: "4. Saved Weeks History (Rolled Up Below)",
+ secTools: "5. Backup, Restore & Reports",
+ ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
+ },
+ ur: {
+ tabAssistant: "💼 اسسٹنٹ",
+ appTitle: "الحافظ رجسٹر",
+ tabCoach: "سمارٹ کوچ", tabBack: "بیک دودھ", tabCust: "کسٹمرز", tabExp: "گھر و خرچ", tabSum: "رزلٹ و بینک",
+ supName: "بیک دودھ سپلائر کا نام", custName: "گاہک کا نام", rate: "ریٹ",
+ btnAdd: "+ شامل کریں", btnNewWeek: "ہفتہ مکمل / نیا ہفتہ",
+ thSup: "بیک دودھ (آمد)", thCust: "گاہک (سپلائی)",
+ lblAutoAvgBuy: "آٹو اوسط خرید ریٹ", lblAutoAvgSell: "آٹو اوسط فروخت ریٹ", lblAutoSpread: "آٹو فی لیٹر فرق",
+ secCoachRules: "سمارٹ کوچ آٹو ڈیٹیکشن اور الرٹس",
+ secFormulaBox: "آٹو ٹارگٹ کیلکولیٹر (آپ کی اصل انٹری کے مطابق)",
+ lblCurMargin: "اصل مارجن / لیٹر", lblLiters50k: "ہفتہ وار لیٹر (50 ہزار)", lblLiters100k: "ہفتہ وار لیٹر (1 لاکھ)",
+ secBudgetSet: "روزانہ اور ہفتہ وار آٹو خرچہ الائنمنٹ (گھر + کاروبار)",
+ lblSelectedDayTotal: "منتخب دن کا گھر خرچہ",
+ lblWeeklyGharAuto: "ہفتہ وار گھر خرچہ (آٹو)",
+ lblWeeklyBizAuto: "ہفتہ وار کاروباری خرچ (آٹو)",
+ lblMinSaveInput: "کم از کم بینک بچت", lblMaxSaveInput: "زیادہ سے زیادہ بچت",
+ secBizExp: "روزانہ خرچہ شامل کریں (گھر سبزی/راشن یا کاروبار پٹرول/برف)", expTitle: "مثلاً پٹرول 200، گھر سبزی 300", expAmount: "رقم",
+ secMilkVol: "1. دودھ کی مقدار کا رزلٹ",
+ lblBackQty: "کل بیک دودھ (لیا)", lblCustQty: "کل کسٹمر سپلائی (دیا)", lblDiffQty: "دودھ بچت (+) / گھاٹا (-)",
+ secFinRes: "2. کاروباری کمائی (منافع اور نقصان)",
+ lblCustBill: "کسٹمرز بل (+)", lblBackCost: "بیک دودھ کی قیمت (-)", lblTotExp: "ہفتہ وار کاروباری خرچ (-)",
+ lblBizProfit: "کل کاروباری منافع (کمائی)",
+ secMoneyMgmt: "3. منی مینجمنٹ (آٹو ہفتہ وار گھر خرچہ + بینک بچت)",
+ lblHomeAlloc: "ہفتہ وار گھر خرچہ (آٹو -)", lblBankSave: "بینک میں خالص بچت",
+ secHistory: "4. محفوظ شدہ ہفتوں کا ریکارڈ (نیچے جمع شدہ)",
+ secTools: "5. بیک اپ، ریسٹور اور رپورٹ",
+ ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
+ },
+ sd: {
+ tabAssistant: "💼 اسسٽنٽ",
+ appTitle: "الحافظ رجسٽر",
+ tabCoach: "سمارٽ ڪوچ", tabBack: "بيڪ کير", tabCust: "گراهڪ", tabExp: "گهر ۽ خرچ", tabSum: "رزلٽ ۽ بينڪ",
+ supName: "بيڪ کير سپلائر جو نالو", custName: "گراهڪ جو نالو", rate: "ريٽ",
+ btnAdd: "+ شامل ڪريو", btnNewWeek: "هفتو مڪمل / نئون",
+ thSup: "بيڪ کير (آمد)", thCust: "گراهڪ (وڪرو)",
+ lblAutoAvgBuy: "آٽو سراسري خريد ريٽ", lblAutoAvgSell: "آٽو سراسري وڪرو ريٽ", lblAutoSpread: "آٽو في ليٽر فرق",
+ secCoachRules: "سمارٽ ڪوچ آٽو ڊيٽيڪشن ۽ الرٽس",
+ secFormulaBox: "آٽو ٽارگيٽ ڪيلڪوليٽر (توهان جي انٽري موجب)",
+ lblCurMargin: "اصل مارجن / ليٽر", lblLiters50k: "هفتيوار ليٽر (50 هزار)", lblLiters100k: "هفتيوار ليٽر (1 لک)",
+ secBudgetSet: "روزاني ۽ هفتيوار آٽو خرچ الائنمينٽ (گهر + ڪاروبار)",
+ lblSelectedDayTotal: "چونڊيل ڏينهن جو گهر خرچ",
+ lblWeeklyGharAuto: "هفتيوار گهر خرچ (آٽو)",
+ lblWeeklyBizAuto: "هفتيوار ڪاروباري خرچ (آٽو)",
+ lblMinSaveInput: "گھٽ ۾ گھٽ بچت", lblMaxSaveInput: "وڌ ۾ وڌ بچت",
+ secBizExp: "روزاني خرچ شامل ڪريو (گهر ڀاڄي يا ڪاروبار پيٽرول/برف)", expTitle: "مثال: پيٽرول 200، گهر ڀاڄي 300", expAmount: "رقم",
+ secMilkVol: "1. کير جي مقدار جو رزلٽ",
+ lblBackQty: "ڪل بيڪ کير (ورتو)", lblCustQty: "ڪل گراهڪ سپلاءِ (ڏنو)", lblDiffQty: "کير بچت (+) / گھاٽو (-)",
+ secFinRes: "2. ڪاروباري ڪمائي (منافعو)",
+ lblCustBill: "گراهڪن جو بل (+)", lblBackCost: "بيڪ کير جي قيمت (-)", lblTotExp: "هفتيوار ڪاروباري خرچ (-)",
+ lblBizProfit: "ڪل ڪاروباري منافعو",
+ secMoneyMgmt: "3. مني مئنيجمينٽ (آٽو هفتيوار گهر خرچ + بينڪ بچت)",
+ lblHomeAlloc: "هفتيوار گهر خرچ (آٽو -)", lblBankSave: "بينڪ ۾ خالص بچت",
+ secHistory: "4. محفوظ ٿيل هفتن جو رڪارڊ (هيٺ جمع ٿيل)",
+ secTools: "5. بيڪ اپ، ريسٽور ۽ رپورٽ",
+ ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
+ }
 };
 
-let state = JSON.parse(localStorage.getItem('alhafiz_reg_v10')) || {
-  lang: 'en',
-  theme: 'light',
-  activeDay: 'Thu',
-  showAllWeekExp: false,
-  minTarget: 50000,
-  maxTarget: 100000,
-  suppliers: [
-    { id: 101, name: 'Supplier A (@120)', rate: 120, days: Array(14).fill(0) },
-    { id: 102, name: 'Supplier B (@130)', rate: 130, days: Array(14).fill(0) },
-    { id: 103, name: 'Supplier C (@110)', rate: 110, days: Array(14).fill(0) }
-  ],
-  customers: [
-    { id: 201, name: 'Customer 1 (@160)', rate: 160, days: Array(14).fill(0) },
-    { id: 202, name: 'Customer 2 (@180)', rate: 180, days: Array(14).fill(0) },
-    { id: 203, name: 'Customer 3 (@200)', rate: 200, days: Array(14).fill(0) }
-  ],
-  expenses: [],
-  history: []
+let state = JSON.parse(localStorage.getItem('alhafiz_reg_v12')) || {
+ lang: 'en',
+ theme: 'light',
+ activeDay: 'Thu',
+ showAllWeekExp: false,
+ minTarget: 50000,
+ maxTarget: 100000,
+ suppliers: [
+ { id: 101, name: 'Supplier A (@120)', rate: 120, days: Array(14).fill(0) },
+ { id: 102, name: 'Supplier B (@130)', rate: 130, days: Array(14).fill(0) },
+ { id: 103, name: 'Supplier C (@110)', rate: 110, days: Array(14).fill(0) }
+ ],
+ customers: [
+ { id: 201, name: 'Customer 1 (@160)', rate: 160, days: Array(14).fill(0) },
+ { id: 202, name: 'Customer 2 (@180)', rate: 180, days: Array(14).fill(0) },
+ { id: 203, name: 'Customer 3 (@200)', rate: 200, days: Array(14).fill(0) }
+ ],
+ expenses: [],
+ history: []
 };
 
 function save() {
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  updateSummaryOnly();
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ updateSummaryOnly();
 }
 
 function toggleTheme() {
-  state.theme = state.theme === 'light' ? 'dark' : 'light';
-  applyTheme();
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
+ state.theme = state.theme === 'light' ? 'dark' : 'light';
+ 
+function syncStickyHeaderHeight() {
+  const hdr = document.querySelector('header');
+  if (hdr) {
+    document.documentElement.style.setProperty('--header-h', hdr.offsetHeight + 'px');
+  }
+}
+window.addEventListener('resize', syncStickyHeaderHeight);
+syncStickyHeaderHeight();
+
+applyTheme();
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
 }
 
 function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
-  document.getElementById('themeBtn').innerText = state.theme === 'light' ? '🌙' : '☀️';
+ document.documentElement.setAttribute('data-theme', state.theme);
+ document.getElementById('themeBtn').innerText = state.theme === 'light' ? '🌙' : '☀️';
 }
 
 function changeLang() {
-  state.lang = document.getElementById('langSelect').value;
-  applyLang();
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
+ state.lang = document.getElementById('langSelect').value;
+ applyLang();
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
 }
 
 function applyLang() {
-  const t = i18n[state.lang] || i18n.en;
-  document.getElementById('langSelect').value = state.lang;
-  document.getElementById('appTitle').innerText = t.appTitle;
-  document.getElementById('tabCoach').innerText = t.tabCoach;
-  document.getElementById('tabBack').innerText = t.tabBack;
-  document.getElementById('tabCust').innerText = t.tabCust;
-  document.getElementById('tabExp').innerText = t.tabExp;
-  document.getElementById('tabSum').innerText = t.tabSum;
+ const t = i18n[state.lang] || i18n.en;
+ document.getElementById('langSelect').value = state.lang;
+ document.getElementById('appTitle').innerText = t.appTitle;
+ document.getElementById('tabCoach').innerText = t.tabCoach;
+ document.getElementById('tabAssistant').innerText = t.tabAssistant || '💼 Assistant';
+ document.getElementById('tabBack').innerText = t.tabBack;
+ document.getElementById('tabCust').innerText = t.tabCust;
+ document.getElementById('tabExp').innerText = t.tabExp;
+ document.getElementById('tabSum').innerText = t.tabSum;
 
-  document.getElementById('supName').placeholder = t.supName;
-  document.getElementById('supRate').placeholder = t.rate;
-  document.getElementById('custName').placeholder = t.custName;
-  document.getElementById('custRate').placeholder = t.rate;
+ document.getElementById('supName').placeholder = t.supName;
+ document.getElementById('supRate').placeholder = t.rate;
+ document.getElementById('custName').placeholder = t.custName;
+ document.getElementById('custRate').placeholder = t.rate;
 
-  document.getElementById('btnAddSup').innerText = t.btnAdd;
-  document.getElementById('btnAddCust').innerText = t.btnAdd;
-  document.getElementById('btnAddExp').innerText = t.btnAdd;
-  document.getElementById('btnNewWeek1').innerText = t.btnNewWeek;
-  document.getElementById('btnNewWeek2').innerText = t.btnNewWeek;
+ document.getElementById('btnAddSup').innerText = t.btnAdd;
+ document.getElementById('btnAddCust').innerText = t.btnAdd;
+ document.getElementById('btnAddExp').innerText = t.btnAdd;
+ document.getElementById('btnNewWeek1').innerText = t.btnNewWeek;
+ document.getElementById('btnNewWeek2').innerText = t.btnNewWeek;
 
-  document.getElementById('thSup').innerText = t.thSup;
-  document.getElementById('thCust').innerText = t.thCust;
+ document.getElementById('thSup').innerText = t.thSup;
+ document.getElementById('thCust').innerText = t.thCust;
 
-  document.getElementById('lblAutoAvgBuy').innerText = t.lblAutoAvgBuy;
-  document.getElementById('lblAutoAvgSell').innerText = t.lblAutoAvgSell;
-  document.getElementById('lblAutoSpread').innerText = t.lblAutoSpread;
-  document.getElementById('secCoachRules').innerText = t.secCoachRules;
-  document.getElementById('secFormulaBox').innerText = t.secFormulaBox;
-  document.getElementById('lblCurMargin').innerText = t.lblCurMargin;
-  document.getElementById('lblLiters50k').innerText = t.lblLiters50k;
-  document.getElementById('lblLiters100k').innerText = t.lblLiters100k;
+ document.getElementById('lblAutoAvgBuy').innerText = t.lblAutoAvgBuy;
+ document.getElementById('lblAutoAvgSell').innerText = t.lblAutoAvgSell;
+ document.getElementById('lblAutoSpread').innerText = t.lblAutoSpread;
+ document.getElementById('secCoachRules').innerText = t.secCoachRules;
+ document.getElementById('secFormulaBox').innerText = t.secFormulaBox;
+ document.getElementById('lblCurMargin').innerText = t.lblCurMargin;
+ document.getElementById('lblLiters50k').innerText = t.lblLiters50k;
+ document.getElementById('lblLiters100k').innerText = t.lblLiters100k;
 
-  document.getElementById('secBudgetSet').innerText = t.secBudgetSet;
-  document.getElementById('lblSelectedDayTotal').innerText = t.lblSelectedDayTotal;
-  document.getElementById('lblWeeklyGharAuto').innerText = t.lblWeeklyGharAuto;
-  document.getElementById('lblWeeklyBizAuto').innerText = t.lblWeeklyBizAuto;
-  document.getElementById('lblMinSaveInput').innerText = t.lblMinSaveInput;
-  document.getElementById('lblMaxSaveInput').innerText = t.lblMaxSaveInput;
-  document.getElementById('secBizExp').innerText = t.secBizExp;
-  document.getElementById('expTitle').placeholder = t.expTitle;
-  document.getElementById('expAmount').placeholder = t.expAmount;
+ document.getElementById('secBudgetSet').innerText = t.secBudgetSet;
+ document.getElementById('lblSelectedDayTotal').innerText = t.lblSelectedDayTotal;
+ document.getElementById('lblWeeklyGharAuto').innerText = t.lblWeeklyGharAuto;
+ document.getElementById('lblWeeklyBizAuto').innerText = t.lblWeeklyBizAuto;
+ document.getElementById('lblMinSaveInput').innerText = t.lblMinSaveInput;
+ document.getElementById('lblMaxSaveInput').innerText = t.lblMaxSaveInput;
+ document.getElementById('secBizExp').innerText = t.secBizExp;
+ document.getElementById('expTitle').placeholder = t.expTitle;
+ document.getElementById('expAmount').placeholder = t.expAmount;
 
-  document.getElementById('secMilkVol').innerText = t.secMilkVol;
-  document.getElementById('lblBackQty').innerText = t.lblBackQty;
-  document.getElementById('lblCustQty').innerText = t.lblCustQty;
-  document.getElementById('lblDiffQty').innerText = t.lblDiffQty;
+ document.getElementById('secMilkVol').innerText = t.secMilkVol;
+ document.getElementById('lblBackQty').innerText = t.lblBackQty;
+ document.getElementById('lblCustQty').innerText = t.lblCustQty;
+ document.getElementById('lblDiffQty').innerText = t.lblDiffQty;
 
-  document.getElementById('secFinRes').innerText = t.secFinRes;
-  document.getElementById('lblCustBill').innerText = t.lblCustBill;
-  document.getElementById('lblBackCost').innerText = t.lblBackCost;
-  document.getElementById('lblTotExp').innerText = t.lblTotExp;
-  document.getElementById('lblBizProfit').innerText = t.lblBizProfit;
+ document.getElementById('secFinRes').innerText = t.secFinRes;
+ document.getElementById('lblCustBill').innerText = t.lblCustBill;
+ document.getElementById('lblBackCost').innerText = t.lblBackCost;
+ document.getElementById('lblTotExp').innerText = t.lblTotExp;
+ document.getElementById('lblBizProfit').innerText = t.lblBizProfit;
 
-  document.getElementById('secMoneyMgmt').innerText = t.secMoneyMgmt;
-  document.getElementById('lblHomeAlloc').innerText = t.lblHomeAlloc;
-  document.getElementById('lblBankSave').innerText = t.lblBankSave;
-  document.getElementById('secHistory').innerText = t.secHistory;
-  document.getElementById('secTools').innerText = t.secTools;
-  document.getElementById('tickerText').innerText = t.ticker;
+ document.getElementById('secMoneyMgmt').innerText = t.secMoneyMgmt;
+ document.getElementById('lblHomeAlloc').innerText = t.lblHomeAlloc;
+ document.getElementById('lblBankSave').innerText = t.lblBankSave;
+ document.getElementById('secHistory').innerText = t.secHistory;
+ document.getElementById('secTools').innerText = t.secTools;
+ document.getElementById('tickerText').innerText = t.ticker;
 
-  document.body.dir = (state.lang === 'ur' || state.lang === 'sd') ? 'rtl' : 'ltr';
+ document.body.dir = (state.lang === 'ur' || state.lang === 'sd') ? 'rtl' : 'ltr';
 }
 
 function switchTab(id, el) {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-  document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById(id).classList.add('active');
-  updateSummaryOnly();
+ document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+ document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+ el.classList.add('active');
+ document.getElementById(id).classList.add('active');
+ updateSummaryOnly();
 }
 
 function selectDay(day) {
-  state.activeDay = day;
-  state.showAllWeekExp = false;
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  renderDayStrip();
-  renderExpenses();
-  updateSummaryOnly();
+ state.activeDay = day;
+ state.showAllWeekExp = false;
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderDayStrip();
+ renderExpenses();
+ updateSummaryOnly();
 }
 
 function toggleExpViewMode() {
-  state.showAllWeekExp = !state.showAllWeekExp;
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  renderExpenses();
+ state.showAllWeekExp = !state.showAllWeekExp;
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderExpenses();
 }
 
 function updateTargets() {
-  state.minTarget = parseFloat(document.getElementById('minTarget').value) || 50000;
-  state.maxTarget = parseFloat(document.getElementById('maxTarget').value) || 100000;
-  save();
+ state.minTarget = parseFloat(document.getElementById('minTarget').value) || 50000;
+ state.maxTarget = parseFloat(document.getElementById('maxTarget').value) || 100000;
+ save();
 }
 
 function addParty(type) {
-  const nameInput = type === 'suppliers' ? document.getElementById('supName') : document.getElementById('custName');
-  const rateInput = type === 'suppliers' ? document.getElementById('supRate') : document.getElementById('custRate');
-  const name = nameInput.value.trim();
-  const rate = parseFloat(rateInput.value) || 0;
-  if (!name || rate <= 0) {
-    nameInput.focus();
-    return;
-  }
-  state[type].push({ id: Date.now(), name, rate, days: Array(14).fill(0) });
-  nameInput.value = '';
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  if (type === 'suppliers') {
-    renderMatrix('suppliers', 'supBody', 'var(--danger)');
-  } else {
-    renderMatrix('customers', 'custBody', 'var(--success)');
-  }
-  updateSummaryOnly();
-  nameInput.focus();
+ const nameInput = type === 'suppliers' ? document.getElementById('supName') : document.getElementById('custName');
+ const rateInput = type === 'suppliers' ? document.getElementById('supRate') : document.getElementById('custRate');
+ const name = nameInput.value.trim();
+ const rate = parseFloat(rateInput.value) || 0;
+ if (!name || rate <= 0) {
+ nameInput.focus();
+ return;
+ }
+ state[type].push({ id: Date.now(), name, rate, days: Array(14).fill(0) });
+ nameInput.value = '';
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ if (type === 'suppliers') {
+ renderMatrix('suppliers', 'supBody', 'var(--danger)');
+ } else {
+ renderMatrix('customers', 'custBody', 'var(--success)');
+ }
+ updateSummaryOnly();
+ nameInput.focus();
 }
 
 function clearZeros(type) {
-  if (confirm('Reset all 14 day cells to empty/0 for this list?')) {
-    state[type].forEach(item => item.days = Array(14).fill(0));
-    localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-    renderMatrix(type, type === 'suppliers' ? 'supBody' : 'custBody', type === 'suppliers' ? 'var(--danger)' : 'var(--success)');
-    updateSummaryOnly();
-  }
+ if (confirm('Reset all 14 day cells to empty/0 for this list?')) {
+ state[type].forEach(item => item.days = Array(14).fill(0));
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderMatrix(type, type === 'suppliers' ? 'supBody' : 'custBody', type === 'suppliers' ? 'var(--danger)' : 'var(--success)');
+ updateSummaryOnly();
+ }
 }
 
 function updateCell(type, id, idx, val) {
-  const item = state[type].find(x => x.id === id);
-  if (item) {
-    item.days[idx] = parseFloat(val) || 0;
-    localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-    const qty = item.days.reduce((a, b) => a + b, 0);
-    const amt = qty * item.rate;
-    const qtyCell = document.getElementById(`qty_${type}_${id}`);
-    const amtCell = document.getElementById(`amt_${type}_${id}`);
-    if (qtyCell) qtyCell.innerText = qty;
-    if (amtCell) amtCell.innerText = amt;
-    updateSummaryOnly();
-  }
+ const item = state[type].find(x => x.id === id);
+ if (item) {
+ item.days[idx] = parseFloat(val) || 0;
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ const qty = item.days.reduce((a, b) => a + b, 0);
+ const amt = qty * item.rate;
+ const qtyCell = document.getElementById(`qty_${type}_${id}`);
+ const amtCell = document.getElementById(`amt_${type}_${id}`);
+ if (qtyCell) qtyCell.innerText = qty;
+ if (amtCell) amtCell.innerText = amt;
+ updateSummaryOnly();
+ }
 }
 
 function delParty(type, id) {
-  if (confirm('Delete this entry?')) {
-    state[type] = state[type].filter(x => x.id !== id);
-    localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-    renderMatrix(type, type === 'suppliers' ? 'supBody' : 'custBody', type === 'suppliers' ? 'var(--danger)' : 'var(--success)');
-    updateSummaryOnly();
-  }
+ if (confirm('Delete this entry?')) {
+ state[type] = state[type].filter(x => x.id !== id);
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderMatrix(type, type === 'suppliers' ? 'supBody' : 'custBody', type === 'suppliers' ? 'var(--danger)' : 'var(--success)');
+ updateSummaryOnly();
+ }
 }
 
 function calcExpenseTotals() {
-  let weeklyGhar = 0;
-  let weeklyBiz = 0;
-  let selectedDayGhar = 0;
-  let selectedDayBiz = 0;
-  let selectedDayCount = 0;
-  let udharTotal = 0, cashTotal = 0, raastTotal = 0;
+ let weeklyGhar = 0;
+ let weeklyBiz = 0;
+ let selectedDayGhar = 0;
+ let selectedDayBiz = 0;
+ let selectedDayCount = 0;
+ let udharTotal = 0, cashTotal = 0, raastTotal = 0;
 
-  const dayTotals = {};
-  DAYS.forEach(d => dayTotals[d] = { ghar: 0, biz: 0 });
+ const dayTotals = {};
+ DAYS.forEach(d => dayTotals[d] = { ghar: 0, biz: 0 });
 
-  state.expenses.forEach(e => {
-    const day = DAYS.includes(e.day) ? e.day : (state.activeDay || 'Thu');
-    const amt = parseFloat(e.amount) || 0;
-    const isHome = e.scope === 'home';
+ state.expenses.forEach(e => {
+ const day = DAYS.includes(e.day) ? e.day : (state.activeDay || 'Thu');
+ const amt = parseFloat(e.amount) || 0;
+ const isHome = e.scope === 'home';
 
-    if (isHome) {
-      weeklyGhar += amt;
-      dayTotals[day].ghar += amt;
-    } else {
-      weeklyBiz += amt;
-      dayTotals[day].biz += amt;
-    }
+ if (isHome) {
+ weeklyGhar += amt;
+ dayTotals[day].ghar += amt;
+ } else {
+ weeklyBiz += amt;
+ dayTotals[day].biz += amt;
+ }
 
-    if (day === state.activeDay) {
-      selectedDayCount++;
-      if (isHome) selectedDayGhar += amt;
-      else selectedDayBiz += amt;
-    }
+ if (day === state.activeDay) {
+ selectedDayCount++;
+ if (isHome) selectedDayGhar += amt;
+ else selectedDayBiz += amt;
+ }
 
-    if (e.mode === 'Udhar') udharTotal += amt;
-    else if (e.mode === 'Raast') raastTotal += amt;
-    else cashTotal += amt;
-  });
+ if (e.mode === 'Udhar') udharTotal += amt;
+ else if (e.mode === 'Raast') raastTotal += amt;
+ else cashTotal += amt;
+ });
 
-  return {
-    weeklyGhar,
-    weeklyBiz,
-    weeklyAllExp: weeklyGhar + weeklyBiz,
-    selectedDayGhar,
-    selectedDayBiz,
-    selectedDayCount,
-    dayTotals,
-    udharTotal,
-    cashTotal,
-    raastTotal
-  };
+ return {
+ weeklyGhar,
+ weeklyBiz,
+ weeklyAllExp: weeklyGhar + weeklyBiz,
+ selectedDayGhar,
+ selectedDayBiz,
+ selectedDayCount,
+ dayTotals,
+ udharTotal,
+ cashTotal,
+ raastTotal
+ };
 }
 
 function saveAndResetWeek() {
-  if (confirm('Roll up this week into Saved Weeks History below and start a fresh week?')) {
-    const back = calcTotals('suppliers');
-    const cust = calcTotals('customers');
-    const expStats = calcExpenseTotals();
-    const bizProfit = cust.totAmt - back.totAmt - expStats.weeklyBiz;
-    const bankSave = bizProfit - expStats.weeklyGhar;
+ if (confirm('Roll up this week into Saved Weeks History below and start a fresh week?')) {
+ const back = calcTotals('suppliers');
+ const cust = calcTotals('customers');
+ const expStats = calcExpenseTotals();
+ const bizProfit = cust.totAmt - back.totAmt - expStats.weeklyBiz;
+ const bankSave = bizProfit - expStats.weeklyGhar;
 
-    state.history.unshift({
-      date: new Date().toLocaleDateString(),
-      backQty: back.totQty,
-      custQty: cust.totQty,
-      bizProfit,
-      gharExp: expStats.weeklyGhar,
-      bizExp: expStats.weeklyBiz,
-      bankSave
-    });
+ state.history.unshift({
+ date: new Date().toLocaleDateString(),
+ backQty: back.totQty,
+ custQty: cust.totQty,
+ bizProfit,
+ gharExp: expStats.weeklyGhar,
+ bizExp: expStats.weeklyBiz,
+ bankSave
+ });
 
-    state.suppliers.forEach(s => s.days = Array(14).fill(0));
-    state.customers.forEach(c => c.days = Array(14).fill(0));
-    state.expenses = [];
-    localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-    renderAll();
-  }
+ state.suppliers.forEach(s => s.days = Array(14).fill(0));
+ state.customers.forEach(c => c.days = Array(14).fill(0));
+ state.expenses = [];
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderAll();
+ }
 }
 
 function addExpense() {
-  const scopeEl = document.getElementById('expScope');
-  const titleInput = document.getElementById('expTitle');
-  const catSelect = document.getElementById('expCat');
-  const modeSelect = document.getElementById('expMode');
-  const amtInput = document.getElementById('expAmount');
+ const scopeEl = document.getElementById('expScope');
+ const titleInput = document.getElementById('expTitle');
+ const catSelect = document.getElementById('expCat');
+ const modeSelect = document.getElementById('expMode');
+ const amtInput = document.getElementById('expAmount');
 
-  const scope = scopeEl.value;
-  const title = titleInput.value.trim();
-  const category = catSelect.value;
-  const mode = modeSelect.value;
-  const amount = parseFloat(amtInput.value) || 0;
-  if (!title || amount <= 0) return;
+ const scope = scopeEl.value;
+ const title = titleInput.value.trim();
+ const category = catSelect.value;
+ const mode = modeSelect.value;
+ const amount = parseFloat(amtInput.value) || 0;
+ if (!title || amount <= 0) return;
 
-  state.expenses.push({
-    id: Date.now(),
-    day: state.activeDay || 'Thu',
-    scope,
-    title,
-    category,
-    mode,
-    amount
-  });
+ state.expenses.push({
+ id: Date.now(),
+ day: state.activeDay || 'Thu',
+ scope,
+ title,
+ category,
+ mode,
+ amount
+ });
 
-  titleInput.value = '';
-  amtInput.value = '';
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  renderDayStrip();
-  renderExpenses();
-  updateSummaryOnly();
-  titleInput.focus();
+ titleInput.value = '';
+ amtInput.value = '';
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderDayStrip();
+ renderExpenses();
+ updateSummaryOnly();
+ titleInput.focus();
 }
 
 function delExpense(id) {
-  state.expenses = state.expenses.filter(e => e.id !== id);
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  renderDayStrip();
-  renderExpenses();
-  updateSummaryOnly();
+ state.expenses = state.expenses.filter(e => e.id !== id);
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderDayStrip();
+ renderExpenses();
+ updateSummaryOnly();
 }
 
 function calcTotals(type) {
-  let totQty = 0, totAmt = 0;
-  const rateMap = {};
-  state[type].forEach(item => {
-    const qty = item.days.reduce((a, b) => a + b, 0);
-    const amt = qty * item.rate;
-    totQty += qty;
-    totAmt += amt;
-    if (qty > 0) {
-      rateMap[item.rate] = (rateMap[item.rate] || 0) + qty;
-    }
-  });
-  const avgRate = totQty > 0 ? +(totAmt / totQty).toFixed(1) : 0;
-  return { totQty, totAmt, avgRate, rateMap };
+ let totQty = 0, totAmt = 0;
+ const rateMap = {};
+ state[type].forEach(item => {
+ const qty = item.days.reduce((a, b) => a + b, 0);
+ const amt = qty * item.rate;
+ totQty += qty;
+ totAmt += amt;
+ if (qty > 0) {
+ rateMap[item.rate] = (rateMap[item.rate] || 0) + qty;
+ }
+ });
+ const avgRate = totQty > 0 ? +(totAmt / totQty).toFixed(1) : 0;
+ return { totQty, totAmt, avgRate, rateMap };
 }
 
 function formatRateBreakdown(rateMap) {
-  const keys = Object.keys(rateMap).sort((a, b) => a - b);
-  if (keys.length === 0) return 'No milk entered yet';
-  return keys.map(r => `${rateMap[r]}L @ Rs ${r}`).join(' + ');
+ const keys = Object.keys(rateMap).sort((a, b) => a - b);
+ if (keys.length === 0) return 'No milk entered yet';
+ return keys.map(r => `${rateMap[r]}L @ Rs ${r}`).join(' + ');
 }
 
 function renderMatrix(type, bodyId, colorVar) {
-  const searchId = type === 'suppliers' ? 'supSearch' : 'custSearch';
-  const q = (document.getElementById(searchId)?.value || '').toLowerCase().trim();
-  const tbody = document.getElementById(bodyId);
-  tbody.innerHTML = '';
+ const searchId = type === 'suppliers' ? 'supSearch' : 'custSearch';
+ const q = (document.getElementById(searchId)?.value || '').toLowerCase().trim();
+ const tbody = document.getElementById(bodyId);
+ tbody.innerHTML = '';
 
-  const filtered = state[type].filter(item =>
-    !q || item.name.toLowerCase().includes(q) || String(item.rate).includes(q)
-  );
+ const filtered = state[type].filter(item =>
+ !q || item.name.toLowerCase().includes(q) || String(item.rate).includes(q)
+ );
 
-  filtered.forEach(item => {
-    const qty = item.days.reduce((a, b) => a + b, 0);
-    const amt = qty * item.rate;
-    let cells = '';
-    for (let i = 0; i < 14; i++) {
-      cells += `<td><input type="number" step="0.5" inputmode="decimal" enterkeyhint="next" class="cell-in" value="${item.days[i] || ''}" oninput="updateCell('${type}', ${item.id}, ${i}, this.value)"></td>`;
-    }
-    tbody.innerHTML += `
-      <tr>
-        <td class="sticky-col">${item.name}<br><small style="color:var(--muted)">Rs ${item.rate}/L</small></td>
-        ${cells}
-        <td id="qty_${type}_${item.id}" style="font-weight:700;">${qty}</td>
-        <td id="amt_${type}_${item.id}" style="font-weight:700;color:${colorVar};">${amt}</td>
-        <td><button type="button" class="btn-danger" onclick="delParty('${type}', ${item.id})">X</button></td>
-      </tr>
-    `;
-  });
+ filtered.forEach(item => {
+ const qty = item.days.reduce((a, b) => a + b, 0);
+ const amt = qty * item.rate;
+ let cells = '';
+ for (let i = 0; i < 14; i++) {
+ cells += `<td><input type="number" step="0.5" inputmode="decimal" enterkeyhint="next" class="cell-in" value="${item.days[i] || ''}" oninput="updateCell('${type}', ${item.id}, ${i}, this.value)"></td>`;
+ }
+ tbody.innerHTML += `
+ <tr>
+ <td class="sticky-col">${item.name}<br><small style="color:var(--muted)">Rs ${item.rate}/L</small></td>
+ ${cells}
+ <td id="qty_${type}_${item.id}" style="font-weight:700;">${qty}</td>
+ <td id="amt_${type}_${item.id}" style="font-weight:700;color:${colorVar};">${amt}</td>
+ <td><button type="button" class="btn-danger" onclick="delParty('${type}', ${item.id})">X</button></td>
+ </tr>
+ `;
+ });
 }
 
 function renderDayStrip() {
-  const stats = calcExpenseTotals();
-  const strip = document.getElementById('daySelector');
-  strip.innerHTML = DAYS.map(d => {
-    const daySum = stats.dayTotals[d].ghar + stats.dayTotals[d].biz;
-    const cls = state.activeDay === d ? 'day-chip active' : 'day-chip';
-    return `<div class="${cls}" onclick="selectDay('${d}')">${d}<small>Rs ${daySum.toLocaleString()}</small></div>`;
-  }).join('');
+ const stats = calcExpenseTotals();
+ const strip = document.getElementById('daySelector');
+ strip.innerHTML = DAYS.map(d => {
+ const daySum = stats.dayTotals[d].ghar + stats.dayTotals[d].biz;
+ const cls = state.activeDay === d ? 'day-chip active' : 'day-chip';
+ return `<div class="${cls}" onclick="selectDay('${d}')">${d}<small>Rs ${daySum.toLocaleString()}</small></div>`;
+ }).join('');
 }
 
 function renderExpenses() {
-  const stats = calcExpenseTotals();
-  document.getElementById('valSelectedDayGhar').innerText = 'Rs ' + stats.selectedDayGhar.toLocaleString();
-  document.getElementById('subSelectedDayInfo').innerText = `${state.activeDay} • Ghar Rs ${stats.selectedDayGhar.toLocaleString()} | Biz Rs ${stats.selectedDayBiz.toLocaleString()}`;
+ const stats = calcExpenseTotals();
+ document.getElementById('valSelectedDayGhar').innerText = 'Rs ' + stats.selectedDayGhar.toLocaleString();
+ document.getElementById('subSelectedDayInfo').innerText = `${state.activeDay} • Ghar Rs ${stats.selectedDayGhar.toLocaleString()} | Biz Rs ${stats.selectedDayBiz.toLocaleString()}`;
 
-  document.getElementById('valWeeklyGharAuto').innerText = 'Rs ' + stats.weeklyGhar.toLocaleString();
-  document.getElementById('valWeeklyBizAuto').innerText = 'Rs ' + stats.weeklyBiz.toLocaleString();
+ document.getElementById('valWeeklyGharAuto').innerText = 'Rs ' + stats.weeklyGhar.toLocaleString();
+ document.getElementById('valWeeklyBizAuto').innerText = 'Rs ' + stats.weeklyBiz.toLocaleString();
 
-  const btnMode = document.getElementById('btnExpViewMode');
-  const lblFilter = document.getElementById('lblExpDayFilter');
-  if (state.showAllWeekExp) {
-    btnMode.innerText = `Filter: ${state.activeDay} Only`;
-    lblFilter.innerText = 'Showing all week entries (Thu–Wed):';
-  } else {
-    btnMode.innerText = 'Show All Week (Thu–Wed)';
-    lblFilter.innerText = `Showing entries for ${state.activeDay}:`;
-  }
+ const btnMode = document.getElementById('btnExpViewMode');
+ const lblFilter = document.getElementById('lblExpDayFilter');
+ if (state.showAllWeekExp) {
+ btnMode.innerText = `Filter: ${state.activeDay} Only`;
+ lblFilter.innerText = 'Showing all week entries (Thu–Wed):';
+ } else {
+ btnMode.innerText = 'Show All Week (Thu–Wed)';
+ lblFilter.innerText = `Showing entries for ${state.activeDay}:`;
+ }
 
-  const list = state.showAllWeekExp
-    ? state.expenses
-    : state.expenses.filter(e => (e.day || state.activeDay) === state.activeDay);
+ const list = state.showAllWeekExp
+ ? state.expenses
+ : state.expenses.filter(e => (e.day || state.activeDay) === state.activeDay);
 
-  const expDiv = document.getElementById('expenseList');
-  if (!list.length) {
-    expDiv.innerHTML = `<small style="color:var(--muted)">No expense entries for this view yet.</small>`;
-    return;
-  }
+ const expDiv = document.getElementById('expenseList');
+ if (!list.length) {
+ expDiv.innerHTML = `<small style="color:var(--muted)">No expense entries for this view yet.</small>`;
+ return;
+ }
 
-  expDiv.innerHTML = list.map(e => {
-    const scopeBadge = e.scope === 'home' ? '🏠 Ghar' : '💼 Biz';
-    return `
-      <div class="exp-item">
-        <span>
-          <strong>${e.title}</strong>
-          <span class="badge-pill">${e.day || state.activeDay}</span>
-          <span class="badge-pill">${scopeBadge}</span>
-          <span class="mode-pill">${e.mode || 'Cash'}</span>
-        </span>
-        <span><strong>Rs ${Number(e.amount).toLocaleString()}</strong> <button type="button" class="btn-danger" onclick="delExpense(${e.id})">X</button></span>
-      </div>
-    `;
-  }).join('');
+ expDiv.innerHTML = list.map(e => {
+ const scopeBadge = e.scope === 'home' ? '🏠 Ghar' : '💼 Biz';
+ return `
+ <div class="exp-item">
+ <span>
+ <strong>${e.title}</strong>
+ <span class="badge-pill">${e.day || state.activeDay}</span>
+ <span class="badge-pill">${scopeBadge}</span>
+ <span class="mode-pill">${e.mode || 'Cash'}</span>
+ </span>
+ <span><strong>Rs ${Number(e.amount).toLocaleString()}</strong> <button type="button" class="btn-danger" onclick="delExpense(${e.id})">X</button></span>
+ </div>
+ `;
+ }).join('');
+}
+
+
+function calcDayMilkMargin(dayIdx) {
+ const mIdx = dayIdx * 2;
+ const eIdx = dayIdx * 2 + 1;
+ let dayBuyCost = 0;
+ let daySellAmt = 0;
+ state.suppliers.forEach(s => {
+ const q = (parseFloat(s.days[mIdx]) || 0) + (parseFloat(s.days[eIdx]) || 0);
+ dayBuyCost += q * (parseFloat(s.rate) || 0);
+ });
+ state.customers.forEach(c => {
+ const q = (parseFloat(c.days[mIdx]) || 0) + (parseFloat(c.days[eIdx]) || 0);
+ daySellAmt += q * (parseFloat(c.rate) || 0);
+ });
+ return { dayBuyCost, daySellAmt, dayMargin: daySellAmt - dayBuyCost };
+}
+
+function updateMoneyAssistant(backRes, custRes, expStats, grossMilkMargin, bankSaving) {
+ const headlineEl = document.getElementById('asstLiveHeadline');
+ const todayMarginEl = document.getElementById('asstTodayMargin');
+ const todayMilkSubEl = document.getElementById('asstTodayMilkSub');
+ const dailyPaceEl = document.getElementById('asstDailyTargetPace');
+ const allowEl = document.getElementById('asstTodayAllowance');
+ const allowSubEl = document.getElementById('asstTodayAllowanceSub');
+ const guidanceListEl = document.getElementById('asstGuidanceList');
+ const tbodyEl = document.getElementById('asstDayTableBody');
+ if (!headlineEl) return;
+
+ const goalWk = Math.max(50000, state.minTarget || 50000);
+ const dailyBankShare = Math.ceil(goalWk / 7);
+ const activeDayIdx = Math.max(0, DAYS.indexOf(state.activeDay || 'Thu'));
+ const activeDayStats = calcDayMilkMargin(activeDayIdx);
+ const activeDayExp = (expStats.dayTotals[state.activeDay]?.ghar || 0) + (expStats.dayTotals[state.activeDay]?.biz || 0);
+
+ const diffFromPace = activeDayStats.dayMargin - dailyBankShare;
+ const suggestedSpendToday = Math.max(0, activeDayStats.dayMargin - dailyBankShare);
+ const extraTomorrowBuffer = diffFromPace > 0 ? Math.round(diffFromPace * 0.6) : 0;
+
+ if (todayMarginEl) {
+ todayMarginEl.innerText = 'Rs ' + activeDayStats.dayMargin.toLocaleString();
+ todayMarginEl.style.color = activeDayStats.dayMargin >= dailyBankShare ? 'var(--success)' : 'var(--danger)';
+ }
+ if (todayMilkSubEl) {
+ todayMilkSubEl.innerText = `${state.activeDay}: Bill Rs ${activeDayStats.daySellAmt.toLocaleString()} − Cost Rs ${activeDayStats.dayBuyCost.toLocaleString()}`;
+ }
+ if (dailyPaceEl) {
+ dailyPaceEl.innerText = 'Rs ' + dailyBankShare.toLocaleString() + '/day';
+ }
+
+ const cards = [];
+ if (diffFromPace < 0) {
+ const kamaiKam = Math.abs(diffFromPace);
+ const safeLowSpend = Math.max(0, Math.floor(activeDayStats.dayMargin * 0.25));
+ if (allowEl) {
+ allowEl.innerText = 'Rs ' + safeLowSpend.toLocaleString();
+ allowEl.style.color = 'var(--danger)';
+ }
+ if (allowSubEl) {
+ allowSubEl.innerText = `Kamai kam (Rs ${kamaiKam.toLocaleString()} short of daily pace)`;
+ }
+ headlineEl.innerHTML = `<div style="font-weight:800; color:var(--danger); font-size:0.95rem;">⚠️ Aaj (${state.activeDay}) Ki Kamai Target Pace Se Kam Hai</div><div style="margin-top:4px; font-size:0.86rem;">Aaj ka milk margin <strong>Rs ${activeDayStats.dayMargin.toLocaleString()}</strong> hai jo rozana ke <strong>Rs ${dailyBankShare.toLocaleString()}</strong> bank share se <strong>Rs ${kamaiKam.toLocaleString()}</strong> kam hai. Aaj sirf nihayat zaroori kharcha (taqreeban <strong>Rs ${safeLowSpend.toLocaleString()}</strong> ke andar) karein taake hafte ki <strong>Rs ${goalWk.toLocaleString()}</strong> bank bachat mutasir na ho.</div>`;
+ cards.push(`<div class="alert-box alert-warn">📉 <strong>Kam Kamai Tanbeeh:</strong> Aaj (${state.activeDay}) aapki kamai kam hui hai. Ghair-zaroori ghar ya karobari kharchay rok dein aur aaj ka kharcha <strong>Rs ${safeLowSpend.toLocaleString()}</strong> tak mehdood rakhein.</div>`);
+ } else {
+ const extraKamai = diffFromPace;
+ const maxTodaySpend = Math.max(0, suggestedSpendToday - activeDayExp);
+ if (allowEl) {
+ allowEl.innerText = '+Rs ' + extraKamai.toLocaleString() + ' Extra';
+ allowEl.style.color = 'var(--success)';
+ }
+ if (allowSubEl) {
+ allowSubEl.innerText = `Kal ke liye extra buffer: ~Rs ${extraTomorrowBuffer.toLocaleString()}`;
+ }
+ headlineEl.innerHTML = `<div style="font-weight:800; color:var(--success); font-size:0.95rem;">✅ Aaj (${state.activeDay}) Ki Kamai Behtar Hai — Extra Kharch Ki Gunjaish</div><div style="margin-top:4px; font-size:0.86rem;">Aaj ka milk margin <strong>Rs ${activeDayStats.dayMargin.toLocaleString()}</strong> hai, jo rozana target pace (<strong>Rs ${dailyBankShare.toLocaleString()}</strong>) se <strong>+Rs ${extraKamai.toLocaleString()}</strong> zyada hai. Agar zaroorat ho to aaj ghar/zaroorat par taqreeban <strong>Rs ${extraKamai.toLocaleString()}</strong> tak zyada kharch kar sakte hain (aur taqreeban <strong>Rs ${extraTomorrowBuffer.toLocaleString()}</strong> kal ki zaroorat ke liye mehfooz rakhein) taake kal ki zaroorat bhi aasani se poori ho jaye.</div>`;
+ cards.push(`<div class="alert-box alert-good">📈 <strong>Zyada Kamai Rahnumai:</strong> Aaj aapke paas <strong>+Rs ${extraKamai.toLocaleString()}</strong> ka izafi margin hai. Zaroorat ho to aaj kuch zyada kharch kar sakte hain, lekin taqreeban <strong>Rs ${extraTomorrowBuffer.toLocaleString()}</strong> kal ke liye bachayein taake kal ki zaroorat poori ho sake.</div>`);
+ }
+
+ const weeklyRemFor50k = Math.max(0, goalWk - Math.max(0, bankSaving));
+ cards.push(`<div class="alert-box alert-tip">🏦 <strong>Hafta War Bank Deposit Status:</strong> Abhi tak net bank bachat <strong>Rs ${bankSaving.toLocaleString()}</strong> hai. Hafta war <strong>Rs ${goalWk.toLocaleString()}</strong> jama karane ke liye <strong>Rs ${weeklyRemFor50k.toLocaleString()}</strong> aur darj/mehfooz karna baqi hai.</div>`);
+ guidanceListEl.innerHTML = cards.join('');
+
+ if (tbodyEl) {
+ tbodyEl.innerHTML = DAYS.map((d, idx) => {
+ const dm = calcDayMilkMargin(idx);
+ const dExp = (expStats.dayTotals[d]?.ghar || 0) + (expStats.dayTotals[d]?.biz || 0);
+ const dDiff = dm.dayMargin - dailyBankShare;
+ const statusTxt = dm.dayMargin === 0
+ ? '<span style="color:var(--muted);">No entry yet</span>'
+ : (dDiff < 0
+ ? `<span style="color:var(--danger); font-weight:700;">Kam kharch karein (Short Rs ${Math.abs(dDiff).toLocaleString()})</span>`
+ : `<span style="color:var(--success); font-weight:700;">Extra +Rs ${dDiff.toLocaleString()} (Kal buffer ~Rs ${Math.round(dDiff * 0.6).toLocaleString()})</span>`);
+ return `
+ <tr>
+ <td class="sticky-col">${d}</td>
+ <td style="font-weight:700;">Rs ${dm.dayMargin.toLocaleString()}</td>
+ <td>Rs ${dailyBankShare.toLocaleString()}</td>
+ <td>Rs ${dExp.toLocaleString()}</td>
+ <td>${statusTxt}</td>
+ </tr>
+ `;
+ }).join('');
+ }
 }
 
 function buildAutoCoach(backRes, custRes, expStats, bizProfit, bankSaving) {
-  const buyBreakdown = formatRateBreakdown(backRes.rateMap);
-  const sellBreakdown = formatRateBreakdown(custRes.rateMap);
+ const buyBreakdown = formatRateBreakdown(backRes.rateMap);
+ const sellBreakdown = formatRateBreakdown(custRes.rateMap);
 
-  const avgBuy = backRes.avgRate;
-  const avgSell = custRes.avgRate;
-  const hasBoth = backRes.totQty > 0 && custRes.totQty > 0;
-  const spreadPerLiter = hasBoth ? +(avgSell - avgBuy).toFixed(1) : 0;
+ const avgBuy = backRes.avgRate;
+ const avgSell = custRes.avgRate;
+ const hasBoth = backRes.totQty > 0 && custRes.totQty > 0;
+ const spreadPerLiter = hasBoth ? +(avgSell - avgBuy).toFixed(1) : 0;
 
-  const netMilkDiff = +(custRes.totQty - backRes.totQty).toFixed(2);
-  const milkDiffColor = netMilkDiff > 0 ? 'var(--success)' : (netMilkDiff < 0 ? 'var(--danger)' : 'var(--primary)');
-  const milkDiffLabel = netMilkDiff > 0
-    ? `+${netMilkDiff} L (Bachat / Plus)`
-    : (netMilkDiff < 0 ? `${netMilkDiff} L (Ghata / Minus)` : `0 L (Barabar)`);
+ const netMilkDiff = +(custRes.totQty - backRes.totQty).toFixed(2);
+ const milkDiffColor = netMilkDiff > 0 ? 'var(--success)' : (netMilkDiff < 0 ? 'var(--danger)' : 'var(--primary)');
+ const milkDiffLabel = netMilkDiff > 0
+ ? `+${netMilkDiff} L (Bachat / Plus)`
+ : (netMilkDiff < 0 ? `${netMilkDiff} L (Ghata / Minus)` : `0 L (Barabar)`);
 
-  const bannerEl = document.getElementById('autoRateReport');
-  bannerEl.innerHTML = `
-    <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">🤖 Auto Rate & Expense Engine (Aapki Entry Ke Mutabiq)</div>
-    <div>• <strong>Peechay Se Liya (Back Dudh):</strong> ${backRes.totQty} L | Cost: <strong>Rs ${backRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgBuy}/L</strong> (${buyBreakdown})</div>
-    <div>• <strong>Aagay Diya (Customers):</strong> ${custRes.totQty} L | Bill: <strong>Rs ${custRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgSell}/L</strong> (${sellBreakdown})</div>
-    <div>• <strong>Milk Difference (Diya − Liya):</strong> <strong style="color:${milkDiffColor}">${milkDiffLabel}</strong></div>
-    <div>• <strong>Auto Weekly Expenses:</strong> Ghar Kharcha <strong>Rs ${expStats.weeklyGhar.toLocaleString()}</strong> + Biz Expense <strong>Rs ${expStats.weeklyBiz.toLocaleString()}</strong></div>
-    <div>• <strong>Final Bank Saving:</strong> Profit (Rs ${bizProfit.toLocaleString()}) − Weekly Ghar (Rs ${expStats.weeklyGhar.toLocaleString()}) = <strong style="color:${bankSaving >= 0 ? 'var(--success)' : 'var(--danger)'}">Rs ${bankSaving.toLocaleString()}</strong></div>
-  `;
+ const bannerEl = document.getElementById('autoRateReport');
+ bannerEl.innerHTML = `
+ <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">🤖 Auto Rate & Expense Engine (Aapki Entry Ke Mutabiq)</div>
+ <div>• <strong>Peechay Se Liya (Back Dudh):</strong> ${backRes.totQty} L | Cost: <strong>Rs ${backRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgBuy}/L</strong> (${buyBreakdown})</div>
+ <div>• <strong>Aagay Diya (Customers):</strong> ${custRes.totQty} L | Bill: <strong>Rs ${custRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgSell}/L</strong> (${sellBreakdown})</div>
+ <div>• <strong>Milk Difference (Diya − Liya):</strong> <strong style="color:${milkDiffColor}">${milkDiffLabel}</strong></div>
+ <div>• <strong>Auto Weekly Expenses:</strong> Ghar Kharcha <strong>Rs ${expStats.weeklyGhar.toLocaleString()}</strong> + Biz Expense <strong>Rs ${expStats.weeklyBiz.toLocaleString()}</strong></div>
+ <div>• <strong>Final Bank Saving:</strong> Profit (Rs ${bizProfit.toLocaleString()}) − Weekly Ghar (Rs ${expStats.weeklyGhar.toLocaleString()}) = <strong style="color:${bankSaving >= 0 ? 'var(--success)' : 'var(--danger)'}">Rs ${bankSaving.toLocaleString()}</strong></div>
+ `;
 
-  document.getElementById('autoAvgBuy').innerText = `Rs ${avgBuy}/L`;
-  document.getElementById('autoAvgSell').innerText = `Rs ${avgSell}/L`;
-  const spreadEl = document.getElementById('autoSpread');
-  spreadEl.innerText = `${spreadPerLiter >= 0 ? '+' : ''}Rs ${spreadPerLiter}/L`;
-  spreadEl.style.color = spreadPerLiter >= 0 ? 'var(--success)' : 'var(--danger)';
+ document.getElementById('autoAvgBuy').innerText = `Rs ${avgBuy}/L`;
+ document.getElementById('autoAvgSell').innerText = `Rs ${avgSell}/L`;
+ const spreadEl = document.getElementById('autoSpread');
+ spreadEl.innerText = `${spreadPerLiter >= 0 ? '+' : ''}Rs ${spreadPerLiter}/L`;
+ spreadEl.style.color = spreadPerLiter >= 0 ? 'var(--success)' : 'var(--danger)';
 
-  const alertsEl = document.getElementById('coachAlerts');
-  const alerts = [];
+ const alertsEl = document.getElementById('coachAlerts');
+ const alerts = [];
 
-  if (hasBoth) {
-    if (spreadPerLiter < 20) {
-      alerts.push({
-        cls: 'alert-warn',
-        txt: `⚠️ <strong>Low Auto Spread Alert:</strong> Aapka average buy rate <strong>Rs ${avgBuy}/L</strong> aur sell rate <strong>Rs ${avgSell}/L</strong> hai (farq sirf <strong>Rs ${spreadPerLiter}/L</strong>). Rs 50k–100k weekly saving ke liye higher-rate customers (Rs 180–220) ya zyada volume barhayein.`
-      });
-    } else {
-      alerts.push({
-        cls: 'alert-good',
-        txt: `✅ <strong>Auto Rate Spread Detected:</strong> Aap peechay se average <strong>Rs ${avgBuy}/L</strong> mein le rahe hain aur aagay average <strong>Rs ${avgSell}/L</strong> mein de rahe hain — yani har liter par average <strong>Rs ${spreadPerLiter}</strong> ka farq aa raha hai.`
-      });
-    }
-  } else {
-    alerts.push({
-      cls: 'alert-tip',
-      txt: `📝 <strong>Auto Ready:</strong> Jaise hi aap Back Dudh aur Customers ke khano mein liters likhenge, app khud-ba-khud alag-alag rates ka average aur profit calculate kar degi.`
-    });
-  }
+ if (hasBoth) {
+ if (spreadPerLiter < 20) {
+ alerts.push({
+ cls: 'alert-warn',
+ txt: `⚠️ <strong>Low Auto Spread Alert:</strong> Aapka average buy rate <strong>Rs ${avgBuy}/L</strong> aur sell rate <strong>Rs ${avgSell}/L</strong> hai (farq sirf <strong>Rs ${spreadPerLiter}/L</strong>). Rs 50k–100k weekly saving ke liye higher-rate customers (Rs 180–220) ya zyada volume barhayein.`
+ });
+ } else {
+ alerts.push({
+ cls: 'alert-good',
+ txt: `✅ <strong>Auto Rate Spread Detected:</strong> Aap peechay se average <strong>Rs ${avgBuy}/L</strong> mein le rahe hain aur aagay average <strong>Rs ${avgSell}/L</strong> mein de rahe hain — yani har liter par average <strong>Rs ${spreadPerLiter}</strong> ka farq aa raha hai.`
+ });
+ }
+ } else {
+ alerts.push({
+ cls: 'alert-tip',
+ txt: `📝 <strong>Auto Ready:</strong> Jaise hi aap Back Dudh aur Customers ke khano mein liters likhenge, app khud-ba-khud alag-alag rates ka average aur profit calculate kar degi.`
+ });
+ }
 
-  if (netMilkDiff > 0) {
-    alerts.push({
-      cls: 'alert-good',
-      txt: `🟢 <strong>Milk Plus (+${netMilkDiff} L):</strong> Aapne peechay <strong>${backRes.totQty} L</strong> liya aur aagay <strong>${custRes.totQty} L</strong> diya — yani <strong style="color:var(--success)">+${netMilkDiff} L</strong> zyada / bachat aayi hai.`
-    });
-  } else if (netMilkDiff < 0) {
-    alerts.push({
-      cls: 'alert-warn',
-      txt: `🔴 <strong>Milk Minus (${netMilkDiff} L):</strong> Aapne peechay <strong>${backRes.totQty} L</strong> liya aur aagay <strong>${custRes.totQty} L</strong> diya — yani <strong style="color:var(--danger)">${netMilkDiff} L</strong> ka ghata / kam nikla hai.`
-    });
-  }
+ if (netMilkDiff > 0) {
+ alerts.push({
+ cls: 'alert-good',
+ txt: `🟢 <strong>Milk Plus (+${netMilkDiff} L):</strong> Aapne peechay <strong>${backRes.totQty} L</strong> liya aur aagay <strong>${custRes.totQty} L</strong> diya — yani <strong style="color:var(--success)">+${netMilkDiff} L</strong> zyada / bachat aayi hai.`
+ });
+ } else if (netMilkDiff < 0) {
+ alerts.push({
+ cls: 'alert-warn',
+ txt: `🔴 <strong>Milk Minus (${netMilkDiff} L):</strong> Aapne peechay <strong>${backRes.totQty} L</strong> liya aur aagay <strong>${custRes.totQty} L</strong> diya — yani <strong style="color:var(--danger)">${netMilkDiff} L</strong> ka ghata / kam nikla hai.`
+ });
+ }
 
-  if (expStats.udharTotal > 0) {
-    alerts.push({
-      cls: 'alert-tip',
-      txt: `📒 <strong>Udhar Alert:</strong> Is hafte <strong>Rs ${expStats.udharTotal.toLocaleString()}</strong> ka kharcha <strong>Udhar</strong> mein darj hai. Hafte ke aakhir mein settlement zaroor check karein.`
-    });
-  }
+ if (expStats.udharTotal > 0) {
+ alerts.push({
+ cls: 'alert-tip',
+ txt: `📒 <strong>Udhar Alert:</strong> Is hafte <strong>Rs ${expStats.udharTotal.toLocaleString()}</strong> ka kharcha <strong>Udhar</strong> mein darj hai. Hafte ke aakhir mein settlement zaroor check karein.`
+ });
+ }
 
-  const effectiveMargin = spreadPerLiter > 0 ? spreadPerLiter : 40;
-  const neededForMin = Math.max(0, state.minTarget + expStats.weeklyGhar + expStats.weeklyBiz);
-  const neededForMax = Math.max(0, state.maxTarget + expStats.weeklyGhar + expStats.weeklyBiz);
-  const litersForMin = Math.ceil(neededForMin / effectiveMargin);
-  const litersForMax = Math.ceil(neededForMax / effectiveMargin);
-  const dailyMin = (litersForMin / 7).toFixed(1);
-  const dailyMax = (litersForMax / 7).toFixed(1);
+ const effectiveMargin = spreadPerLiter > 0 ? spreadPerLiter : 40;
+ const neededForMin = Math.max(0, state.minTarget + expStats.weeklyGhar + expStats.weeklyBiz);
+ const neededForMax = Math.max(0, state.maxTarget + expStats.weeklyGhar + expStats.weeklyBiz);
+ const litersForMin = Math.ceil(neededForMin / effectiveMargin);
+ const litersForMax = Math.ceil(neededForMax / effectiveMargin);
+ const dailyMin = (litersForMin / 7).toFixed(1);
+ const dailyMax = (litersForMax / 7).toFixed(1);
 
-  if (bankSaving >= state.minTarget) {
-    alerts.push({
-      cls: 'alert-good',
-      txt: `🏆 <strong>Bank Saving Alert:</strong> Auto weekly Ghar kharcha (Rs ${expStats.weeklyGhar.toLocaleString()}) nikalne ke baad aapki net bank bachat <strong>Rs ${bankSaving.toLocaleString()}</strong> ban rahi hai.`
-    });
-  } else {
-    const gap = Math.max(0, state.minTarget - bankSaving);
-    alerts.push({
-      cls: 'alert-tip',
-      txt: `🎯 <strong>50k–100k Saving Plan (Auto):</strong> Mojooda margin (~Rs ${effectiveMargin}/L) aur auto expenses ke hisab se kam az kam Rs ${state.minTarget.toLocaleString()} bank bachat ke liye lagbhag <strong>${litersForMin} L/hafta</strong> (<strong>${dailyMin} L/din</strong>) ka margin chahiye. Abhi min target mein <strong>Rs ${gap.toLocaleString()}</strong> ka farq hai.`
-    });
-  }
+ if (bankSaving >= state.minTarget) {
+ alerts.push({
+ cls: 'alert-good',
+ txt: `🏆 <strong>Bank Saving Alert:</strong> Auto weekly Ghar kharcha (Rs ${expStats.weeklyGhar.toLocaleString()}) nikalne ke baad aapki net bank bachat <strong>Rs ${bankSaving.toLocaleString()}</strong> ban rahi hai.`
+ });
+ } else {
+ const gap = Math.max(0, state.minTarget - bankSaving);
+ alerts.push({
+ cls: 'alert-tip',
+ txt: `🎯 <strong>50k–100k Saving Plan (Auto):</strong> Mojooda margin (~Rs ${effectiveMargin}/L) aur auto expenses ke hisab se kam az kam Rs ${state.minTarget.toLocaleString()} bank bachat ke liye lagbhag <strong>${litersForMin} L/hafta</strong> (<strong>${dailyMin} L/din</strong>) ka margin chahiye. Abhi min target mein <strong>Rs ${gap.toLocaleString()}</strong> ka farq hai.`
+ });
+ }
 
-  alertsEl.innerHTML = alerts.map(a => `<div class="alert-box ${a.cls}">${a.txt}</div>`).join('');
+ alertsEl.innerHTML = alerts.map(a => `<div class="alert-box ${a.cls}">${a.txt}</div>`).join('');
 
-  document.getElementById('simAvgMargin').innerText = `Rs ${effectiveMargin}/L`;
-  document.getElementById('simLiters50k').innerText = `${litersForMin} L/wk`;
-  document.getElementById('simLiters100k').innerText = `${litersForMax} L/wk`;
-  document.getElementById('simNote').innerText =
-    `Auto Formula: (Saving Goal + Auto Ghar Rs ${expStats.weeklyGhar.toLocaleString()} + Auto Biz Rs ${expStats.weeklyBiz.toLocaleString()}) ÷ Rs ${effectiveMargin}/L = ~${dailyMin} L/day for 50k saving, ~${dailyMax} L/day for 100k saving.`;
+ document.getElementById('simAvgMargin').innerText = `Rs ${effectiveMargin}/L`;
+ document.getElementById('simLiters50k').innerText = `${litersForMin} L/wk`;
+ document.getElementById('simLiters100k').innerText = `${litersForMax} L/wk`;
+ document.getElementById('simNote').innerText =
+ `Auto Formula: (Saving Goal + Auto Ghar Rs ${expStats.weeklyGhar.toLocaleString()} + Auto Biz Rs ${expStats.weeklyBiz.toLocaleString()}) ÷ Rs ${effectiveMargin}/L = ~${dailyMin} L/day for 50k saving, ~${dailyMax} L/day for 100k saving.`;
 }
 
 function updateSummaryOnly() {
-  const backRes = calcTotals('suppliers');
-  const custRes = calcTotals('customers');
-  const expStats = calcExpenseTotals();
+ const backRes = calcTotals('suppliers');
+ const custRes = calcTotals('customers');
+ const expStats = calcExpenseTotals();
 
-  const diffQty = +(custRes.totQty - backRes.totQty).toFixed(2);
-  document.getElementById('resBackQty').innerText = backRes.totQty + ' L';
-  document.getElementById('resCustQty').innerText = custRes.totQty + ' L';
-  const diffEl = document.getElementById('resDiffQty');
-  diffEl.innerText = (diffQty > 0 ? '+' : '') + diffQty + ' L';
-  diffEl.style.color = diffQty > 0 ? 'var(--success)' : (diffQty < 0 ? 'var(--danger)' : 'var(--primary)');
+ const diffQty = +(custRes.totQty - backRes.totQty).toFixed(2);
+ document.getElementById('resBackQty').innerText = backRes.totQty + ' L';
+ document.getElementById('resCustQty').innerText = custRes.totQty + ' L';
+ const diffEl = document.getElementById('resDiffQty');
+ diffEl.innerText = (diffQty > 0 ? '+' : '') + diffQty + ' L';
+ diffEl.style.color = diffQty > 0 ? 'var(--success)' : (diffQty < 0 ? 'var(--danger)' : 'var(--primary)');
 
-  const bizProfit = custRes.totAmt - backRes.totAmt - expStats.weeklyBiz;
-  document.getElementById('resSales').innerText = 'Rs ' + custRes.totAmt.toLocaleString();
-  document.getElementById('resBackCost').innerText = 'Rs ' + backRes.totAmt.toLocaleString();
-  document.getElementById('resExp').innerText = 'Rs ' + expStats.weeklyBiz.toLocaleString();
+ const grossMilkMargin = custRes.totAmt - backRes.totAmt;
+ const goal50k = Math.max(50000, state.minTarget || 50000);
+ const safeWeeklySpend = grossMilkMargin - goal50k;
+ const safeDailySpend = Math.floor(safeWeeklySpend / 7);
+ const currentDaySpent = (expStats.selectedDayGhar || 0) + (expStats.selectedDayBiz || 0);
+ const remainingToday = safeDailySpend - currentDaySpent;
 
-  const bizEl = document.getElementById('resBizProfit');
-  bizEl.innerText = 'Rs ' + bizProfit.toLocaleString();
-  bizEl.style.color = bizProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+ const mmGrossEl = document.getElementById('mmGrossMargin');
+ const mmSafeWkEl = document.getElementById('mmSafeWeeklySpend');
+ const mmSafeDyEl = document.getElementById('mmSafeDailySpend');
+ const mmRemEl = document.getElementById('mmDailyRemaining');
+ const mmAdviceEl = document.getElementById('mmActionAdvice');
 
-  const bankSaving = bizProfit - expStats.weeklyGhar;
-  document.getElementById('resHomeAlloc').innerText = 'Rs ' + expStats.weeklyGhar.toLocaleString();
-  document.getElementById('subResGharDetail').innerText = `Today (${state.activeDay}): Rs ${expStats.selectedDayGhar.toLocaleString()}`;
+ if (mmGrossEl) mmGrossEl.innerText = 'Rs ' + grossMilkMargin.toLocaleString();
+ if (mmSafeWkEl) {
+ mmSafeWkEl.innerText = 'Rs ' + safeWeeklySpend.toLocaleString();
+ mmSafeWkEl.style.color = safeWeeklySpend >= 0 ? 'var(--success)' : 'var(--danger)';
+ }
+ if (mmSafeDyEl) {
+ mmSafeDyEl.innerText = 'Rs ' + safeDailySpend.toLocaleString() + '/day';
+ mmSafeDyEl.style.color = safeDailySpend >= 0 ? 'var(--accent)' : 'var(--danger)';
+ }
+ if (mmRemEl) {
+ mmRemEl.innerText = `Today (${state.activeDay}) spent: Rs ${currentDaySpent.toLocaleString()} | Left: Rs ${remainingToday.toLocaleString()}`;
+ }
+ if (mmAdviceEl) {
+ if (safeWeeklySpend >= 0) {
+ mmAdviceEl.className = 'alert-box alert-good';
+ mmAdviceEl.innerHTML = `✅ <strong>Rs ${goal50k.toLocaleString()} Bank Goal Plan:</strong> Aapka gross milk margin <strong>Rs ${grossMilkMargin.toLocaleString()}</strong> hai. Agar aap poore hafte mein ghar + karobar ka kul kharcha <strong>Rs ${safeWeeklySpend.toLocaleString()}</strong> (yani rozana lagbhag <strong>Rs ${safeDailySpend.toLocaleString()}/din</strong>) ke andar rakhein, to hafte ke aakhir mein <strong>Rs ${goal50k.toLocaleString()}</strong> bank mein jama ho sakte hain. (Abhi tak is hafte kul kharcha <strong>Rs ${expStats.weeklyAllExp.toLocaleString()}</strong> darj hai).`;
+ } else {
+ const shortfall = Math.abs(safeWeeklySpend);
+ mmAdviceEl.className = 'alert-box alert-warn';
+ mmAdviceEl.innerHTML = `⚠️ <strong>Rs ${goal50k.toLocaleString()} Goal Gap:</strong> Mojooda milk margin (<strong>Rs ${grossMilkMargin.toLocaleString()}</strong>) mein Rs ${goal50k.toLocaleString()} bank saving ke baad kharchay ke liye <strong>Rs ${shortfall.toLocaleString()}</strong> ki kami aa rahi hai. Is ke liye ya to sale rate/volume barhayein ya rozana kharchay sakhti se mehdood rakhein.`;
+ }
+ }
 
-  const bankEl = document.getElementById('resBankSave');
-  bankEl.innerText = 'Rs ' + bankSaving.toLocaleString();
-  bankEl.style.color = bankSaving >= state.minTarget ? 'var(--success)' : (bankSaving >= 0 ? 'var(--primary)' : 'var(--danger)');
+ const bizProfit = custRes.totAmt - backRes.totAmt - expStats.weeklyBiz;
+ document.getElementById('resSales').innerText = 'Rs ' + custRes.totAmt.toLocaleString();
+ document.getElementById('resBackCost').innerText = 'Rs ' + backRes.totAmt.toLocaleString();
+ document.getElementById('resExp').innerText = 'Rs ' + expStats.weeklyBiz.toLocaleString();
 
-  document.getElementById('resUdharTotal').innerText = 'Rs ' + expStats.udharTotal.toLocaleString();
-  document.getElementById('subUdharDetail').innerText = `Cash Rs ${expStats.cashTotal.toLocaleString()} | Raast Rs ${expStats.raastTotal.toLocaleString()}`;
+ const bizEl = document.getElementById('resBizProfit');
+ bizEl.innerText = 'Rs ' + bizProfit.toLocaleString();
+ bizEl.style.color = bizProfit >= 0 ? 'var(--success)' : 'var(--danger)';
 
-  document.getElementById('lblTargetRange').innerText = `Target: Rs ${state.minTarget.toLocaleString()} - ${state.maxTarget.toLocaleString()}`;
-  const pct = Math.max(0, Math.min(100, (bankSaving / state.maxTarget) * 100));
-  const bar = document.getElementById('bankProgress');
-  bar.style.width = pct + '%';
+ const bankSaving = bizProfit - expStats.weeklyGhar;
+ document.getElementById('resHomeAlloc').innerText = 'Rs ' + expStats.weeklyGhar.toLocaleString();
+ document.getElementById('subResGharDetail').innerText = `Today (${state.activeDay}): Rs ${expStats.selectedDayGhar.toLocaleString()}`;
 
-  const statusBadge = document.getElementById('goalStatus');
-  if (bankSaving >= state.maxTarget) {
-    bar.style.background = 'var(--success)';
-    statusBadge.style.background = 'var(--success)';
-    statusBadge.style.color = '#fff';
-    statusBadge.innerText = 'MashaAllah! Max Bank Target Achieved!';
-  } else if (bankSaving >= state.minTarget) {
-    bar.style.background = 'var(--primary)';
-    statusBadge.style.background = 'var(--primary)';
-    statusBadge.style.color = '#fff';
-    statusBadge.innerText = `Min Target Met! (Rs ${(state.maxTarget - bankSaving).toLocaleString()} away from Max)`;
-  } else {
-    bar.style.background = 'var(--accent)';
-    statusBadge.style.background = 'var(--accent)';
-    statusBadge.style.color = '#000';
-    const short = Math.max(0, state.minTarget - bankSaving);
-    statusBadge.innerText = `Rs ${short.toLocaleString()} more needed for Min Bank Target`;
-  }
+ const bankEl = document.getElementById('resBankSave');
+ bankEl.innerText = 'Rs ' + bankSaving.toLocaleString();
+ bankEl.style.color = bankSaving >= state.minTarget ? 'var(--success)' : (bankSaving >= 0 ? 'var(--primary)' : 'var(--danger)');
 
-  const reqWeeklyProfit = state.minTarget + expStats.weeklyGhar + expStats.weeklyBiz;
-  const reqDailyProfit = Math.ceil(reqWeeklyProfit / 7);
-  document.getElementById('dailyReqTip').innerText = `Daily Net Profit Needed (Auto Ghar + Min Bank Saving): Rs ${reqDailyProfit.toLocaleString()} / day`;
+ document.getElementById('resUdharTotal').innerText = 'Rs ' + expStats.udharTotal.toLocaleString();
+ document.getElementById('subUdharDetail').innerText = `Cash Rs ${expStats.cashTotal.toLocaleString()} | Raast Rs ${expStats.raastTotal.toLocaleString()}`;
 
-  buildAutoCoach(backRes, custRes, expStats, bizProfit, bankSaving);
+ document.getElementById('lblTargetRange').innerText = `Target: Rs ${state.minTarget.toLocaleString()} - ${state.maxTarget.toLocaleString()}`;
+ const pct = Math.max(0, Math.min(100, (bankSaving / state.maxTarget) * 100));
+ const pctBadge = document.getElementById('bankGoalPctBadge');
+ if (pctBadge) {
+ const rawPct = state.maxTarget > 0 ? Math.round((bankSaving / state.maxTarget) * 100) : 0;
+ pctBadge.innerText = rawPct + '%';
+ }
+ const bar = document.getElementById('bankProgress');
+ bar.style.width = pct + '%';
 
-  const histEl = document.getElementById('historyList');
-  if (state.history && state.history.length > 0) {
-    const cumBank = state.history.reduce((sum, h) => sum + (Number(h.bankSave) || 0), 0);
-    const cumGhar = state.history.reduce((sum, h) => sum + (Number(h.gharExp) || 0), 0);
-    const cumBiz = state.history.reduce((sum, h) => sum + (Number(h.bizExp) || 0), 0);
+ const statusBadge = document.getElementById('goalStatus');
+ if (bankSaving >= state.maxTarget) {
+ bar.style.background = 'var(--success)';
+ statusBadge.style.background = 'var(--success)';
+ statusBadge.style.color = '#fff';
+ statusBadge.innerText = 'MashaAllah! Max Bank Target Achieved!';
+ } else if (bankSaving >= state.minTarget) {
+ bar.style.background = 'var(--primary)';
+ statusBadge.style.background = 'var(--primary)';
+ statusBadge.style.color = '#fff';
+ statusBadge.innerText = `Min Target Met! (Rs ${(state.maxTarget - bankSaving).toLocaleString()} away from Max)`;
+ } else {
+ bar.style.background = 'var(--accent)';
+ statusBadge.style.background = 'var(--accent)';
+ statusBadge.style.color = '#000';
+ const short = Math.max(0, state.minTarget - bankSaving);
+ statusBadge.innerText = `Rs ${short.toLocaleString()} more needed for Min Bank Target`;
+ }
 
-    const rollupHeader = `
-      <div class="aligned-row" style="margin-bottom: 10px;">
-        <div class="aligned-box highlight-box">
-          <div class="aligned-label">Rolled-Up Closed Weeks Bank</div>
-          <div class="aligned-value" style="color: var(--success);">Rs ${cumBank.toLocaleString()}</div>
-          <div class="aligned-sub">${state.history.length} closed week(s)</div>
-        </div>
-        <div class="aligned-box">
-          <div class="aligned-label">Rolled-Up Ghar Kharcha</div>
-          <div class="aligned-value" style="color: var(--accent);">Rs ${cumGhar.toLocaleString()}</div>
-          <div class="aligned-sub">Archived weeks Ghar sum</div>
-        </div>
-        <div class="aligned-box">
-          <div class="aligned-label">Rolled-Up Biz Expense</div>
-          <div class="aligned-value" style="color: var(--danger);">Rs ${cumBiz.toLocaleString()}</div>
-          <div class="aligned-sub">Archived weeks Biz sum</div>
-        </div>
-      </div>
-    `;
+ const reqWeeklyProfit = state.minTarget + expStats.weeklyGhar + expStats.weeklyBiz;
+ const reqDailyProfit = Math.ceil(reqWeeklyProfit / 7);
+ document.getElementById('dailyReqTip').innerText = `Daily Net Profit Needed (Auto Ghar + Min Bank Saving): Rs ${reqDailyProfit.toLocaleString()} / day`;
 
-    const rows = state.history.map((h, idx) => `
-      <div class="exp-item">
-        <div>
-          <strong>Week #${state.history.length - idx} (${h.date})</strong><br>
-          <small style="color:var(--muted)">In: ${h.backQty}L | Out: ${h.custQty}L | Ghar: Rs ${Number(h.gharExp || 0).toLocaleString()} | Biz Exp: Rs ${Number(h.bizExp || 0).toLocaleString()}</small>
-        </div>
-        <div style="text-align:right;">
-          <strong style="color:${h.bankSave >= state.minTarget ? 'var(--success)' : 'var(--primary)'}">Bank: Rs ${Number(h.bankSave).toLocaleString()}</strong><br>
-          <small style="color:var(--muted)">Kamai: Rs ${Number(h.bizProfit).toLocaleString()}</small>
-        </div>
-      </div>
-    `).join('');
+ buildAutoCoach(backRes, custRes, expStats, bizProfit, bankSaving);
+ updateMoneyAssistant(backRes, custRes, expStats, grossMilkMargin, bankSaving);
 
-    histEl.innerHTML = rollupHeader + rows;
-  }
+ const histEl = document.getElementById('historyList');
+ if (state.history && state.history.length > 0) {
+ const cumBank = state.history.reduce((sum, h) => sum + (Number(h.bankSave) || 0), 0);
+ const cumGhar = state.history.reduce((sum, h) => sum + (Number(h.gharExp) || 0), 0);
+ const cumBiz = state.history.reduce((sum, h) => sum + (Number(h.bizExp) || 0), 0);
+
+ const rollupHeader = `
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Rolled-Up Closed Weeks Bank</div>
+ <div class="aligned-value" style="color: var(--success);">Rs ${cumBank.toLocaleString()}</div>
+ <div class="aligned-sub">${state.history.length} closed week(s)</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Rolled-Up Ghar Kharcha</div>
+ <div class="aligned-value" style="color: var(--accent);">Rs ${cumGhar.toLocaleString()}</div>
+ <div class="aligned-sub">Archived weeks Ghar sum</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Rolled-Up Biz Expense</div>
+ <div class="aligned-value" style="color: var(--danger);">Rs ${cumBiz.toLocaleString()}</div>
+ <div class="aligned-sub">Archived weeks Biz sum</div>
+ </div>
+ </div>
+ `;
+
+ const rows = state.history.map((h, idx) => `
+ <div class="exp-item">
+ <div>
+ <strong>Week #${state.history.length - idx} (${h.date})</strong><br>
+ <small style="color:var(--muted)">In: ${h.backQty}L | Out: ${h.custQty}L | Ghar: Rs ${Number(h.gharExp || 0).toLocaleString()} | Biz Exp: Rs ${Number(h.bizExp || 0).toLocaleString()}</small>
+ </div>
+ <div style="text-align:right;">
+ <strong style="color:${h.bankSave >= state.minTarget ? 'var(--success)' : 'var(--primary)'}">Bank: Rs ${Number(h.bankSave).toLocaleString()}</strong><br>
+ <small style="color:var(--muted)">Kamai: Rs ${Number(h.bizProfit).toLocaleString()}</small>
+ </div>
+ </div>
+ `).join('');
+
+ histEl.innerHTML = rollupHeader + rows;
+ }
 }
 
 function renderAll() {
-  document.getElementById('minTarget').value = state.minTarget;
-  document.getElementById('maxTarget').value = state.maxTarget;
-  renderDayStrip();
-  renderMatrix('suppliers', 'supBody', 'var(--danger)');
-  renderMatrix('customers', 'custBody', 'var(--success)');
-  renderExpenses();
-  updateSummaryOnly();
+ document.getElementById('minTarget').value = state.minTarget;
+ document.getElementById('maxTarget').value = state.maxTarget;
+ renderDayStrip();
+ renderMatrix('suppliers', 'supBody', 'var(--danger)');
+ renderMatrix('customers', 'custBody', 'var(--success)');
+ renderExpenses();
+ updateSummaryOnly();
 }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Enter') {
-    const active = document.activeElement;
-    if (!active || active.tagName !== 'INPUT') return;
+ if (e.key === 'Enter') {
+ const active = document.activeElement;
+ if (!active || active.tagName !== 'INPUT') return;
 
-    if (active.form) {
-      e.preventDefault();
-      const inputs = Array.from(active.form.querySelectorAll('input'));
-      const idx = inputs.indexOf(active);
-      if (idx > -1 && idx < inputs.length - 1) {
-        inputs[idx + 1].focus();
-        inputs[idx + 1].select();
-      } else {
-        active.form.requestSubmit ? active.form.requestSubmit() : active.form.submit();
-      }
-      return;
-    }
+ if (active.form) {
+ e.preventDefault();
+ const inputs = Array.from(active.form.querySelectorAll('input'));
+ const idx = inputs.indexOf(active);
+ if (idx > -1 && idx < inputs.length - 1) {
+ inputs[idx + 1].focus();
+ inputs[idx + 1].select();
+ } else {
+ active.form.requestSubmit ? active.form.requestSubmit() : active.form.submit();
+ }
+ return;
+ }
 
-    if (active.classList.contains('cell-in')) {
-      e.preventDefault();
-      const allCells = Array.from(document.querySelectorAll('.section.active .cell-in'));
-      const idx = allCells.indexOf(active);
-      if (idx > -1 && idx < allCells.length - 1) {
-        allCells[idx + 1].focus();
-        allCells[idx + 1].select();
-      }
-    }
-  }
+ if (active.classList.contains('cell-in')) {
+ e.preventDefault();
+ const allCells = Array.from(document.querySelectorAll('.section.active .cell-in'));
+ const idx = allCells.indexOf(active);
+ if (idx > -1 && idx < allCells.length - 1) {
+ allCells[idx + 1].focus();
+ allCells[idx + 1].select();
+ }
+ }
+ }
 });
 
 function exportBackup() {
-  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'al-hafiz-register-v10-v0.01-backup.json';
-  a.click();
+ const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'al-hafiz-register-v12-v0.01-backup.json';
+ a.click();
 }
 
 function importBackup(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      if (parsed && Array.isArray(parsed.suppliers) && Array.isArray(parsed.customers)) {
-        state = { ...state, ...parsed };
-        localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-        applyTheme();
-        applyLang();
-        renderAll();
-        alert('Backup restored successfully!');
-      } else {
-        alert('Invalid backup file.');
-      }
-    } catch (err) {
-      alert('Could not read JSON file.');
-    }
-  };
-  reader.readAsText(file);
-  event.target.value = '';
+ const file = event.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = function(e) {
+ try {
+ const parsed = JSON.parse(e.target.result);
+ if (parsed && Array.isArray(parsed.suppliers) && Array.isArray(parsed.customers)) {
+ state = { ...state, ...parsed };
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ applyTheme();
+ applyLang();
+ renderAll();
+ alert('Backup restored successfully!');
+ } else {
+ alert('Invalid backup file.');
+ }
+ } catch (err) {
+ alert('Could not read JSON file.');
+ }
+ };
+ reader.readAsText(file);
+ event.target.value = '';
 }
 
 function exportCSV() {
-  let csv = "Type,Name,Rate,Thu-M,Thu-E,Fri-M,Fri-E,Sat-M,Sat-E,Sun-M,Sun-E,Mon-M,Mon-E,Tue-M,Tue-E,Wed-M,Wed-E,Total Qty,Total Amount\n";
-  state.suppliers.forEach(s => {
-    const qty = s.days.reduce((a, b) => a + b, 0);
-    csv += `Back Dudh,"${s.name}",${s.rate},${s.days.join(',')},${qty},${qty * s.rate}\n`;
-  });
-  state.customers.forEach(c => {
-    const qty = c.days.reduce((a, b) => a + b, 0);
-    csv += `Customer,"${c.name}",${c.rate},${c.days.join(',')},${qty},${qty * c.rate}\n`;
-  });
-  const blob = new Blob([csv], { type: 'text/csv' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'al-hafiz-register-v10-v0.01-report.csv';
-  a.click();
+ let csv = "Type,Name,Rate,Thu-M,Thu-E,Fri-M,Fri-E,Sat-M,Sat-E,Sun-M,Sun-E,Mon-M,Mon-E,Tue-M,Tue-E,Wed-M,Wed-E,Total Qty,Total Amount\n";
+ state.suppliers.forEach(s => {
+ const qty = s.days.reduce((a, b) => a + b, 0);
+ csv += `Back Dudh,"${s.name}",${s.rate},${s.days.join(',')},${qty},${qty * s.rate}\n`;
+ });
+ state.customers.forEach(c => {
+ const qty = c.days.reduce((a, b) => a + b, 0);
+ csv += `Customer,"${c.name}",${c.rate},${c.days.join(',')},${qty},${qty * c.rate}\n`;
+ });
+ const blob = new Blob([csv], { type: 'text/csv' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'al-hafiz-register-v12-v0.01-report.csv';
+ a.click();
 }
 
 
 async function pushToCloud() {
-  const statusEl = document.getElementById('cloudStatusMsg');
-  if (typeof window.cloudSyncSave !== 'function') {
-    if (statusEl) statusEl.innerText = 'Cloud module loading...';
-    return;
-  }
-  if (statusEl) statusEl.innerText = 'Saving to Firebase...';
-  const res = await window.cloudSyncSave(state, 'al_hafiz_main');
-  if (statusEl) {
-    statusEl.innerText = res.ok
-      ? '✅ Saved to Firebase Cloud (' + new Date().toLocaleTimeString() + ')'
-      : '⚠️ Cloud Save note: ' + res.msg + ' (Check Firestore rules or full API key)';
-  }
+ const statusEl = document.getElementById('cloudStatusMsg');
+ if (typeof window.cloudSyncSave !== 'function') {
+ if (statusEl) statusEl.innerText = 'Cloud module loading...';
+ return;
+ }
+ if (statusEl) statusEl.innerText = 'Saving to Firebase...';
+ const res = await window.cloudSyncSave(state, 'al_hafiz_main');
+ if (statusEl) {
+ statusEl.innerText = res.ok
+ ? '✅ Saved to Firebase Cloud (' + new Date().toLocaleTimeString() + ')'
+ : '⚠️ Cloud Save note: ' + res.msg + ' (Check Firestore rules or full API key)';
+ }
 }
 
 async function pullFromCloud() {
-  const statusEl = document.getElementById('cloudStatusMsg');
-  if (typeof window.cloudSyncLoad !== 'function') {
-    if (statusEl) statusEl.innerText = 'Cloud module loading...';
-    return;
+ const statusEl = document.getElementById('cloudStatusMsg');
+ if (typeof window.cloudSyncLoad !== 'function') {
+ if (statusEl) statusEl.innerText = 'Cloud module loading...';
+ return;
+ }
+ if (statusEl) statusEl.innerText = 'Loading from Firebase...';
+ const res = await window.cloudSyncLoad('al_hafiz_main');
+ if (res.ok && res.data) {
+ state = { ...state, ...res.data };
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ applyTheme();
+ applyLang();
+ renderAll();
+ if (statusEl) statusEl.innerText = '✅ Restored from Firebase Cloud!';
+ } else {
+ if (statusEl) statusEl.innerText = '⚠️ Cloud Restore note: ' + res.msg;
+ }
+}
+
+const SLIDE_SPEEDS = ['20s', '30s', '50s'];
+let slideSpeedIdx = 0;
+function toggleSlideInterval() {
+  slideSpeedIdx = (slideSpeedIdx + 1) % SLIDE_SPEEDS.length;
+  const dur = SLIDE_SPEEDS[slideSpeedIdx];
+  const tickerBox = document.querySelector('.ticker');
+  const btn = document.getElementById('slideIntervalBtn');
+  if (tickerBox) {
+    tickerBox.style.setProperty('--slide-duration', dur);
   }
-  if (statusEl) statusEl.innerText = 'Loading from Firebase...';
-  const res = await window.cloudSyncLoad('al_hafiz_main');
-  if (res.ok && res.data) {
-    state = { ...state, ...res.data };
-    localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-    applyTheme();
-    applyLang();
-    renderAll();
-    if (statusEl) statusEl.innerText = '✅ Restored from Firebase Cloud!';
-  } else {
-    if (statusEl) statusEl.innerText = '⚠️ Cloud Restore note: ' + res.msg;
+  if (btn) {
+    const icon = dur === '20s' ? '⏱' : (dur === '30s' ? '⏲' : '⏳');
+    btn.innerText = `${icon} ${dur}`;
+  }
+  if (typeof window.trackFirebaseEvent === 'function') {
+    window.trackFirebaseEvent('slide_speed_change', { speed: dur });
   }
 }
 
+
+let slidePaused = false;
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  if (!el) return;
+  el.innerText = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function toggleSlidePause() {
+  slidePaused = !slidePaused;
+  const tickerBox = document.querySelector('.ticker');
+  const btn = document.getElementById('slidePauseBtn');
+  if (tickerBox) tickerBox.classList.toggle('paused', slidePaused);
+  if (btn) btn.innerText = slidePaused ? '▶' : '⏸';
+  showToast(slidePaused ? 'Arabic slide paused' : 'Arabic slide running');
+}
+
+function buildTextSummary() {
+  const backRes = calcTotals('suppliers');
+  const custRes = calcTotals('customers');
+  const expStats = calcExpenseTotals();
+  const bizProfit = custRes.totAmt - backRes.totAmt - expStats.weeklyBiz;
+  const bankSaving = bizProfit - expStats.weeklyGhar;
+  const diffQty = +(custRes.totQty - backRes.totQty).toFixed(2);
+  return [
+    '🥛 *Al Hafiz Register — Weekly Summary*',
+    `• Back Dudh (In): ${backRes.totQty} L | Cost: Rs ${backRes.totAmt.toLocaleString()}`,
+    `• Customer Supply (Out): ${custRes.totQty} L | Sales: Rs ${custRes.totAmt.toLocaleString()}`,
+    `• Milk Diff (Out - In): ${diffQty >= 0 ? '+' : ''}${diffQty} L`,
+    `• Weekly Biz Exp: Rs ${expStats.weeklyBiz.toLocaleString()} | Ghar Kharcha: Rs ${expStats.weeklyGhar.toLocaleString()}`,
+    `• Safe Daily Spend (Ghar+Biz for 50k Bank): Rs ${Math.floor((custRes.totAmt - backRes.totAmt - 50000) / 7).toLocaleString()}/day`,
+    `• Net Profit: Rs ${bizProfit.toLocaleString()}`,
+    `• *Net Bank Saving: Rs ${bankSaving.toLocaleString()}*`
+  ].join('\n');
+}
+
+function copyWeeklyReport() {
+  const txt = buildTextSummary();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('Weekly summary copied!')).catch(() => {});
+  }
+  showToast('Weekly summary ready!');
+}
+
+function shareWhatsAppReport() {
+  const txt = buildTextSummary();
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener,noreferrer');
+}
+
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+ navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 window.state = state;
 
 window.applyRemoteState = function(remoteData, updatedAt) {
-  if (!remoteData || typeof remoteData !== "object") return;
-  state = {
-    ...state,
-    ...remoteData,
-    suppliers: Array.isArray(remoteData.suppliers) ? remoteData.suppliers : state.suppliers,
-    customers: Array.isArray(remoteData.customers) ? remoteData.customers : state.customers,
-    expenses: Array.isArray(remoteData.expenses) ? remoteData.expenses : state.expenses,
-    history: Array.isArray(remoteData.history) ? remoteData.history : state.history
-  };
-  window.state = state;
-  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
-  applyTheme();
-  applyLang();
-  renderAll();
-  const statusEl = document.getElementById('cloudStatusMsg');
-  if (statusEl) {
-    statusEl.innerText = '🔄 Live synced from Firebase Cloud' + (updatedAt ? ' (' + new Date(updatedAt).toLocaleTimeString() + ')' : '');
-  }
+ if (!remoteData || typeof remoteData !== "object") return;
+ state = {
+ ...state,
+ ...remoteData,
+ suppliers: Array.isArray(remoteData.suppliers) ? remoteData.suppliers : state.suppliers,
+ customers: Array.isArray(remoteData.customers) ? remoteData.customers : state.customers,
+ expenses: Array.isArray(remoteData.expenses) ? remoteData.expenses : state.expenses,
+ history: Array.isArray(remoteData.history) ? remoteData.history : state.history
+ };
+ window.state = state;
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ applyTheme();
+ applyLang();
+ renderAll();
+ const statusEl = document.getElementById('cloudStatusMsg');
+ if (statusEl) {
+ statusEl.innerText = '🔄 Live synced from Firebase Cloud' + (updatedAt ? ' (' + new Date(updatedAt).toLocaleTimeString() + ')' : '');
+ }
 };
 
 const _origSwitchTab = switchTab;
 switchTab = function(id, el) {
-  _origSwitchTab(id, el);
-  if (typeof window.trackFirebaseEvent === 'function') {
-    window.trackFirebaseEvent('tab_switch', { tab_name: id });
-  }
+ _origSwitchTab(id, el);
+ if (typeof window.trackFirebaseEvent === 'function') {
+ window.trackFirebaseEvent('tab_switch', { tab_name: id });
+ }
 };
 
 const _origToggleTheme = toggleTheme;
 toggleTheme = function() {
-  _origToggleTheme();
-  if (typeof window.trackFirebaseEvent === 'function') {
-    window.trackFirebaseEvent('theme_toggle', { theme: state.theme });
-  }
+ _origToggleTheme();
+ if (typeof window.trackFirebaseEvent === 'function') {
+ window.trackFirebaseEvent('theme_toggle', { theme: state.theme });
+ }
 };
 
 const _origChangeLang = changeLang;
 changeLang = function() {
-  _origChangeLang();
-  if (typeof window.trackFirebaseEvent === 'function') {
-    window.trackFirebaseEvent('language_change', { language: state.lang });
-  }
+ _origChangeLang();
+ if (typeof window.trackFirebaseEvent === 'function') {
+ window.trackFirebaseEvent('language_change', { language: state.lang });
+ }
 };
 
 const _origSaveAndResetWeek = saveAndResetWeek;
 saveAndResetWeek = function() {
-  _origSaveAndResetWeek();
-  if (typeof window.trackFirebaseEvent === 'function') {
-    window.trackFirebaseEvent('week_closed_archived', { closed_weeks_count: state.history.length });
-  }
-  if (typeof window.pushToCloud === 'function') {
-    window.pushToCloud();
-  }
+ _origSaveAndResetWeek();
+ if (typeof window.trackFirebaseEvent === 'function') {
+ window.trackFirebaseEvent('week_closed_archived', { closed_weeks_count: state.history.length });
+ }
+ if (typeof window.pushToCloud === 'function') {
+ window.pushToCloud();
+ }
 };
 
 const _origSave = save;
 save = function() {
-  window.state = state;
-  _origSave();
+ window.state = state;
+ _origSave();
 };
 
 applyTheme();
@@ -1418,121 +2447,122 @@ renderAll();
 </script>
 <!-- Firebase Cloud Sync, Analytics & App Connectivity Engine -->
 <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+ // Import the functions you need from the SDKs you need
+ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+ import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+ import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+ // TODO: Add SDKs for Firebase products that you want to use
+ // https://firebase.google.com/docs/web/setup#available-libraries
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyDqnVbKOZ1rbhQsaAm_7eOaUGBAD3HMPtc",
-    authDomain: "al-hafiz-register.firebaseapp.com",
-    projectId: "al-hafiz-register",
-    storageBucket: "al-hafiz-register.firebasestorage.app",
-    messagingSenderId: "671571846440",
-    appId: "1:671571846440:web:13da587b1d495d98635c1d",
-    measurementId: "G-SXSDVQ68CK"
-  };
+ // Your web app's Firebase configuration
+ // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+ const firebaseConfig = {
+ apiKey: "AIzaSyDqnVbKOZ1rbhQsaAm_7eOaUGBAD3HMPtc",
+ authDomain: "al-hafiz-register.firebaseapp.com",
+ projectId: "al-hafiz-register",
+ storageBucket: "al-hafiz-register.firebasestorage.app",
+ messagingSenderId: "671571846440",
+ appId: "1:671571846440:web:13da587b1d495d98635c1d",
+ measurementId: "G-SXSDVQ68CK"
+ };
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const db = getFirestore(app);
+ // Initialize Firebase
+ const app = initializeApp(firebaseConfig);
+ const analytics = getAnalytics(app);
+ const db = getFirestore(app);
 
-  window.firebaseApp = app;
-  window.firebaseAnalytics = analytics;
-  window.firebaseDb = db;
-  window.firebaseConfigActive = firebaseConfig;
+ window.firebaseApp = app;
+ window.firebaseAnalytics = analytics;
+ window.firebaseDb = db;
+ window.firebaseConfigActive = firebaseConfig;
 
-  let unsubscribeLiveDoc = null;
-  let lastCloudPushTime = 0;
+ let unsubscribeLiveDoc = null;
+ let lastCloudPushTime = 0;
 
-  window.trackFirebaseEvent = function(eventName, params = {}) {
-    try {
-      if (analytics && typeof logEvent === "function") {
-        logEvent(analytics, eventName, {
-          ...params,
-          app_name: "Al Hafiz Register",
-          measurement_id: firebaseConfig.measurementId
-        });
-      }
-      if (typeof window.dataLayer !== "undefined" && Array.isArray(window.dataLayer)) {
-        window.dataLayer.push({
-          event: eventName,
-          firebase_measurement_id: firebaseConfig.measurementId,
-          ...params
-        });
-      }
-    } catch (e) {
-      // Ignore analytics errors offline
-    }
-  };
+ window.trackFirebaseEvent = function(eventName, params = {}) {
+ try {
+ if (analytics && typeof logEvent === "function") {
+ logEvent(analytics, eventName, {
+ ...params,
+ app_name: "Al Hafiz Register",
+ measurement_id: firebaseConfig.measurementId
+ });
+ }
+ if (typeof window.dataLayer !== "undefined" && Array.isArray(window.dataLayer)) {
+ window.dataLayer.push({
+ event: eventName,
+ firebase_measurement_id: firebaseConfig.measurementId,
+ ...params
+ });
+ }
+ } catch (e) {
+ // Ignore analytics errors offline
+ }
+ };
 
-  window.cloudSyncSave = async function(currentState, customKey = "al_hafiz_main") {
-    if (!db) return { ok: false, msg: "Firestore not initialized" };
-    try {
-      lastCloudPushTime = Date.now();
-      await setDoc(doc(db, "al_hafiz_registers", customKey), {
-        appName: "Al Hafiz Register",
-        projectId: firebaseConfig.projectId,
-        measurementId: firebaseConfig.measurementId,
-        updatedAt: new Date().toISOString(),
-        data: currentState
-      }, { merge: true });
-      window.trackFirebaseEvent("cloud_sync_save", { doc_key: customKey });
-      return { ok: true, msg: "Cloud saved" };
-    } catch (e) {
-      return { ok: false, msg: e.message || "Cloud save failed" };
-    }
-  };
+ window.cloudSyncSave = async function(currentState, customKey = "al_hafiz_main") {
+ if (!db) return { ok: false, msg: "Firestore not initialized" };
+ try {
+ lastCloudPushTime = Date.now();
+ await setDoc(doc(db, "al_hafiz_registers", customKey), {
+ appName: "Al Hafiz Register",
+ projectId: firebaseConfig.projectId,
+ measurementId: firebaseConfig.measurementId,
+ updatedAt: new Date().toISOString(),
+ data: currentState
+ }, { merge: true });
+ window.trackFirebaseEvent("cloud_sync_save", { doc_key: customKey });
+ return { ok: true, msg: "Cloud saved" };
+ } catch (e) {
+ return { ok: false, msg: e.message || "Cloud save failed" };
+ }
+ };
 
-  window.cloudSyncLoad = async function(customKey = "al_hafiz_main") {
-    if (!db) return { ok: false, msg: "Firestore not initialized" };
-    try {
-      const snap = await getDoc(doc(db, "al_hafiz_registers", customKey));
-      if (snap.exists() && snap.data()?.data) {
-        window.trackFirebaseEvent("cloud_sync_load", { doc_key: customKey });
-        return { ok: true, data: snap.data().data, updatedAt: snap.data().updatedAt };
-      }
-      return { ok: false, msg: "No cloud record found" };
-    } catch (e) {
-      return { ok: false, msg: e.message || "Cloud load failed" };
-    }
-  };
+ window.cloudSyncLoad = async function(customKey = "al_hafiz_main") {
+ if (!db) return { ok: false, msg: "Firestore not initialized" };
+ try {
+ const snap = await getDoc(doc(db, "al_hafiz_registers", customKey));
+ if (snap.exists() && snap.data()?.data) {
+ window.trackFirebaseEvent("cloud_sync_load", { doc_key: customKey });
+ return { ok: true, data: snap.data().data, updatedAt: snap.data().updatedAt };
+ }
+ return { ok: false, msg: "No cloud record found" };
+ } catch (e) {
+ return { ok: false, msg: e.message || "Cloud load failed" };
+ }
+ };
 
-  window.startFirebaseLiveSync = function(customKey = "al_hafiz_main") {
-    if (!db || typeof onSnapshot !== "function") return;
-    if (unsubscribeLiveDoc) unsubscribeLiveDoc();
-    try {
-      unsubscribeLiveDoc = onSnapshot(doc(db, "al_hafiz_registers", customKey), (snap) => {
-        if (!snap.exists()) return;
-        const payload = snap.data();
-        if (!payload || !payload.data) return;
-        if (Date.now() - lastCloudPushTime < 2500) return;
+ window.startFirebaseLiveSync = function(customKey = "al_hafiz_main") {
+ if (!db || typeof onSnapshot !== "function") return;
+ if (unsubscribeLiveDoc) unsubscribeLiveDoc();
+ try {
+ unsubscribeLiveDoc = onSnapshot(doc(db, "al_hafiz_registers", customKey), (snap) => {
+ if (!snap.exists()) return;
+ const payload = snap.data();
+ if (!payload || !payload.data) return;
+ if (Date.now() - lastCloudPushTime < 2500) return;
 
-        const incomingStr = JSON.stringify(payload.data);
-        const currentStr = JSON.stringify(window.state || {});
-        if (incomingStr !== currentStr && typeof window.applyRemoteState === "function") {
-          window.applyRemoteState(payload.data, payload.updatedAt);
-        }
-      }, (err) => {
-        const statusEl = document.getElementById("cloudStatusMsg");
-        if (statusEl && navigator.onLine) {
-          statusEl.innerText = "ℹ️ Firebase listener: " + (err.message || "Offline/Permission check");
-        }
-      });
-    } catch (e) {
-      // Safe fallback
-    }
-  };
+ const incomingStr = JSON.stringify(payload.data);
+ const currentStr = JSON.stringify(window.state || {});
+ if (incomingStr !== currentStr && typeof window.applyRemoteState === "function") {
+ window.applyRemoteState(payload.data, payload.updatedAt);
+ }
+ }, (err) => {
+ const statusEl = document.getElementById("cloudStatusMsg");
+ if (statusEl && navigator.onLine) {
+ statusEl.innerText = "ℹ️ Firebase listener: " + (err.message || "Offline/Permission check");
+ }
+ });
+ } catch (e) {
+ // Safe fallback
+ }
+ };
 
-  window.trackFirebaseEvent("app_loaded", { page: window.location.pathname || "/" });
-  window.startFirebaseLiveSync("al_hafiz_main");
+ window.trackFirebaseEvent("app_loaded", { page: window.location.pathname || "/" });
+ window.startFirebaseLiveSync("al_hafiz_main");
 </script>
 <!-- End Firebase Cloud Sync, Analytics & App Connectivity Engine -->
 
+<div id="toastBanner" class="toast-banner"></div>
 </body>
 </html>
