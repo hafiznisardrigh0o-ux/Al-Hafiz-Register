@@ -1348,16 +1348,80 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+window.state = state;
+
+window.applyRemoteState = function(remoteData, updatedAt) {
+  if (!remoteData || typeof remoteData !== "object") return;
+  state = {
+    ...state,
+    ...remoteData,
+    suppliers: Array.isArray(remoteData.suppliers) ? remoteData.suppliers : state.suppliers,
+    customers: Array.isArray(remoteData.customers) ? remoteData.customers : state.customers,
+    expenses: Array.isArray(remoteData.expenses) ? remoteData.expenses : state.expenses,
+    history: Array.isArray(remoteData.history) ? remoteData.history : state.history
+  };
+  window.state = state;
+  localStorage.setItem('alhafiz_reg_v10', JSON.stringify(state));
+  applyTheme();
+  applyLang();
+  renderAll();
+  const statusEl = document.getElementById('cloudStatusMsg');
+  if (statusEl) {
+    statusEl.innerText = '🔄 Live synced from Firebase Cloud' + (updatedAt ? ' (' + new Date(updatedAt).toLocaleTimeString() + ')' : '');
+  }
+};
+
+const _origSwitchTab = switchTab;
+switchTab = function(id, el) {
+  _origSwitchTab(id, el);
+  if (typeof window.trackFirebaseEvent === 'function') {
+    window.trackFirebaseEvent('tab_switch', { tab_name: id });
+  }
+};
+
+const _origToggleTheme = toggleTheme;
+toggleTheme = function() {
+  _origToggleTheme();
+  if (typeof window.trackFirebaseEvent === 'function') {
+    window.trackFirebaseEvent('theme_toggle', { theme: state.theme });
+  }
+};
+
+const _origChangeLang = changeLang;
+changeLang = function() {
+  _origChangeLang();
+  if (typeof window.trackFirebaseEvent === 'function') {
+    window.trackFirebaseEvent('language_change', { language: state.lang });
+  }
+};
+
+const _origSaveAndResetWeek = saveAndResetWeek;
+saveAndResetWeek = function() {
+  _origSaveAndResetWeek();
+  if (typeof window.trackFirebaseEvent === 'function') {
+    window.trackFirebaseEvent('week_closed_archived', { closed_weeks_count: state.history.length });
+  }
+  if (typeof window.pushToCloud === 'function') {
+    window.pushToCloud();
+  }
+};
+
+const _origSave = save;
+save = function() {
+  window.state = state;
+  _origSave();
+};
+
 applyTheme();
 applyLang();
 renderAll();
 </script>
-<!-- Firebase Cloud Sync & Backup Engine -->
+<!-- Firebase Cloud Sync, Analytics & App Connectivity Engine -->
 <script type="module">
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+  import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+  import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
   // TODO: Add SDKs for Firebase products that you want to use
   // https://firebase.google.com/docs/web/setup#available-libraries
 
@@ -1369,41 +1433,68 @@ renderAll();
     projectId: "al-hafiz-register",
     storageBucket: "al-hafiz-register.firebasestorage.app",
     messagingSenderId: "671571846440",
-    appId: "1:671571846440:web:1db038096a84eefc635c1d",
-    measurementId: "G-FCGJ9MNQQ2"
+    appId: "1:671571846440:web:13da587b1d495d98635c1d",
+    measurementId: "G-SXSDVQ68CK"
   };
 
   // Initialize Firebase
-  let db = null;
-  let analytics = null;
-  try {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    if (typeof window !== "undefined") {
-      analytics = getAnalytics(app);
-    }
-  } catch (err) {
-    console.warn("Firebase init notice:", err);
-  }
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
 
-  window.cloudSyncSave = async function(currentState, customKey = "default_register") {
-    if (!db) return { ok: false, msg: "Firebase not initialized" };
+  window.firebaseApp = app;
+  window.firebaseAnalytics = analytics;
+  window.firebaseDb = db;
+  window.firebaseConfigActive = firebaseConfig;
+
+  let unsubscribeLiveDoc = null;
+  let lastCloudPushTime = 0;
+
+  window.trackFirebaseEvent = function(eventName, params = {}) {
     try {
+      if (analytics && typeof logEvent === "function") {
+        logEvent(analytics, eventName, {
+          ...params,
+          app_name: "Al Hafiz Register",
+          measurement_id: firebaseConfig.measurementId
+        });
+      }
+      if (typeof window.dataLayer !== "undefined" && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({
+          event: eventName,
+          firebase_measurement_id: firebaseConfig.measurementId,
+          ...params
+        });
+      }
+    } catch (e) {
+      // Ignore analytics errors offline
+    }
+  };
+
+  window.cloudSyncSave = async function(currentState, customKey = "al_hafiz_main") {
+    if (!db) return { ok: false, msg: "Firestore not initialized" };
+    try {
+      lastCloudPushTime = Date.now();
       await setDoc(doc(db, "al_hafiz_registers", customKey), {
+        appName: "Al Hafiz Register",
+        projectId: firebaseConfig.projectId,
+        measurementId: firebaseConfig.measurementId,
         updatedAt: new Date().toISOString(),
         data: currentState
       }, { merge: true });
+      window.trackFirebaseEvent("cloud_sync_save", { doc_key: customKey });
       return { ok: true, msg: "Cloud saved" };
     } catch (e) {
       return { ok: false, msg: e.message || "Cloud save failed" };
     }
   };
 
-  window.cloudSyncLoad = async function(customKey = "default_register") {
-    if (!db) return { ok: false, msg: "Firebase not initialized" };
+  window.cloudSyncLoad = async function(customKey = "al_hafiz_main") {
+    if (!db) return { ok: false, msg: "Firestore not initialized" };
     try {
       const snap = await getDoc(doc(db, "al_hafiz_registers", customKey));
       if (snap.exists() && snap.data()?.data) {
+        window.trackFirebaseEvent("cloud_sync_load", { doc_key: customKey });
         return { ok: true, data: snap.data().data, updatedAt: snap.data().updatedAt };
       }
       return { ok: false, msg: "No cloud record found" };
@@ -1411,8 +1502,37 @@ renderAll();
       return { ok: false, msg: e.message || "Cloud load failed" };
     }
   };
+
+  window.startFirebaseLiveSync = function(customKey = "al_hafiz_main") {
+    if (!db || typeof onSnapshot !== "function") return;
+    if (unsubscribeLiveDoc) unsubscribeLiveDoc();
+    try {
+      unsubscribeLiveDoc = onSnapshot(doc(db, "al_hafiz_registers", customKey), (snap) => {
+        if (!snap.exists()) return;
+        const payload = snap.data();
+        if (!payload || !payload.data) return;
+        if (Date.now() - lastCloudPushTime < 2500) return;
+
+        const incomingStr = JSON.stringify(payload.data);
+        const currentStr = JSON.stringify(window.state || {});
+        if (incomingStr !== currentStr && typeof window.applyRemoteState === "function") {
+          window.applyRemoteState(payload.data, payload.updatedAt);
+        }
+      }, (err) => {
+        const statusEl = document.getElementById("cloudStatusMsg");
+        if (statusEl && navigator.onLine) {
+          statusEl.innerText = "ℹ️ Firebase listener: " + (err.message || "Offline/Permission check");
+        }
+      });
+    } catch (e) {
+      // Safe fallback
+    }
+  };
+
+  window.trackFirebaseEvent("app_loaded", { page: window.location.pathname || "/" });
+  window.startFirebaseLiveSync("al_hafiz_main");
 </script>
-<!-- End Firebase Cloud Sync & Backup Engine -->
+<!-- End Firebase Cloud Sync, Analytics & App Connectivity Engine -->
 
 </body>
 </html>
