@@ -396,7 +396,8 @@ select, button {
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 .table-wrap {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 62vh;
   border: 1px solid var(--border);
   border-bottom: 4px solid #064e3b;
   border-radius: 14px;
@@ -895,6 +896,22 @@ th.sticky-col {
   border-left: 5px solid #f59e0b;
 }
 
+
+/* Lock Day (Thu-Wed) and M/E headers while scrolling down table */
+.table-wrap thead tr:first-child th {
+  position: sticky;
+  top: 0;
+  z-index: 13;
+}
+.table-wrap thead tr:first-child th.sticky-col {
+  z-index: 16;
+}
+.table-wrap thead tr.sub-th th {
+  position: sticky;
+  top: 31px;
+  z-index: 13;
+}
+
 </style>
 </head>
 <body>
@@ -926,10 +943,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tabs">
  <div class="tab active" onclick="switchTab('backmilk', this)" id="tabBack">Back Dudh</div>
  <div class="tab" onclick="switchTab('supply', this)" id="tabCust">Customers</div>
- <div class="tab" onclick="switchTab('expenses', this)" id="tabExp">Home & Exp</div>
+ <div class="tab" onclick="switchTab('dailyview', this)" id="tabDaily">📅 Day-by-Day</div>
+ <div class="tab" onclick="switchTab('expenses', this)" id="tabExp">🏠 Ghar & Exp</div>
+ <div class="tab" onclick="switchTab('monthlyview', this)" id="tabMonthly">🗓️ Monthly</div>
  <div class="tab" onclick="switchTab('summary', this)" id="tabSum">Results & Bank</div>
  <div class="tab" onclick="switchTab('coach', this)" id="tabCoach">Smart Coach</div>
  <div class="tab" onclick="switchTab('assistant', this)" id="tabAssistant">💼 Assistant</div>
+ <div class="tab" onclick="switchTab('homehub', this)" id="tabHomeHub">🏡 Home</div>
 </div>
 
 <!-- SMART COACH & AUTO ENGINE TAB -->
@@ -1167,18 +1187,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
 
  <div class="card">
- <div class="card-title" id="secBizExp">Add Daily Expense (Ghar Sabzi/Ration or Biz Petrol/Ice)</div>
+ <div class="card-title" id="secBizExp">Add Daily Expense / Ghar Nakaal (Petrol, Bachon Ki Kharchi, Wife, Sabzi, Doctor & More)</div>
  <form class="form-row" onsubmit="event.preventDefault(); addExpense();">
  <select id="expScope" class="inline-sel" style="max-width:130px;">
  <option value="home" id="optScopeHome">🏠 Ghar</option>
  <option value="biz" id="optScopeBiz">💼 Biz</option>
  </select>
  <input type="text" id="expTitle" placeholder="e.g. Petrol 200, Ghar Sabzi 300" enterkeyhint="next" autocomplete="off">
- <select id="expCat" class="inline-sel" style="max-width:130px;">
- <option value="Ghar/Sabzi">🥬 Ghar/Sabzi</option>
- <option value="Fuel">⛽ Fuel</option>
- <option value="Ice/Chiller">🧊 Ice/Chiller</option>
- <option value="Staff/Shop">🏪 Shop/Staff</option>
+ <select id="expCat" class="inline-sel" style="max-width:165px;">
+ <option value="Duty Petrol">⛽ Duty Petrol (گاڑی پیٹرول)</option>
+ <option value="Bachon Ki Kharchi">🧒 Bachon Ki Kharchi (بچوں کی خرچی)</option>
+ <option value="Wife / Ghar Kaam">👩 Wife / Ghar Kaam</option>
+ <option value="Sabzi / Ration">🥬 Sabzi / Ration (سبزی و راشن)</option>
+ <option value="Doctor / Sehat">🩺 Doctor / Sehat (بیماری و ڈاکٹر)</option>
+ <option value="Ghar / Nakaal">🏠 Ghar / Nakaal (گھر و نکال)</option>
+ <option value="Bijli / Gas / Bill">💡 Bijli / Gas / Bill</option>
+ <option value="Dawat / Mehman">🍽️ Dawat / Mehman</option>
+ <option value="Kapray / Joote">👕 Kapray / Joote</option>
+ <option value="Ice/Chiller">🧊 Ice/Chiller (Biz)</option>
+ <option value="Staff/Shop">🏪 Shop/Staff (Biz)</option>
  <option value="Other">📦 Other</option>
  </select>
  <select id="expMode" class="inline-sel" style="max-width:110px;">
@@ -1197,6 +1224,214 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  </div>
  <div id="expenseList"></div>
+ </div>
+</div>
+
+
+
+ <div class="card">
+ <div class="card-title">📊 Ghar Nakaal & Kharchay Ki Tafseel (By Category)</div>
+ <div id="expCatSummary"><small style="color:var(--muted)">No expense entries yet.</small></div>
+ </div>
+
+<!-- DAY-BY-DAY DAILY REPORT TAB -->
+<div id="dailyview" class="section">
+ <div class="card">
+ <div class="card-title" id="secDailyTitle">📅 Day-by-Day Rozana Hisab (Pehle Din Se Aaj Tak)</div>
+ <div class="day-strip" id="dailyPageSelector"></div>
+ <div class="auto-summary-banner" id="dailyPageBanner"></div>
+
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Peechay Se Dudh Uthaya (In)</div>
+ <div class="aligned-value" id="dyBackQty" style="color: var(--primary);">0 L</div>
+ <div class="aligned-sub" id="dyBackSub">Thu–Wed selected day (M+E)</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Aagay Dudh Diya (Out)</div>
+ <div class="aligned-value" id="dyCustQty" style="color: var(--success);">0 L</div>
+ <div class="aligned-sub" id="dyCustSub">Customers total today</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Dudh Zyada (+) / Kam (-)</div>
+ <div class="aligned-value" id="dyDiffQty">0 L</div>
+ <div class="aligned-sub">Out − In today</div>
+ </div>
+ </div>
+
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Aaj Ke Paise Mile (Sales)</div>
+ <div class="aligned-value" id="dySalesAmt" style="color: var(--success);">Rs 0</div>
+ <div class="aligned-sub">Customer bill today</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Peechay Dene Hain (Back Cost)</div>
+ <div class="aligned-value" id="dyBackCostAmt" style="color: var(--danger);">Rs 0</div>
+ <div class="aligned-sub">Supplier milk cost today</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Ghar Ka Kharcha (Aaj)</div>
+ <div class="aligned-value" id="dyGharAmt" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="dyBizSub">Biz exp today: Rs 0</div>
+ </div>
+ </div>
+
+ <div class="stat-box">
+ <div class="stat-lbl">Aaj Ki Saf Bachat / Net (Sales − Back Cost − Ghar & Biz Exp)</div>
+ <div class="stat-val" id="dyNetAmt" style="font-size: 1.15rem;">Rs 0</div>
+ </div>
+ </div>
+
+ <div class="card" style="padding: 8px;">
+ <div class="card-title" style="padding: 4px 6px 0;">📊 Poore Hafte Ka Day-by-Day Table (Jab Hafta Mukammal Ho Tab Weekly Rزلٹ Dekhein)</div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th class="sticky-col">Day</th>
+ <th>In (L)</th>
+ <th>Out (L)</th>
+ <th>+/− (L)</th>
+ <th>Mile (Rs)</th>
+ <th>Dene Hain (Rs)</th>
+ <th>Ghar Exp</th>
+ <th>Biz Exp</th>
+ <th>Day Net</th>
+ </tr>
+ </thead>
+ <tbody id="dailyPageTableBody"></tbody>
+ </table>
+ </div>
+ </div>
+</div>
+
+
+<!-- MONTHLY RESULT & ARCHIVE TAB -->
+<div id="monthlyview" class="section">
+ <div class="card">
+ <div class="card-title" id="secMonthlyTitle">🗓️ Poore Mahine Ka Result (In, Out, Paise, Kharchay & Bachat)</div>
+ <div class="auto-summary-banner" id="monthlyPageBanner"></div>
+
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ka Dudh Uthaya (Total In)</div>
+ <div class="aligned-value" id="moBackQty" style="color: var(--primary);">0 L</div>
+ <div class="aligned-sub" id="moBackSub">Closed weeks + current week In</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ka Dudh Diya (Total Out)</div>
+ <div class="aligned-value" id="moCustQty" style="color: var(--success);">0 L</div>
+ <div class="aligned-sub" id="moCustSub">Closed weeks + current week Out</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Mahine Ka Dudh +/− (Out − In)</div>
+ <div class="aligned-value" id="moDiffQty">0 L</div>
+ <div class="aligned-sub">Pooray mahine ka farq</div>
+ </div>
+ </div>
+
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ki Kul Sales (+)</div>
+ <div class="aligned-value" id="moSalesAmt" style="color: var(--success);">Rs 0</div>
+ <div class="aligned-sub">Closed + current week customer bill</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ki Back Cost (-)</div>
+ <div class="aligned-value" id="moBackCostAmt" style="color: var(--danger);">Rs 0</div>
+ <div class="aligned-sub">Closed + current week supplier cost</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ke Kharchay (Biz + Ghar)</div>
+ <div class="aligned-value" id="moExpAmt" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="moExpSub">Biz: Rs 0 | Ghar: Rs 0</div>
+ </div>
+ </div>
+
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Mahine Ki Saf Kamai (Net Profit)</div>
+ <div class="aligned-value" id="moNetProfit" style="color: var(--primary);">Rs 0</div>
+ <div class="aligned-sub">Sales − Back Cost − Biz Exp</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Mahine Ki Bank Bachat</div>
+ <div class="aligned-value" id="moBankSave" style="font-size: 1.15rem;">Rs 0</div>
+ <div class="aligned-sub">Net Profit − Ghar Kharcha</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Shamil Haftay (Weeks Count)</div>
+ <div class="aligned-value" id="moWeeksCount" style="color: var(--text);">0</div>
+ <div class="aligned-sub" id="moWeeksSub">Archived + active week</div>
+ </div>
+ </div>
+
+ <div class="quick-bar">
+ <button type="button" class="btn-primary" onclick="downloadMonthBackup()">💾 Download Month Backup (JSON)</button>
+ <button type="button" class="btn-accent" onclick="exportMonthCSV()">📊 Export Month CSV</button>
+ <button type="button" class="btn-outline" onclick="startNewMonthClean()">🔄 Start New Month (Clear Month Data)</button>
+ </div>
+ </div>
+
+ <div class="card" style="padding: 8px;">
+ <div class="card-title" style="padding: 4px 6px 0;">📋 Mahine Ke Haftay / Hisab Ka Rollup</div>
+ <div class="table-wrap">
+ <table>
+ <thead>
+ <tr>
+ <th class="sticky-col">Period</th>
+ <th>In (L)</th>
+ <th>Out (L)</th>
+ <th>+/− (L)</th>
+ <th>Sales (Rs)</th>
+ <th>Back Cost (Rs)</th>
+ <th>Biz Exp</th>
+ <th>Ghar Exp</th>
+ <th>Net Profit</th>
+ <th>Bank Save</th>
+ </tr>
+ </thead>
+ <tbody id="monthlyTableBody"></tbody>
+ </table>
+ </div>
+ </div>
+</div>
+
+
+<!-- HOME HUB TAB (PLACED AT THE LAST) -->
+<div id="homehub" class="section">
+ <div class="card" style="border: 2px solid var(--primary);">
+ <div class="card-title">🏡 Al Hafiz Home Hub — Rozana Hisab, Ghar Nakaal & Bank Bachat</div>
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box">
+ <div class="aligned-label">Aaj Ka Dudh (+/−)</div>
+ <div class="aligned-value" id="hhTodayMilkDiff">0 L</div>
+ <div class="aligned-sub" id="hhTodayMilkSub">In vs Out today</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Hafta War Ghar Kharcha</div>
+ <div class="aligned-value" id="hhWeeklyGhar" style="color: var(--accent);">Rs 0</div>
+ <div class="aligned-sub" id="hhGharTopCat">Top item: None yet</div>
+ </div>
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Mojooda Bank Bachat</div>
+ <div class="aligned-value" id="hhBankSave" style="color: var(--success);">Rs 0</div>
+ <div class="aligned-sub" id="hhBankGoalNote">Target: Rs 50,000+</div>
+ </div>
+ </div>
+ <div class="quick-bar">
+ <button type="button" class="btn-primary" onclick="jumpToTab('backmilk')">🥛 Back Dudh Entry</button>
+ <button type="button" class="btn-primary" onclick="jumpToTab('supply')">🧾 Customer Entry</button>
+ <button type="button" class="btn-accent" onclick="jumpToTab('dailyview')">📅 Day-by-Day</button>
+ <button type="button" class="btn-outline" onclick="jumpToTab('expenses')">🏠 Ghar & Exp</button>
+ <button type="button" class="btn-outline" onclick="save(); showToast('Data saved & synced!'); if(typeof pushToCloud==='function') pushToCloud();">💾 Save Now</button>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">📋 Ghar Nakaal & Kharchay Ki Madat (Category Summary)</div>
+ <div id="hhCatBreakdown"><small style="color:var(--muted)">Abhi koi kharcha darj nahi hua.</small></div>
  </div>
 </div>
 
@@ -1317,6 +1552,8 @@ const DAYS = ['Thu', 'Fri', 'Sat', 'Sun', 'Mon', 'Tue', 'Wed'];
 
 const i18n = {
  en: {
+ tabDaily: "📅 Day-by-Day",
+ secDailyTitle: "📅 Day-by-Day Daily Breakdown",
  tabAssistant: "💼 Assistant",
  appTitle: "Al Hafiz Register",
  tabCoach: "Smart Coach", tabBack: "Back Dudh", tabCust: "Customers", tabExp: "Home & Exp", tabSum: "Results & Bank",
@@ -1345,6 +1582,8 @@ const i18n = {
  ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
  },
  ur: {
+ tabDaily: "📅 ڈے بائے ڈے",
+ secDailyTitle: "📅 ڈے بائے ڈے روزانہ حساب (پہلے دن کا حساب، پھر ہفتہ)",
  tabAssistant: "💼 اسسٹنٹ",
  appTitle: "الحافظ رجسٹر",
  tabCoach: "سمارٹ کوچ", tabBack: "بیک دودھ", tabCust: "کسٹمرز", tabExp: "گھر و خرچ", tabSum: "رزلٹ و بینک",
@@ -1373,6 +1612,8 @@ const i18n = {
  ticker: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ • صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَسَلَّمَ • اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ • اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ • اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا • رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ • وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ"
  },
  sd: {
+ tabDaily: "📅 ڏينهن وار",
+ secDailyTitle: "📅 ڏينهن وار روزاني حساب",
  tabAssistant: "💼 اسسٽنٽ",
  appTitle: "الحافظ رجسٽر",
  tabCoach: "سمارٽ ڪوچ", tabBack: "بيڪ کير", tabCust: "گراهڪ", tabExp: "گهر ۽ خرچ", tabSum: "رزلٽ ۽ بينڪ",
@@ -1464,6 +1705,8 @@ function applyLang() {
  document.getElementById('tabBack').innerText = t.tabBack;
  document.getElementById('tabCust').innerText = t.tabCust;
  document.getElementById('tabExp').innerText = t.tabExp;
+ if(document.getElementById('tabDaily')) document.getElementById('tabDaily').innerText = t.tabDaily || '📅 Day-by-Day';
+ if(document.getElementById('secDailyTitle') && t.secDailyTitle) document.getElementById('secDailyTitle').innerText = t.secDailyTitle;
  document.getElementById('tabSum').innerText = t.tabSum;
 
  document.getElementById('supName').placeholder = t.supName;
@@ -1528,12 +1771,30 @@ function switchTab(id, el) {
  updateSummaryOnly();
 }
 
+
+function getSystemTodayDayName() {
+  const jsDay = new Date().getDay();
+  const map = { 0: 'Sun', 1: 'Mon', 2: 'Tue', 3: 'Wed', 4: 'Thu', 5: 'Fri', 6: 'Sat' };
+  return map[jsDay] || 'Thu';
+}
+
+function syncActiveDayWithToday(forceToday = false) {
+  const todayDay = getSystemTodayDayName();
+  if (forceToday || !state.manualDayOverride) {
+    state.activeDay = todayDay;
+    state.manualDayOverride = false;
+  }
+  return state.activeDay;
+}
+
 function selectDay(day) {
  state.activeDay = day;
+ state.manualDayOverride = (day !== getSystemTodayDayName());
  state.showAllWeekExp = false;
  localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
  renderDayStrip();
  renderExpenses();
+ if (typeof calcExpenseTotals === 'function') renderDailyPage(calcExpenseTotals());
  updateSummaryOnly();
 }
 
@@ -1664,6 +1925,9 @@ function saveAndResetWeek() {
  date: new Date().toLocaleDateString(),
  backQty: back.totQty,
  custQty: cust.totQty,
+ diffQty: +(cust.totQty - back.totQty).toFixed(2),
+ backCost: back.totAmt,
+ custSales: cust.totAmt,
  bizProfit,
  gharExp: expStats.weeklyGhar,
  bizExp: expStats.weeklyBiz,
@@ -1673,9 +1937,129 @@ function saveAndResetWeek() {
  state.suppliers.forEach(s => s.days = Array(14).fill(0));
  state.customers.forEach(c => c.days = Array(14).fill(0));
  state.expenses = [];
+ state.manualDayOverride = false;
+ state.activeDay = getSystemTodayDayName();
  localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
  renderAll();
+
+setInterval(() => {
+  const today = getSystemTodayDayName();
+  if (!state.manualDayOverride && state.activeDay !== today) {
+    state.activeDay = today;
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+    renderDayStrip();
+    renderExpenses();
+    if (typeof calcExpenseTotals === 'function') renderDailyPage(calcExpenseTotals());
+    updateSummaryOnly();
+  }
+}, 60000);
+window.addEventListener('focus', () => {
+  const today = getSystemTodayDayName();
+  if (!state.manualDayOverride && state.activeDay !== today) {
+    state.activeDay = today;
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+    renderDayStrip();
+    renderExpenses();
+    if (typeof calcExpenseTotals === 'function') renderDailyPage(calcExpenseTotals());
+    updateSummaryOnly();
+  }
+});
+
+
+function syncTableStickyHeaders() {
+  document.querySelectorAll('.table-wrap').forEach(wrap => {
+    const firstRow = wrap.querySelector('thead tr:first-child');
+    const subRow = wrap.querySelector('thead tr.sub-th');
+    if (firstRow && subRow) {
+      const h = firstRow.getBoundingClientRect().height || 31;
+      subRow.querySelectorAll('th').forEach(th => {
+        th.style.top = h + 'px';
+      });
+    }
+  });
+}
+window.addEventListener('resize', syncTableStickyHeaders);
+setTimeout(syncTableStickyHeaders, 120);
+
  }
+}
+
+
+function quickPickExpCat(scope, defaultTitle, catValue) {
+ const scopeEl = document.getElementById('expScope');
+ const titleEl = document.getElementById('expTitle');
+ const catEl = document.getElementById('expCat');
+ const amtEl = document.getElementById('expAmount');
+ if (scopeEl) scopeEl.value = scope;
+ if (catEl) {
+ const found = Array.from(catEl.options).some(o => o.value === catValue);
+ if (found) catEl.value = catValue;
+ }
+ if (titleEl && !titleEl.value.trim()) {
+ titleEl.value = defaultTitle;
+ }
+ if (amtEl) {
+ amtEl.focus();
+ }
+}
+
+
+function jumpToTab(tabId) {
+ const tabEls = Array.from(document.querySelectorAll('.tab'));
+ const targetEl = tabEls.find(el => (el.getAttribute('onclick') || '').includes("'" + tabId + "'"));
+ if (targetEl) {
+ switchTab(tabId, targetEl);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ }
+}
+
+function renderExpenseCategorySummary(expStats) {
+ const el = document.getElementById('expCatSummary');
+ const hhEl = document.getElementById('hhCatBreakdown');
+ const topCatEl = document.getElementById('hhGharTopCat');
+ const map = {};
+ state.expenses.forEach(e => {
+ const c = e.category || 'Other';
+ map[c] = (map[c] || 0) + (parseFloat(e.amount) || 0);
+ });
+ const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+ if (!entries.length) {
+ if (el) el.innerHTML = '<small style="color:var(--muted)">No expense entries yet.</small>';
+ if (hhEl) hhEl.innerHTML = '<small style="color:var(--muted)">Abhi koi kharcha darj nahi hua.</small>';
+ if (topCatEl) topCatEl.innerText = 'Top item: None yet';
+ return;
+ }
+ const htmlRows = entries.map(([cat, amt]) => `
+ <div class="exp-item">
+ <span><strong>${cat}</strong></span>
+ <span><strong>Rs ${Number(amt).toLocaleString()}</strong></span>
+ </div>
+ `).join('');
+ if (el) el.innerHTML = htmlRows;
+ if (hhEl) hhEl.innerHTML = htmlRows;
+ if (topCatEl) topCatEl.innerText = `Top item: ${entries[0][0]} (Rs ${Number(entries[0][1]).toLocaleString()})`;
+}
+
+function renderHomeHub(expStats, bankSaving) {
+ const activeIdx = Math.max(0, DAYS.indexOf(state.activeDay || 'Thu'));
+ const dInfo = calcSingleDayDetails(activeIdx, expStats);
+ const diffEl = document.getElementById('hhTodayMilkDiff');
+ const subEl = document.getElementById('hhTodayMilkSub');
+ const wkGharEl = document.getElementById('hhWeeklyGhar');
+ const bankEl = document.getElementById('hhBankSave');
+ const goalEl = document.getElementById('hhBankGoalNote');
+ if (diffEl) {
+ const sign = dInfo.diffQty > 0 ? '+' : '';
+ diffEl.innerText = `${sign}${dInfo.diffQty} L`;
+ diffEl.style.color = dInfo.diffQty > 0 ? 'var(--success)' : (dInfo.diffQty < 0 ? 'var(--danger)' : 'var(--primary)');
+ }
+ if (subEl) subEl.innerText = `${dInfo.dayName}: In ${dInfo.backQty}L | Out ${dInfo.custQty}L`;
+ if (wkGharEl) wkGharEl.innerText = 'Rs ' + expStats.weeklyGhar.toLocaleString();
+ if (bankEl) {
+ bankEl.innerText = 'Rs ' + bankSaving.toLocaleString();
+ bankEl.style.color = bankSaving >= (state.minTarget || 50000) ? 'var(--success)' : 'var(--primary)';
+ }
+ if (goalEl) goalEl.innerText = `Target: Rs ${(state.minTarget || 50000).toLocaleString()} – Rs ${(state.maxTarget || 100000).toLocaleString()}`;
 }
 
 function addExpense() {
@@ -1816,6 +2200,7 @@ function renderExpenses() {
  <strong>${e.title}</strong>
  <span class="badge-pill">${e.day || state.activeDay}</span>
  <span class="badge-pill">${scopeBadge}</span>
+ ${e.category ? `<span class="badge-pill">${e.category}</span>` : ''}
  <span class="mode-pill">${e.mode || 'Cash'}</span>
  </span>
  <span><strong>Rs ${Number(e.amount).toLocaleString()}</strong> <button type="button" class="btn-danger" onclick="delExpense(${e.id})">X</button></span>
@@ -1824,6 +2209,116 @@ function renderExpenses() {
  }).join('');
 }
 
+
+
+function calcSingleDayDetails(dayIdx, expStats) {
+ const dayName = DAYS[dayIdx] || 'Thu';
+ const mIdx = dayIdx * 2;
+ const eIdx = dayIdx * 2 + 1;
+
+ let backQty = 0;
+ let backCost = 0;
+ state.suppliers.forEach(s => {
+ const q = (parseFloat(s.days[mIdx]) || 0) + (parseFloat(s.days[eIdx]) || 0);
+ backQty += q;
+ backCost += q * (parseFloat(s.rate) || 0);
+ });
+
+ let custQty = 0;
+ let custSales = 0;
+ state.customers.forEach(c => {
+ const q = (parseFloat(c.days[mIdx]) || 0) + (parseFloat(c.days[eIdx]) || 0);
+ custQty += q;
+ custSales += q * (parseFloat(c.rate) || 0);
+ });
+
+ const diffQty = +(custQty - backQty).toFixed(2);
+ const gharExp = expStats?.dayTotals?.[dayName]?.ghar || 0;
+ const bizExp = expStats?.dayTotals?.[dayName]?.biz || 0;
+ const dayNet = custSales - backCost - gharExp - bizExp;
+
+ return {
+ dayName,
+ backQty,
+ backCost,
+ custQty,
+ custSales,
+ diffQty,
+ gharExp,
+ bizExp,
+ dayNet
+ };
+}
+
+function renderDailyPage(expStats) {
+ const selectorEl = document.getElementById('dailyPageSelector');
+ const bannerEl = document.getElementById('dailyPageBanner');
+ const tbodyEl = document.getElementById('dailyPageTableBody');
+ if (!selectorEl || !bannerEl || !tbodyEl) return;
+
+ const activeIdx = Math.max(0, DAYS.indexOf(state.activeDay || 'Thu'));
+ const d = calcSingleDayDetails(activeIdx, expStats);
+
+ selectorEl.innerHTML = DAYS.map((day, idx) => {
+ const info = calcSingleDayDetails(idx, expStats);
+ const cls = idx === activeIdx ? 'day-chip active' : 'day-chip';
+ return `<div class="${cls}" onclick="selectDay('${day}')">${day}<small>${info.custQty}/${info.backQty}L</small></div>`;
+ }).join('');
+
+ const diffText = d.diffQty > 0 ? `+${d.diffQty} L (Zyada)` : (d.diffQty < 0 ? `${d.diffQty} L (Kam)` : '0 L (Barabar)');
+ const diffColor = d.diffQty > 0 ? 'var(--success)' : (d.diffQty < 0 ? 'var(--danger)' : 'var(--primary)');
+
+ bannerEl.innerHTML = `
+ <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">📌 ${d.dayName} Ka Mukammal Rozana Hisab</div>
+ <div>• <strong>Dudh:</strong> Peechay se <strong>${d.backQty} L</strong> uthaya, aagay <strong>${d.custQty} L</strong> diya — <strong style="color:${diffColor}">${diffText}</strong></div>
+ <div>• <strong>Paise:</strong> Aaj <strong>Rs ${d.custSales.toLocaleString()}</strong> mile, peechay <strong>Rs ${d.backCost.toLocaleString()}</strong> dene hain</div>
+ <div>• <strong>Kharchay & Net:</strong> Ghar kharcha <strong>Rs ${d.gharExp.toLocaleString()}</strong> | Biz kharcha <strong>Rs ${d.bizExp.toLocaleString()}</strong> | Aaj ki saf bachat/net: <strong style="color:${d.dayNet >= 0 ? 'var(--success)' : 'var(--danger)'}">Rs ${d.dayNet.toLocaleString()}</strong></div>
+ `;
+
+ const backQtyEl = document.getElementById('dyBackQty');
+ const custQtyEl = document.getElementById('dyCustQty');
+ const diffQtyEl = document.getElementById('dyDiffQty');
+ const salesAmtEl = document.getElementById('dySalesAmt');
+ const backCostEl = document.getElementById('dyBackCostAmt');
+ const gharAmtEl = document.getElementById('dyGharAmt');
+ const bizSubEl = document.getElementById('dyBizSub');
+ const netAmtEl = document.getElementById('dyNetAmt');
+
+ if (backQtyEl) backQtyEl.innerText = d.backQty + ' L';
+ if (custQtyEl) custQtyEl.innerText = d.custQty + ' L';
+ if (diffQtyEl) {
+ diffQtyEl.innerText = (d.diffQty > 0 ? '+' : '') + d.diffQty + ' L';
+ diffQtyEl.style.color = diffColor;
+ }
+ if (salesAmtEl) salesAmtEl.innerText = 'Rs ' + d.custSales.toLocaleString();
+ if (backCostEl) backCostEl.innerText = 'Rs ' + d.backCost.toLocaleString();
+ if (gharAmtEl) gharAmtEl.innerText = 'Rs ' + d.gharExp.toLocaleString();
+ if (bizSubEl) bizSubEl.innerText = 'Biz exp today: Rs ' + d.bizExp.toLocaleString();
+ if (netAmtEl) {
+ netAmtEl.innerText = 'Rs ' + d.dayNet.toLocaleString();
+ netAmtEl.style.color = d.dayNet >= 0 ? 'var(--success)' : 'var(--danger)';
+ }
+
+ tbodyEl.innerHTML = DAYS.map((day, idx) => {
+ const row = calcSingleDayDetails(idx, expStats);
+ const rowDiffStr = (row.diffQty > 0 ? '+' : '') + row.diffQty + ' L';
+ const rowDiffClr = row.diffQty > 0 ? 'var(--success)' : (row.diffQty < 0 ? 'var(--danger)' : 'var(--text)');
+ const rowNetClr = row.dayNet >= 0 ? 'var(--success)' : 'var(--danger)';
+ return `
+ <tr>
+ <td class="sticky-col">${row.dayName}</td>
+ <td>${row.backQty} L</td>
+ <td>${row.custQty} L</td>
+ <td style="font-weight:700; color:${rowDiffClr};">${rowDiffStr}</td>
+ <td style="font-weight:700; color:var(--success);">Rs ${row.custSales.toLocaleString()}</td>
+ <td style="font-weight:700; color:var(--danger);">Rs ${row.backCost.toLocaleString()}</td>
+ <td>Rs ${row.gharExp.toLocaleString()}</td>
+ <td>Rs ${row.bizExp.toLocaleString()}</td>
+ <td style="font-weight:800; color:${rowNetClr};">Rs ${row.dayNet.toLocaleString()}</td>
+ </tr>
+ `;
+ }).join('');
+}
 
 function calcDayMilkMargin(dayIdx) {
  const mIdx = dayIdx * 2;
@@ -1942,9 +2437,22 @@ function buildAutoCoach(backRes, custRes, expStats, bizProfit, bankSaving) {
  ? `+${netMilkDiff} L (Bachat / Plus)`
  : (netMilkDiff < 0 ? `${netMilkDiff} L (Ghata / Minus)` : `0 L (Barabar)`);
 
+ const activeDayIdx = Math.max(0, DAYS.indexOf(state.activeDay || 'Thu'));
+ const activeDayInfo = calcSingleDayDetails(activeDayIdx, expStats);
+ const dayByDaySummaryLines = DAYS.map((day, idx) => {
+ const r = calcSingleDayDetails(idx, expStats);
+ const dStr = (r.diffQty > 0 ? '+' : '') + r.diffQty + 'L';
+ return `${r.dayName}: In ${r.backQty}L | Out ${r.custQty}L (${dStr}) | Mile Rs ${r.custSales.toLocaleString()} | Dene Rs ${r.backCost.toLocaleString()} | Ghar Rs ${r.gharExp.toLocaleString()} | Net Rs ${r.dayNet.toLocaleString()}`;
+ }).join('<br>');
+
  const bannerEl = document.getElementById('autoRateReport');
  bannerEl.innerHTML = `
- <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">🤖 Auto Rate & Expense Engine (Aapki Entry Ke Mutabiq)</div>
+ <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">🤖 Smart Coach — Pehle Day-by-Day Hisab, Phir Poore Hafte Ka Rollup</div>
+ <div style="margin-bottom:8px; padding:8px; border-radius:8px; background:var(--card); border:1px solid var(--border);">
+ <div style="font-weight:700; margin-bottom:4px;">📅 Day-by-Day Breakdown (Thu–Wed):</div>
+ <div style="font-size:0.82rem; line-height:1.55;">${dayByDaySummaryLines}</div>
+ </div>
+ <div style="font-weight:700; color:var(--primary); margin-bottom:4px;">📊 Poore Hafte Ka Weekly Rollup (${activeDayInfo.dayName} Selected):</div>
  <div>• <strong>Peechay Se Liya (Back Dudh):</strong> ${backRes.totQty} L | Cost: <strong>Rs ${backRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgBuy}/L</strong> (${buyBreakdown})</div>
  <div>• <strong>Aagay Diya (Customers):</strong> ${custRes.totQty} L | Bill: <strong>Rs ${custRes.totAmt.toLocaleString()}</strong> | Avg: <strong>Rs ${avgSell}/L</strong> (${sellBreakdown})</div>
  <div>• <strong>Milk Difference (Diya − Liya):</strong> <strong style="color:${milkDiffColor}">${milkDiffLabel}</strong></div>
@@ -2131,6 +2639,10 @@ function updateSummaryOnly() {
  document.getElementById('dailyReqTip').innerText = `Daily Net Profit Needed (Auto Ghar + Min Bank Saving): Rs ${reqDailyProfit.toLocaleString()} / day`;
 
  buildAutoCoach(backRes, custRes, expStats, bizProfit, bankSaving);
+ renderDailyPage(expStats);
+ renderExpenseCategorySummary(expStats);
+ renderHomeHub(expStats, bankSaving);
+ renderMonthlyPage(backRes, custRes, expStats, bizProfit, bankSaving);
  updateMoneyAssistant(backRes, custRes, expStats, grossMilkMargin, bankSaving);
 
  const histEl = document.getElementById('historyList');
@@ -2389,6 +2901,241 @@ window.applyRemoteState = function(remoteData, updatedAt) {
  expenses: Array.isArray(remoteData.expenses) ? remoteData.expenses : state.expenses,
  history: Array.isArray(remoteData.history) ? remoteData.history : state.history
  };
+ 
+function calcMonthlyTotals(backRes, custRes, expStats, bizProfit, bankSaving) {
+ const curDiff = +(custRes.totQty - backRes.totQty).toFixed(2);
+ const histList = Array.isArray(state.history) ? state.history : [];
+
+ let histBackQty = 0;
+ let histCustQty = 0;
+ let histSales = 0;
+ let histBackCost = 0;
+ let histBizExp = 0;
+ let histGharExp = 0;
+ let histNetProfit = 0;
+ let histBankSave = 0;
+
+ histList.forEach(h => {
+ const bq = Number(h.backQty) || 0;
+ const cq = Number(h.custQty) || 0;
+ const bc = Number(h.backCost) || 0;
+ const be = Number(h.bizExp) || 0;
+ const ge = Number(h.gharExp) || 0;
+ const np = Number(h.bizProfit) || 0;
+ const bs = Number(h.bankSave) || 0;
+ const sl = (Number(h.custSales) > 0) ? Number(h.custSales) : (np + bc + be);
+
+ histBackQty += bq;
+ histCustQty += cq;
+ histSales += sl;
+ histBackCost += bc;
+ histBizExp += be;
+ histGharExp += ge;
+ histNetProfit += np;
+ histBankSave += bs;
+ });
+
+ const hasCurrentActivity = (backRes.totQty > 0 || custRes.totQty > 0 || expStats.weeklyAllExp > 0);
+ const totalBackQty = +(histBackQty + backRes.totQty).toFixed(2);
+ const totalCustQty = +(histCustQty + custRes.totQty).toFixed(2);
+ const totalDiffQty = +(totalCustQty - totalBackQty).toFixed(2);
+ const totalSales = histSales + custRes.totAmt;
+ const totalBackCost = histBackCost + backRes.totAmt;
+ const totalBizExp = histBizExp + expStats.weeklyBiz;
+ const totalGharExp = histGharExp + expStats.weeklyGhar;
+ const totalAllExp = totalBizExp + totalGharExp;
+ const totalNetProfit = histNetProfit + bizProfit;
+ const totalBankSave = histBankSave + bankSaving;
+ const weeksCount = histList.length + (hasCurrentActivity ? 1 : 0);
+
+ const rows = [];
+ histList.forEach((h, idx) => {
+ const bq = Number(h.backQty) || 0;
+ const cq = Number(h.custQty) || 0;
+ const bc = Number(h.backCost) || 0;
+ const be = Number(h.bizExp) || 0;
+ const ge = Number(h.gharExp) || 0;
+ const np = Number(h.bizProfit) || 0;
+ const bs = Number(h.bankSave) || 0;
+ const sl = (Number(h.custSales) > 0) ? Number(h.custSales) : (np + bc + be);
+ const df = +(cq - bq).toFixed(2);
+ rows.push({
+ label: `Week #${histList.length - idx} (${h.date})`,
+ backQty: bq,
+ custQty: cq,
+ diffQty: df,
+ sales: sl,
+ backCost: bc,
+ bizExp: be,
+ gharExp: ge,
+ netProfit: np,
+ bankSave: bs
+ });
+ });
+
+ if (hasCurrentActivity || rows.length === 0) {
+ rows.push({
+ label: 'Current Active Week',
+ backQty: backRes.totQty,
+ custQty: custRes.totQty,
+ diffQty: curDiff,
+ sales: custRes.totAmt,
+ backCost: backRes.totAmt,
+ bizExp: expStats.weeklyBiz,
+ gharExp: expStats.weeklyGhar,
+ netProfit: bizProfit,
+ bankSave: bankSaving
+ });
+ }
+
+ return {
+ totalBackQty,
+ totalCustQty,
+ totalDiffQty,
+ totalSales,
+ totalBackCost,
+ totalBizExp,
+ totalGharExp,
+ totalAllExp,
+ totalNetProfit,
+ totalBankSave,
+ weeksCount,
+ closedWeeksCount: histList.length,
+ rows
+ };
+}
+
+function renderMonthlyPage(backRes, custRes, expStats, bizProfit, bankSaving) {
+ const mo = calcMonthlyTotals(backRes, custRes, expStats, bizProfit, bankSaving);
+
+ const bannerEl = document.getElementById('monthlyPageBanner');
+ const moBackQtyEl = document.getElementById('moBackQty');
+ const moCustQtyEl = document.getElementById('moCustQty');
+ const moDiffQtyEl = document.getElementById('moDiffQty');
+ const moSalesAmtEl = document.getElementById('moSalesAmt');
+ const moBackCostAmtEl = document.getElementById('moBackCostAmt');
+ const moExpAmtEl = document.getElementById('moExpAmt');
+ const moExpSubEl = document.getElementById('moExpSub');
+ const moNetProfitEl = document.getElementById('moNetProfit');
+ const moBankSaveEl = document.getElementById('moBankSave');
+ const moWeeksCountEl = document.getElementById('moWeeksCount');
+ const moWeeksSubEl = document.getElementById('moWeeksSub');
+ const tbodyEl = document.getElementById('monthlyTableBody');
+
+ if (!bannerEl || !tbodyEl) return;
+
+ const diffStr = (mo.totalDiffQty > 0 ? '+' : '') + mo.totalDiffQty + ' L';
+ const diffColor = mo.totalDiffQty > 0 ? 'var(--success)' : (mo.totalDiffQty < 0 ? 'var(--danger)' : 'var(--primary)');
+
+ bannerEl.innerHTML = `
+ <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">🗓️ Pooray Mahine Ka Mukammal Result (${mo.weeksCount} Hafta/Hisab Shamil)</div>
+ <div>• <strong>Dudh:</strong> Mahine mein kul <strong>${mo.totalBackQty} L</strong> uthaya (In) aur <strong>${mo.totalCustQty} L</strong> diya (Out) — Farq: <strong style="color:${diffColor}">${diffStr}</strong></div>
+ <div>• <strong>Paise & Kharchay:</strong> Kul Sales <strong>Rs ${mo.totalSales.toLocaleString()}</strong> | Back Cost <strong>Rs ${mo.totalBackCost.toLocaleString()}</strong> | Biz Exp <strong>Rs ${mo.totalBizExp.toLocaleString()}</strong> | Ghar Exp <strong>Rs ${mo.totalGharExp.toLocaleString()}</strong></div>
+ <div>• <strong>Saf Kamai & Bank Bachat:</strong> Net Profit <strong style="color:${mo.totalNetProfit >= 0 ? 'var(--success)' : 'var(--danger)'}">Rs ${mo.totalNetProfit.toLocaleString()}</strong> | Bank Bachat: <strong style="color:${mo.totalBankSave >= 0 ? 'var(--success)' : 'var(--danger)'}">Rs ${mo.totalBankSave.toLocaleString()}</strong></div>
+ `;
+
+ if (moBackQtyEl) moBackQtyEl.innerText = mo.totalBackQty + ' L';
+ if (moCustQtyEl) moCustQtyEl.innerText = mo.totalCustQty + ' L';
+ if (moDiffQtyEl) {
+ moDiffQtyEl.innerText = diffStr;
+ moDiffQtyEl.style.color = diffColor;
+ }
+ if (moSalesAmtEl) moSalesAmtEl.innerText = 'Rs ' + mo.totalSales.toLocaleString();
+ if (moBackCostAmtEl) moBackCostAmtEl.innerText = 'Rs ' + mo.totalBackCost.toLocaleString();
+ if (moExpAmtEl) moExpAmtEl.innerText = 'Rs ' + mo.totalAllExp.toLocaleString();
+ if (moExpSubEl) moExpSubEl.innerText = `Biz: Rs ${mo.totalBizExp.toLocaleString()} | Ghar: Rs ${mo.totalGharExp.toLocaleString()}`;
+ if (moNetProfitEl) {
+ moNetProfitEl.innerText = 'Rs ' + mo.totalNetProfit.toLocaleString();
+ moNetProfitEl.style.color = mo.totalNetProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+ }
+ if (moBankSaveEl) {
+ moBankSaveEl.innerText = 'Rs ' + mo.totalBankSave.toLocaleString();
+ moBankSaveEl.style.color = mo.totalBankSave >= 0 ? 'var(--success)' : 'var(--danger)';
+ }
+ if (moWeeksCountEl) moWeeksCountEl.innerText = String(mo.weeksCount);
+ if (moWeeksSubEl) moWeeksSubEl.innerText = `${mo.closedWeeksCount} closed week(s) + active week`;
+
+ tbodyEl.innerHTML = mo.rows.map(r => {
+ const rDiffStr = (r.diffQty > 0 ? '+' : '') + r.diffQty + ' L';
+ const rDiffClr = r.diffQty > 0 ? 'var(--success)' : (r.diffQty < 0 ? 'var(--danger)' : 'var(--text)');
+ const rNetClr = r.netProfit >= 0 ? 'var(--success)' : 'var(--danger)';
+ const rBankClr = r.bankSave >= 0 ? 'var(--success)' : 'var(--danger)';
+ return `
+ <tr>
+ <td class="sticky-col">${r.label}</td>
+ <td>${r.backQty} L</td>
+ <td>${r.custQty} L</td>
+ <td style="font-weight:700; color:${rDiffClr};">${rDiffStr}</td>
+ <td style="font-weight:700; color:var(--success);">Rs ${r.sales.toLocaleString()}</td>
+ <td style="font-weight:700; color:var(--danger);">Rs ${r.backCost.toLocaleString()}</td>
+ <td>Rs ${r.bizExp.toLocaleString()}</td>
+ <td>Rs ${r.gharExp.toLocaleString()}</td>
+ <td style="font-weight:800; color:${rNetClr};">Rs ${r.netProfit.toLocaleString()}</td>
+ <td style="font-weight:800; color:${rBankClr};">Rs ${r.bankSave.toLocaleString()}</td>
+ </tr>
+ `;
+ }).join('');
+}
+
+function downloadMonthBackup() {
+ const backRes = calcTotals('suppliers');
+ const custRes = calcTotals('customers');
+ const expStats = calcExpenseTotals();
+ const bizProfit = custRes.totAmt - backRes.totAmt - expStats.weeklyBiz;
+ const bankSaving = bizProfit - expStats.weeklyGhar;
+ const mo = calcMonthlyTotals(backRes, custRes, expStats, bizProfit, bankSaving);
+
+ const monthBackupPayload = {
+ exportedAt: new Date().toISOString(),
+ type: 'al_hafiz_monthly_backup',
+ monthlySummary: mo,
+ registerState: state
+ };
+ const blob = new Blob([JSON.stringify(monthBackupPayload, null, 2)], { type: 'application/json' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'al-hafiz-month-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+ a.click();
+ showToast('Month backup downloaded!');
+}
+
+function exportMonthCSV() {
+ const backRes = calcTotals('suppliers');
+ const custRes = calcTotals('customers');
+ const expStats = calcExpenseTotals();
+ const bizProfit = custRes.totAmt - backRes.totAmt - expStats.weeklyBiz;
+ const bankSaving = bizProfit - expStats.weeklyGhar;
+ const mo = calcMonthlyTotals(backRes, custRes, expStats, bizProfit, bankSaving);
+
+ let csv = "Period,In (L),Out (L),Diff (L),Sales (Rs),Back Cost (Rs),Biz Exp (Rs),Ghar Exp (Rs),Net Profit (Rs),Bank Save (Rs)\n";
+ mo.rows.forEach(r => {
+ csv += `"${r.label}",${r.backQty},${r.custQty},${r.diffQty},${r.sales},${r.backCost},${r.bizExp},${r.gharExp},${r.netProfit},${r.bankSave}\n`;
+ });
+ csv += `"MONTH TOTAL",${mo.totalBackQty},${mo.totalCustQty},${mo.totalDiffQty},${mo.totalSales},${mo.totalBackCost},${mo.totalBizExp},${mo.totalGharExp},${mo.totalNetProfit},${mo.totalBankSave}\n`;
+
+ const blob = new Blob([csv], { type: 'text/csv' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'al-hafiz-month-result-' + new Date().toISOString().slice(0, 10) + '.csv';
+ a.click();
+ showToast('Month CSV exported!');
+}
+
+function startNewMonthClean() {
+ if (confirm('Pehle month ka backup download kar lein ya mehfooz rakhein. Kya aap naya mahina shuru karne ke liye mahine ka purana data clear karna chahte hain?')) {
+ state.suppliers.forEach(s => s.days = Array(14).fill(0));
+ state.customers.forEach(c => c.days = Array(14).fill(0));
+ state.expenses = [];
+ state.history = [];
+ state.manualDayOverride = false;
+ state.activeDay = getSystemTodayDayName();
+ localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+ renderAll();
+ showToast('New month started cleanly!');
+ }
+}
+
+syncActiveDayWithToday(false);
  window.state = state;
  localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
  applyTheme();
@@ -2441,6 +3188,7 @@ save = function() {
  _origSave();
 };
 
+syncActiveDayWithToday(false);
 applyTheme();
 applyLang();
 renderAll();
