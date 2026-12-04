@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-hafiz-register-v0.01-v12-clean-menu';
+const CACHE_NAME = 'al-hafiz-register-v0.01-v14-clean-sheet';
 const ASSETS = [
   './',
   './index.html',
