@@ -995,6 +995,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="tab" onclick="switchTab('coach', this)" id="tabCoach">Smart Coach</div>
  <div class="tab" onclick="switchTab('assistant', this)" id="tabAssistant">💼 Assistant</div>
  <div class="tab" onclick="switchTab('homehub', this)" id="tabHomeHub">🏡 Home</div>
+ <div class="tab" onclick="switchTab('aboutdev', this)" id="tabAboutDev">ℹ️ About & Support</div>
 </div>
 
 <!-- SMART COACH & AUTO ENGINE TAB -->
@@ -1479,6 +1480,125 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
 </div>
 
+<!-- ABOUT DEVELOPER, COMPANY, CONTACT & ISSUE SUPPORT TAB -->
+<div id="aboutdev" class="section">
+ <div class="card" style="border: 2px solid var(--accent);">
+ <div class="card-title">👤 Separate User ID, Name &amp; Isolated Data (ہر صارف کا الگ کاروبار و ڈیٹا)</div>
+ <div style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+ Har user ka apna alag <strong>Profile ID / Name</strong> aur alag <strong>Local + Cloud Storage Key</strong> hota hai. Aapka data aur kisi ka data aapas mein mix ya overwrite nahi hoga — bina kisi Play Store fee ke bhi har banda apna karobar alag chala sakta hai.
+ </div>
+ <div class="form-row" style="margin-bottom:8px;">
+ <input type="text" id="userProfileNameInput" placeholder="Apna Naam / Dairy Name (e.g. Hafiz Dairy)" oninput="saveUserProfile(false)" autocomplete="off">
+ <input type="text" id="userProfileIdInput" placeholder="Unique User ID (e.g. hnisar_01)" oninput="saveUserProfile(false)" autocomplete="off">
+ <button type="button" class="btn-primary" onclick="applyUserProfileSwitch()">🔄 Apply &amp; Load User</button>
+ </div>
+ <div class="quick-bar" style="margin-bottom:8px;">
+ <button type="button" class="btn-accent" onclick="createNewSeparateUser()">➕ New Separate User ID</button>
+ <button type="button" class="btn-outline" onclick="copyUserIdInfo()">📋 Copy User ID</button>
+ </div>
+ <div id="activeUserBanner" class="alert-box alert-good" style="margin-bottom:0;"></div>
+ </div>
+
+ <div class="card" style="border: 2px solid var(--primary);">
+ <div class="card-title">🏢 Developer, Company & Ownership</div>
+ <div class="aligned-row" style="margin-bottom: 10px;">
+ <div class="aligned-box highlight-box">
+ <div class="aligned-label">Company / Developer</div>
+ <div class="aligned-value" style="font-size: 1.05rem;">AL HAFIZ</div>
+ <div class="aligned-sub">Official App Builder & Publisher</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Owner / Creator</div>
+ <div class="aligned-value" style="font-size: 0.98rem; color: var(--text);">H.NISAR.A.D (HAFIZ NISAR AHMED)</div>
+ <div class="aligned-sub">Founder & Dairy Register Architect</div>
+ </div>
+ <div class="aligned-box">
+ <div class="aligned-label">Application</div>
+ <div class="aligned-value" style="font-size: 1rem;">AL HAFIZ REGISTER</div>
+ <div class="aligned-sub">Version 14 · V 0.01 (Web / PWA / Play Ready)</div>
+ </div>
+ </div>
+ <div class="alert-box alert-good" style="margin-bottom: 0;">
+ <strong>About This App:</strong> Built specifically for dairy &amp; milk business owners to track Back Dudh (In), Customer supply &amp; rates (Out), daily/weekly/monthly reports, Ghar &amp; business expenses (Cash, Raast, Udhar), weekly bank savings targets, and smart money guidance.
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">📞 Contact &amp; Direct Support</div>
+ <div class="grid-2" style="margin-bottom: 10px;">
+ <div class="stat-box">
+ <div class="stat-lbl">WhatsApp / Phone Support</div>
+ <div class="stat-val" style="font-size: 0.95rem;">
+ <input type="text" id="devPhoneInput" placeholder="+92 3XX XXXXXXX" oninput="saveDevInfo()" style="width:100%; margin-top:4px; text-align:center;">
+ </div>
+ <div style="margin-top:6px;">
+ <button type="button" class="btn-primary" onclick="openDevWhatsApp()">💬 Chat on WhatsApp</button>
+ </div>
+ </div>
+ <div class="stat-box">
+ <div class="stat-lbl">Support Email</div>
+ <div class="stat-val" style="font-size: 0.95rem;">
+ <input type="email" id="devEmailInput" placeholder="support@alhafizregister.app" oninput="saveDevInfo()" style="width:100%; margin-top:4px; text-align:center;">
+ </div>
+ <div style="margin-top:6px;">
+ <button type="button" class="btn-outline" onclick="openDevEmail()">✉️ Send Email</button>
+ </div>
+ </div>
+ </div>
+ <div class="form-row" style="margin-bottom: 0;">
+ <input type="text" id="devLocationInput" placeholder="City / Region (e.g. Ghotki / Sindh, Pakistan)" oninput="saveDevInfo()">
+ <button type="button" class="btn-accent" onclick="copyDeveloperCard()">📋 Copy Developer Info</button>
+ </div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">🛠️ Report an Issue / Problem &amp; Feedback</div>
+ <div style="font-size: 0.84rem; color: var(--muted); margin-bottom: 8px;">
+ Agar app mein koi entry, calculation, sync ya screen ka masla nazar aaye to yahan likh kar save karein ya WhatsApp/Email par bhejien:
+ </div>
+ <div class="form-row">
+ <select id="issueTypeSelect" class="inline-sel" style="max-width: 175px;">
+ <option value="Entry / Save Issue">📝 Entry / Save Issue</option>
+ <option value="Calculation / Total">🧮 Calculation / Total</option>
+ <option value="Cloud / Backup Sync">☁️ Cloud / Backup Sync</option>
+ <option value="UI / Display / Lang">🌐 Screen / Language</option>
+ <option value="Feature Request">💡 New Feature Idea</option>
+ </select>
+ <input type="text" id="issueDescInput" placeholder="Masla ya suggestion likhein (e.g. Today entry total...)" autocomplete="off">
+ <button type="button" class="btn-primary" onclick="logAppIssue()">+ Log Issue</button>
+ </div>
+ <div class="quick-bar" style="margin-bottom: 8px;">
+ <button type="button" class="btn-accent" onclick="sendLatestIssueWhatsApp()">📲 Send Issue to WhatsApp</button>
+ <button type="button" class="btn-outline" onclick="downloadIssueLog()">📥 Download Issue Report</button>
+ </div>
+ <div id="issueLogList"><small style="color:var(--muted)">Abhi koi issue darj nahi hua.</small></div>
+ </div>
+
+ <div class="card">
+ <div class="card-title">🔒 Privacy &amp; Data Safety Summary</div>
+ <div class="alert-box alert-tip" style="margin-bottom: 8px;">
+ • <strong>Local + Backup Protection:</strong> Aapka register data aapke browser/device storage aur backup files mein mehfooz rehta hai, aur timestamp + backup guard se nayi entries ko purane data se overwrite hone se bachaya jata hai.
+ </div>
+ <div class="alert-box" style="margin-bottom: 0;">
+ • <strong>Ownership &amp; Transparency:</strong> Developed &amp; published by <strong>AL HAFIZ</strong> · Owner: <strong>H.NISAR.A.D (HAFIZ NISAR AHMED)</strong>. Aap kisi bhi waqt JSON/CSV backup download ya restore kar sakte hain.
+ </div>
+ </div>
+ <div class="card" style="border: 2px solid var(--primary);">
+ <div class="card-title">📜 Privacy Policy &amp; Play Store Readiness Checklist</div>
+ <div class="alert-box" style="margin-bottom:8px;">
+ <strong>1. Data Collection &amp; Storage:</strong> Milk entries (Back Dudh &amp; Customers), expenses (Ghar &amp; Biz), targets, and support notes are stored locally on the user's device and optionally synced per user profile key when cloud sync is enabled.
+ </div>
+ <div class="alert-box alert-good" style="margin-bottom:8px;">
+ <strong>2. User Separation &amp; Privacy:</strong> Each user has a distinct Profile Name and isolated storage key (`alhafiz_user_&lt;id&gt;`) so one user's entries do not overwrite another user's business records. Users can export (JSON/CSV) or clear/reset their own data anytime.
+ </div>
+ <div class="alert-box alert-tip" style="margin-bottom:0;">
+ <strong>3. Play Store Publishing Readiness:</strong> App includes <code>manifest.json</code>, offline/online <code>sw.js</code> service worker, responsive mobile layout, developer/owner attribution (<strong>AL HAFIZ</strong> · <strong>H.NISAR.A.D / HAFIZ NISAR AHMED</strong>), and issue reporting. When ready to publish on Google Play, host this Privacy Policy on a public HTTPS URL and complete the Play Console Data Safety form.
+ </div>
+ </div>
+</div>
+
+
+
 <!-- RESULTS & MONEY MANAGEMENT TAB -->
 <div id="summary" class="section">
  <div class="card">
@@ -1743,7 +1863,7 @@ function changeLang() {
 function applyLang() {
  const t = i18n[state.lang] || i18n.en;
  document.getElementById('langSelect').value = state.lang;
- document.getElementById('appTitle').innerText = t.appTitle;
+ document.getElementById('appTitle').innerHTML = `${t.appTitle} <small style="font-size:0.68rem;opacity:0.9;">V14 · V 0.01</small>`;
  document.getElementById('tabCoach').innerText = t.tabCoach;
  document.getElementById('tabAssistant').innerText = t.tabAssistant || '💼 Assistant';
  document.getElementById('tabBack').innerText = t.tabBack;
@@ -2897,7 +3017,7 @@ async function pushToCloud() {
  return;
  }
  if (statusEl) statusEl.innerText = 'Saving to Firebase...';
- const res = await window.cloudSyncSave(state, 'al_hafiz_main');
+ const res = await window.cloudSyncSave(state, getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id)));
  if (statusEl) {
  statusEl.innerText = res.ok
  ? '✅ Saved to Firebase Cloud (' + new Date().toLocaleTimeString() + ')'
@@ -2912,7 +3032,7 @@ async function pullFromCloud() {
  return;
  }
  if (statusEl) statusEl.innerText = 'Loading from Firebase...';
- const res = await window.cloudSyncLoad('al_hafiz_main');
+ const res = await window.cloudSyncLoad(getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id)));
  if (res.ok && res.data) {
  state = { ...state, ...res.data };
  localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
@@ -2999,6 +3119,427 @@ function shareWhatsAppReport() {
 if ('serviceWorker' in navigator) {
  navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+
+
+function sanitizeProfileId(raw) {
+  const cleaned = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  return cleaned || 'default_owner';
+}
+
+function getCurrentProfileMeta() {
+  let meta = null;
+  try {
+    meta = JSON.parse(localStorage.getItem('alhafiz_active_profile_v1') || 'null');
+  } catch (e) {}
+  if (!meta || typeof meta !== 'object') {
+    const existingId = sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || 'hafiz_nisar_main');
+    meta = {
+      id: existingId,
+      name: (window.state && window.state.userProfile && window.state.userProfile.name) || 'H.NISAR.A.D (AL HAFIZ)',
+      knownIds: [existingId]
+    };
+    try { localStorage.setItem('alhafiz_active_profile_v1', JSON.stringify(meta)); } catch (e) {}
+  }
+  if (!Array.isArray(meta.knownIds)) meta.knownIds = [meta.id];
+  if (!meta.knownIds.includes(meta.id)) meta.knownIds.push(meta.id);
+  return meta;
+}
+
+function getUserStorageKey(profileId) {
+  return 'alhafiz_reg_user_' + sanitizeProfileId(profileId);
+}
+
+function getUserCloudDocKey(profileId) {
+  return 'al_hafiz_user_' + sanitizeProfileId(profileId);
+}
+
+function ensureSafeStateShape(obj, profileMeta) {
+  const meta = profileMeta || getCurrentProfileMeta();
+  const base = (obj && typeof obj === 'object') ? obj : {};
+  const fallbackSuppliers = [
+    { id: 101, name: 'Supplier A (@120)', rate: 120, days: Array(14).fill(0) },
+    { id: 102, name: 'Supplier B (@130)', rate: 130, days: Array(14).fill(0) },
+    { id: 103, name: 'Supplier C (@110)', rate: 110, days: Array(14).fill(0) }
+  ];
+  const fallbackCustomers = [
+    { id: 201, name: 'Customer 1 (@160)', rate: 160, days: Array(14).fill(0) },
+    { id: 202, name: 'Customer 2 (@180)', rate: 180, days: Array(14).fill(0) },
+    { id: 203, name: 'Customer 3 (@200)', rate: 200, days: Array(14).fill(0) }
+  ];
+  return {
+    lang: base.lang || 'en',
+    theme: base.theme || 'light',
+    activeDay: DAYS.includes(base.activeDay) ? base.activeDay : getSystemTodayDayName(),
+    manualDayOverride: Boolean(base.manualDayOverride),
+    showAllWeekExp: Boolean(base.showAllWeekExp),
+    minTarget: Number(base.minTarget) || 50000,
+    maxTarget: Number(base.maxTarget) || 100000,
+    suppliers: Array.isArray(base.suppliers) ? base.suppliers : fallbackSuppliers,
+    customers: Array.isArray(base.customers) ? base.customers : fallbackCustomers,
+    expenses: Array.isArray(base.expenses) ? base.expenses : [],
+    history: Array.isArray(base.history) ? base.history : [],
+    userProfile: {
+      id: meta.id,
+      name: (base.userProfile && base.userProfile.name) || meta.name || meta.id
+    },
+    devInfo: (base.devInfo && typeof base.devInfo === 'object') ? base.devInfo : {
+      company: 'AL HAFIZ',
+      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      phone: '',
+      email: '',
+      location: ''
+    },
+    issueLogs: Array.isArray(base.issueLogs) ? base.issueLogs : [],
+    lastModified: Number(base.lastModified) || Date.now(),
+    deviceStamp: base.deviceStamp || ('dev_' + Math.random().toString(36).slice(2, 9))
+  };
+}
+
+function loadStateForProfile(profileMeta) {
+  const meta = profileMeta || getCurrentProfileMeta();
+  const uKey = getUserStorageKey(meta.id);
+  let loaded = null;
+  try {
+    const rawUser = localStorage.getItem(uKey);
+    if (rawUser) loaded = JSON.parse(rawUser);
+  } catch (e) {}
+  if (!loaded) {
+    try {
+      const rawLegacy = localStorage.getItem('alhafiz_reg_v12');
+      if (rawLegacy) {
+        const parsedLegacy = JSON.parse(rawLegacy);
+        if (!parsedLegacy.userProfile || sanitizeProfileId(parsedLegacy.userProfile.id) === meta.id) {
+          loaded = parsedLegacy;
+        }
+      }
+    } catch (e) {}
+  }
+  const cleanState = ensureSafeStateShape(loaded, meta);
+  try {
+    localStorage.setItem(uKey, JSON.stringify(cleanState));
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(cleanState));
+  } catch (e) {}
+  return cleanState;
+}
+
+function saveUserProfile(switchNow = false) {
+  const meta = getCurrentProfileMeta();
+  const nameEl = document.getElementById('userProfileNameInput');
+  const idEl = document.getElementById('userProfileIdInput');
+  const newName = (nameEl && nameEl.value.trim()) || meta.name || meta.id;
+  const newId = sanitizeProfileId((idEl && idEl.value) || meta.id);
+
+  meta.name = newName;
+  if (!meta.knownIds.includes(newId)) meta.knownIds.push(newId);
+
+  if (!switchNow) {
+    meta.id = newId;
+    try { localStorage.setItem('alhafiz_active_profile_v1', JSON.stringify(meta)); } catch (e) {}
+    if (window.state) {
+      window.state.userProfile = { id: newId, name: newName };
+      state = window.state;
+      touchAndPersist({ syncCloud: true, immediateCloud: false });
+    }
+    renderUserProfileBanner();
+    return;
+  }
+
+  meta.id = newId;
+  try { localStorage.setItem('alhafiz_active_profile_v1', JSON.stringify(meta)); } catch (e) {}
+  state = loadStateForProfile(meta);
+  state.userProfile = { id: newId, name: newName };
+  state.lastModified = Date.now();
+  window.state = state;
+  try {
+    localStorage.setItem(getUserStorageKey(newId), JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+  } catch (e) {}
+  applyTheme();
+  applyLang();
+  renderAll();
+  hydrateAboutUI();
+  renderUserProfileBanner();
+  if (typeof window.startFirebaseLiveSync === 'function') {
+    window.startFirebaseLiveSync(getUserCloudDocKey(newId));
+  }
+  if (typeof window.cloudSyncSave === 'function') {
+    window.cloudSyncSave(state, getUserCloudDocKey(newId));
+  }
+  if (typeof showToast === 'function') showToast('Switched to User ID: ' + newId);
+}
+
+function applyUserProfileSwitch() {
+  saveUserProfile(true);
+}
+
+function createNewSeparateUser() {
+  const randomSuffix = Math.floor(100 + Math.random() * 900);
+  const newId = 'user_' + randomSuffix;
+  const newName = 'Business User ' + randomSuffix;
+  const nameEl = document.getElementById('userProfileNameInput');
+  const idEl = document.getElementById('userProfileIdInput');
+  if (nameEl) nameEl.value = newName;
+  if (idEl) idEl.value = newId;
+
+  const meta = getCurrentProfileMeta();
+  meta.id = newId;
+  meta.name = newName;
+  if (!meta.knownIds.includes(newId)) meta.knownIds.push(newId);
+  try { localStorage.setItem('alhafiz_active_profile_v1', JSON.stringify(meta)); } catch (e) {}
+
+  const freshUserState = ensureSafeStateShape({
+    lang: state.lang || 'en',
+    theme: state.theme || 'light',
+    activeDay: getSystemTodayDayName(),
+    minTarget: 50000,
+    maxTarget: 100000,
+    suppliers: [
+      { id: Date.now() + 1, name: 'Supplier 1', rate: 120, days: Array(14).fill(0) }
+    ],
+    customers: [
+      { id: Date.now() + 2, name: 'Customer 1', rate: 160, days: Array(14).fill(0) }
+    ],
+    expenses: [],
+    history: [],
+    userProfile: { id: newId, name: newName },
+    devInfo: {
+      company: 'AL HAFIZ',
+      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      phone: '',
+      email: '',
+      location: ''
+    },
+    issueLogs: [],
+    lastModified: Date.now()
+  }, meta);
+
+  state = freshUserState;
+  window.state = state;
+  try {
+    localStorage.setItem(getUserStorageKey(newId), JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+  } catch (e) {}
+  applyTheme();
+  applyLang();
+  renderAll();
+  hydrateAboutUI();
+  renderUserProfileBanner();
+  if (typeof window.startFirebaseLiveSync === 'function') {
+    window.startFirebaseLiveSync(getUserCloudDocKey(newId));
+  }
+  if (typeof window.cloudSyncSave === 'function') {
+    window.cloudSyncSave(state, getUserCloudDocKey(newId));
+  }
+  if (typeof showToast === 'function') showToast('New separate user created: ' + newId);
+}
+
+function copyUserIdInfo() {
+  const meta = getCurrentProfileMeta();
+  const info = `User Name: ${meta.name}
+User ID: ${meta.id}
+Storage Key: ${getUserStorageKey(meta.id)}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(info).catch(() => {});
+  }
+  if (typeof showToast === 'function') showToast('User ID copied!');
+}
+
+function renderUserProfileBanner() {
+  const banner = document.getElementById('activeUserBanner');
+  if (!banner) return;
+  const meta = getCurrentProfileMeta();
+  const uName = (window.state && window.state.userProfile && window.state.userProfile.name) || meta.name;
+  const uId = sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || meta.id);
+  banner.innerHTML = `<strong>Active User:</strong> ${uName} · <strong>ID:</strong> <code>${uId}</code> · <strong>Isolated Storage:</strong> <code>${getUserStorageKey(uId)}</code><br><small style="color:var(--muted);">Is ID ka data sirf is ID ke saath mehfooz rahega; doosray users ka data is mein shamil nahi hoga.</small>`;
+}
+
+const _origHydrateAboutUI = hydrateAboutUI;
+hydrateAboutUI = function() {
+  _origHydrateAboutUI();
+  const meta = getCurrentProfileMeta();
+  const nameEl = document.getElementById('userProfileNameInput');
+  const idEl = document.getElementById('userProfileIdInput');
+  const uName = (window.state && window.state.userProfile && window.state.userProfile.name) || meta.name;
+  const uId = sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || meta.id);
+  if (nameEl && document.activeElement !== nameEl) nameEl.value = uName;
+  if (idEl && document.activeElement !== idEl) idEl.value = uId;
+  renderUserProfileBanner();
+};
+
+
+function ensureAboutState() {
+  if (!window.state) return;
+  if (!window.state.devInfo || typeof window.state.devInfo !== 'object') {
+    window.state.devInfo = {
+      company: 'AL HAFIZ',
+      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      phone: '',
+      email: '',
+      location: ''
+    };
+  }
+  if (!Array.isArray(window.state.issueLogs)) {
+    window.state.issueLogs = [];
+  }
+}
+
+function saveDevInfo() {
+  ensureAboutState();
+  const pEl = document.getElementById('devPhoneInput');
+  const eEl = document.getElementById('devEmailInput');
+  const lEl = document.getElementById('devLocationInput');
+  window.state.devInfo = {
+    company: 'AL HAFIZ',
+    owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    phone: pEl ? pEl.value.trim() : (window.state.devInfo.phone || ''),
+    email: eEl ? eEl.value.trim() : (window.state.devInfo.email || ''),
+    location: lEl ? lEl.value.trim() : (window.state.devInfo.location || '')
+  };
+  state = window.state;
+  if (typeof touchAndPersist === 'function') {
+    touchAndPersist({ syncCloud: true, immediateCloud: false });
+  } else {
+    try { localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state)); } catch (e) {}
+  }
+}
+
+function buildDeveloperCardText() {
+  ensureAboutState();
+  const info = window.state.devInfo;
+  return [
+    'AL HAFIZ REGISTER — Developer & Support',
+    'Company / Developer: AL HAFIZ',
+    'Owner: H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    info.phone ? ('WhatsApp / Phone: ' + info.phone) : null,
+    info.email ? ('Email: ' + info.email) : null,
+    info.location ? ('Location: ' + info.location) : null
+  ].filter(Boolean).join('\n');
+}
+
+function copyDeveloperCard() {
+  const txt = buildDeveloperCardText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).catch(() => {});
+  }
+  if (typeof showToast === 'function') showToast('Developer & owner info copied!');
+}
+
+function openDevWhatsApp() {
+  ensureAboutState();
+  const rawPhone = (document.getElementById('devPhoneInput')?.value || window.state.devInfo.phone || '').replace(/[^0-9]/g, '');
+  const text = encodeURIComponent('Salam H.NISAR.A.D (AL HAFIZ), mujhe Al Hafiz Register ke hawale se rabta karna hai.');
+  const url = rawPhone ? `https://wa.me/${rawPhone}?text=${text}` : `https://wa.me/?text=${text}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function openDevEmail() {
+  ensureAboutState();
+  const email = (document.getElementById('devEmailInput')?.value || window.state.devInfo.email || '').trim();
+  const subject = encodeURIComponent('Al Hafiz Register — Support & Feedback');
+  const body = encodeURIComponent('Developer: AL HAFIZ\nOwner: H.NISAR.A.D (HAFIZ NISAR AHMED)\n\nDetails:\n');
+  window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
+}
+
+function logAppIssue() {
+  ensureAboutState();
+  const typeEl = document.getElementById('issueTypeSelect');
+  const descEl = document.getElementById('issueDescInput');
+  const desc = (descEl?.value || '').trim();
+  if (!desc) {
+    if (descEl) descEl.focus();
+    return;
+  }
+  window.state.issueLogs.unshift({
+    id: Date.now(),
+    category: typeEl ? typeEl.value : 'General',
+    message: desc,
+    createdAt: new Date().toLocaleString()
+  });
+  if (descEl) descEl.value = '';
+  state = window.state;
+  renderIssueLogs();
+  if (typeof touchAndPersist === 'function') {
+    touchAndPersist({ syncCloud: true, immediateCloud: true });
+  } else {
+    try { localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state)); } catch (e) {}
+  }
+  if (typeof showToast === 'function') showToast('Issue logged & saved!');
+}
+
+function deleteIssueLog(id) {
+  ensureAboutState();
+  window.state.issueLogs = window.state.issueLogs.filter(x => x.id !== id);
+  state = window.state;
+  renderIssueLogs();
+  if (typeof touchAndPersist === 'function') {
+    touchAndPersist({ syncCloud: true, immediateCloud: false });
+  }
+}
+
+function renderIssueLogs() {
+  ensureAboutState();
+  const listEl = document.getElementById('issueLogList');
+  if (!listEl) return;
+  const logs = window.state.issueLogs;
+  if (!logs.length) {
+    listEl.innerHTML = '<small style="color:var(--muted)">Abhi koi issue darj nahi hua.</small>';
+    return;
+  }
+  listEl.innerHTML = logs.map(item => `
+    <div class="exp-item">
+      <div>
+        <strong>${item.message}</strong>
+        <span class="badge-pill">${item.category}</span><br>
+        <small style="color:var(--muted)">${item.createdAt}</small>
+      </div>
+      <button type="button" class="btn-danger" onclick="deleteIssueLog(${item.id})">X</button>
+    </div>
+  `).join('');
+}
+
+function sendLatestIssueWhatsApp() {
+  ensureAboutState();
+  const rawPhone = (document.getElementById('devPhoneInput')?.value || window.state.devInfo.phone || '').replace(/[^0-9]/g, '');
+  const latest = window.state.issueLogs[0];
+  const msg = latest
+    ? `Al Hafiz Register Issue (${latest.category}): ${latest.message} [${latest.createdAt}]`
+    : 'Salam H.NISAR.A.D (AL HAFIZ), Al Hafiz Register ke hawale se feedback/masla share karna hai.';
+  const url = rawPhone
+    ? `https://wa.me/${rawPhone}?text=${encodeURIComponent(msg)}`
+    : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+function downloadIssueLog() {
+  ensureAboutState();
+  const payload = {
+    app: 'AL HAFIZ REGISTER',
+    developer: 'AL HAFIZ',
+    owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    exportedAt: new Date().toISOString(),
+    devInfo: window.state.devInfo,
+    issueLogs: window.state.issueLogs
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'al-hafiz-support-issues.json';
+  a.click();
+}
+
+function hydrateAboutUI() {
+  ensureAboutState();
+  const pEl = document.getElementById('devPhoneInput');
+  const eEl = document.getElementById('devEmailInput');
+  const lEl = document.getElementById('devLocationInput');
+  if (pEl && document.activeElement !== pEl) pEl.value = window.state.devInfo.phone || '';
+  if (eEl && document.activeElement !== eEl) eEl.value = window.state.devInfo.email || '';
+  if (lEl && document.activeElement !== lEl) lEl.value = window.state.devInfo.location || '';
+  renderIssueLogs();
+}
+
+setTimeout(hydrateAboutUI, 50);
 
 window.state = state;
 
@@ -3246,6 +3787,9 @@ function startNewMonthClean() {
  }
 }
 
+const _bootMeta = getCurrentProfileMeta();
+state = loadStateForProfile(_bootMeta);
+window.state = state;
 syncActiveDayWithToday(false);
  window.state = state;
  localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
@@ -3304,124 +3848,208 @@ applyTheme();
 applyLang();
 renderAll();
 </script>
-<!-- Firebase Cloud Sync, Analytics & App Connectivity Engine -->
-<script type="module">
- // Import the functions you need from the SDKs you need
- import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
- import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
- import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
- // TODO: Add SDKs for Firebase products that you want to use
- // https://firebase.google.com/docs/web/setup#available-libraries
+<script>
+function touchAndPersist(options = {}) {
+  const { syncCloud = true, immediateCloud = false, statusText = null } = options;
+  if (!window.state || typeof window.state !== 'object') return;
+  state = window.state;
+  state.lastModified = Date.now();
+  state.deviceStamp = state.deviceStamp || ('dev_' + Math.random().toString(36).slice(2, 9));
+  try {
+    const _pm = getCurrentProfileMeta();
+    const _pid = sanitizeProfileId((state.userProfile && state.userProfile.id) || _pm.id);
+    state.userProfile = { id: _pid, name: (state.userProfile && state.userProfile.name) || _pm.name || _pid };
+    const _uKey = getUserStorageKey(_pid);
+    localStorage.setItem(_uKey, JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_last_good_' + _pid, JSON.stringify(state));
+  } catch (e) {}
 
- // Your web app's Firebase configuration
- // For Firebase JS SDK v7.20.0 and later, measurementId is optional
- const firebaseConfig = {
- apiKey: "AIzaSyDqnVbKOZ1rbhQsaAm_7eOaUGBAD3HMPtc",
- authDomain: "al-hafiz-register.firebaseapp.com",
- projectId: "al-hafiz-register",
- storageBucket: "al-hafiz-register.firebasestorage.app",
- messagingSenderId: "671571846440",
- appId: "1:671571846440:web:13da587b1d495d98635c1d",
- measurementId: "G-SXSDVQ68CK"
- };
+  if (statusText) {
+    const statusEl = document.getElementById('cloudStatusMsg');
+    if (statusEl) statusEl.innerText = statusText;
+  }
 
- // Initialize Firebase
- const app = initializeApp(firebaseConfig);
- const analytics = getAnalytics(app);
- const db = getFirestore(app);
+  if (syncCloud && typeof window.cloudSyncSave === 'function') {
+    if (immediateCloud) {
+      window.cloudSyncSave(state, getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id))).then(res => {
+        const statusEl = document.getElementById('cloudStatusMsg');
+        if (statusEl && res) {
+          statusEl.innerText = res.ok
+            ? '✅ Saved locally & synced to Firebase (' + new Date().toLocaleTimeString() + ')'
+            : '💾 Saved locally on device (' + (res.msg || 'Offline/Cloud pending') + ')';
+        }
+      });
+    } else {
+      clearTimeout(window._autoCloudTimer);
+      window._autoCloudTimer = setTimeout(() => {
+        window.cloudSyncSave(window.state, getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id))).then(res => {
+          const statusEl = document.getElementById('cloudStatusMsg');
+          if (statusEl && res && res.ok) {
+            statusEl.innerText = '🔄 Auto-synced to Firebase (' + new Date().toLocaleTimeString() + ')';
+          }
+        });
+      }, 900);
+    }
+  }
+}
 
- window.firebaseApp = app;
- window.firebaseAnalytics = analytics;
- window.firebaseDb = db;
- window.firebaseConfigActive = firebaseConfig;
+// Wrap core mutators so every entry, cell edit, expense, delete, or clear is stamped and persisted
+const _origAddPartySafe = addParty;
+addParty = function(type) {
+  _origAddPartySafe(type);
+  touchAndPersist({ syncCloud: true, immediateCloud: false });
+};
 
- let unsubscribeLiveDoc = null;
- let lastCloudPushTime = 0;
+const _origUpdateCellSafe = updateCell;
+updateCell = function(type, id, idx, val) {
+  _origUpdateCellSafe(type, id, idx, val);
+  touchAndPersist({ syncCloud: true, immediateCloud: false });
+};
 
- window.trackFirebaseEvent = function(eventName, params = {}) {
- try {
- if (analytics && typeof logEvent === "function") {
- logEvent(analytics, eventName, {
- ...params,
- app_name: "Al Hafiz Register",
- measurement_id: firebaseConfig.measurementId
- });
- }
- if (typeof window.dataLayer !== "undefined" && Array.isArray(window.dataLayer)) {
- window.dataLayer.push({
- event: eventName,
- firebase_measurement_id: firebaseConfig.measurementId,
- ...params
- });
- }
- } catch (e) {
- // Ignore analytics errors offline
- }
- };
+const _origAddExpenseSafe = addExpense;
+addExpense = function() {
+  _origAddExpenseSafe();
+  touchAndPersist({ syncCloud: true, immediateCloud: false });
+};
 
- window.cloudSyncSave = async function(currentState, customKey = "al_hafiz_main") {
- if (!db) return { ok: false, msg: "Firestore not initialized" };
- try {
- lastCloudPushTime = Date.now();
- await setDoc(doc(db, "al_hafiz_registers", customKey), {
- appName: "Al Hafiz Register",
- projectId: firebaseConfig.projectId,
- measurementId: firebaseConfig.measurementId,
- updatedAt: new Date().toISOString(),
- data: currentState
- }, { merge: true });
- window.trackFirebaseEvent("cloud_sync_save", { doc_key: customKey });
- return { ok: true, msg: "Cloud saved" };
- } catch (e) {
- return { ok: false, msg: e.message || "Cloud save failed" };
- }
- };
+const _origDelExpenseSafe = delExpense;
+delExpense = function(id) {
+  _origDelExpenseSafe(id);
+  touchAndPersist({ syncCloud: true, immediateCloud: false });
+};
 
- window.cloudSyncLoad = async function(customKey = "al_hafiz_main") {
- if (!db) return { ok: false, msg: "Firestore not initialized" };
- try {
- const snap = await getDoc(doc(db, "al_hafiz_registers", customKey));
- if (snap.exists() && snap.data()?.data) {
- window.trackFirebaseEvent("cloud_sync_load", { doc_key: customKey });
- return { ok: true, data: snap.data().data, updatedAt: snap.data().updatedAt };
- }
- return { ok: false, msg: "No cloud record found" };
- } catch (e) {
- return { ok: false, msg: e.message || "Cloud load failed" };
- }
- };
+const _origDelPartySafe = delParty;
+delParty = function(type, id) {
+  _origDelPartySafe(type, id);
+  touchAndPersist({ syncCloud: true, immediateCloud: false });
+};
 
- window.startFirebaseLiveSync = function(customKey = "al_hafiz_main") {
- if (!db || typeof onSnapshot !== "function") return;
- if (unsubscribeLiveDoc) unsubscribeLiveDoc();
- try {
- unsubscribeLiveDoc = onSnapshot(doc(db, "al_hafiz_registers", customKey), (snap) => {
- if (!snap.exists()) return;
- const payload = snap.data();
- if (!payload || !payload.data) return;
- if (Date.now() - lastCloudPushTime < 2500) return;
+const _origClearZerosSafe = clearZeros;
+clearZeros = function(type) {
+  _origClearZerosSafe(type);
+  touchAndPersist({ syncCloud: true, immediateCloud: true });
+};
 
- const incomingStr = JSON.stringify(payload.data);
- const currentStr = JSON.stringify(window.state || {});
- if (incomingStr !== currentStr && typeof window.applyRemoteState === "function") {
- window.applyRemoteState(payload.data, payload.updatedAt);
- }
- }, (err) => {
- const statusEl = document.getElementById("cloudStatusMsg");
- if (statusEl && navigator.onLine) {
- statusEl.innerText = "ℹ️ Firebase listener: " + (err.message || "Offline/Permission check");
- }
- });
- } catch (e) {
- // Safe fallback
- }
- };
+const _origSaveAndResetWeekSafe = saveAndResetWeek;
+saveAndResetWeek = function() {
+  _origSaveAndResetWeekSafe();
+  touchAndPersist({ syncCloud: true, immediateCloud: true });
+};
 
- window.trackFirebaseEvent("app_loaded", { page: window.location.pathname || "/" });
- window.startFirebaseLiveSync("al_hafiz_main");
+const _origSaveSafe = save;
+save = function() {
+  window.state = state;
+  if (!state.lastModified) state.lastModified = Date.now();
+  try {
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_last_good', JSON.stringify(state));
+  } catch (e) {}
+  updateSummaryOnly();
+};
+
+// Override pushToCloud & pullFromCloud with timestamp-aware logic
+pushToCloud = async function() {
+  touchAndPersist({ syncCloud: true, immediateCloud: true, statusText: 'Saving to Firebase...' });
+};
+
+pullFromCloud = async function() {
+  const statusEl = document.getElementById('cloudStatusMsg');
+  if (typeof window.cloudSyncLoad !== 'function') {
+    if (statusEl) statusEl.innerText = 'Cloud module loading...';
+    return;
+  }
+  if (statusEl) statusEl.innerText = 'Checking Firebase Cloud...';
+  const res = await window.cloudSyncLoad(getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id)));
+  if (res.ok && res.data) {
+    const localTs = Number(state.lastModified || 0);
+    const remoteTs = Number(res.data.lastModified || 0);
+    if (remoteTs > 0 && localTs > remoteTs) {
+      // Local has newer changes — push local up instead of overwriting with older cloud data!
+      await window.cloudSyncSave(state, getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id)));
+      if (statusEl) statusEl.innerText = '✅ Your newer local entries were kept & pushed to Cloud!';
+      return;
+    }
+    window.applyRemoteState(res.data, res.updatedAt, true);
+    if (statusEl) statusEl.innerText = '✅ Restored from Firebase Cloud!';
+  } else {
+    if (statusEl) statusEl.innerText = 'ℹ️ ' + (res.msg || 'Using local device data');
+  }
+};
+
+window.applyRemoteState = function(remoteData, updatedAt, forceRestore = false) {
+  if (!remoteData || typeof remoteData !== 'object') return;
+
+  // Keep a safety backup of current local state before any remote merge
+  try {
+    localStorage.setItem('alhafiz_reg_backup_guard', JSON.stringify(window.state || state));
+  } catch (e) {}
+
+  const localTs = Number((window.state && window.state.lastModified) || state.lastModified || 0);
+  const remoteTs = Number(remoteData.lastModified || 0);
+
+  // Never let an older or equal remote snapshot overwrite newer local entries
+  if (!forceRestore && localTs > 0 && remoteTs <= localTs) {
+    return;
+  }
+
+  // Also guard against empty/stale remote payload wiping non-empty local data
+  const localHasData = ((window.state?.expenses?.length || 0) > 0) ||
+    (window.state?.suppliers?.some(s => (s.days || []).some(v => Number(v) > 0))) ||
+    (window.state?.customers?.some(c => (c.days || []).some(v => Number(v) > 0)));
+  const remoteHasData = ((remoteData?.expenses?.length || 0) > 0) ||
+    (remoteData?.suppliers?.some(s => (s.days || []).some(v => Number(v) > 0))) ||
+    (remoteData?.customers?.some(c => (c.days || []).some(v => Number(v) > 0)));
+
+  if (!forceRestore && localHasData && !remoteHasData) {
+    return;
+  }
+
+  state = {
+    ...state,
+    ...remoteData,
+    suppliers: Array.isArray(remoteData.suppliers) ? remoteData.suppliers : state.suppliers,
+    customers: Array.isArray(remoteData.customers) ? remoteData.customers : state.customers,
+    expenses: Array.isArray(remoteData.expenses) ? remoteData.expenses : state.expenses,
+    history: Array.isArray(remoteData.history) ? remoteData.history : state.history,
+    lastModified: remoteTs || Date.now()
+  };
+
+  syncActiveDayWithToday(false);
+  window.state = state;
+  try {
+    localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+    localStorage.setItem('alhafiz_reg_last_good', JSON.stringify(state));
+  } catch (e) {}
+  applyTheme();
+  applyLang();
+  renderAll();
+
+  const statusEl = document.getElementById('cloudStatusMsg');
+  if (statusEl) {
+    statusEl.innerText = '🔄 Synced newer cloud data' + (updatedAt ? ' (' + new Date(updatedAt).toLocaleTimeString() + ')' : '');
+  }
+};
+
+// Ensure latest local state is pushed before tab/page closes or hides
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    try {
+      state.lastModified = Date.now();
+      localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state));
+      localStorage.setItem('alhafiz_reg_last_good', JSON.stringify(state));
+      if (typeof window.cloudSyncSave === 'function') {
+        window.cloudSyncSave(state, getUserCloudDocKey(sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || getCurrentProfileMeta().id)));
+      }
+    } catch (e) {}
+  }
+});
+
+// Initialize timestamp if missing
+if (!state.lastModified) {
+  state.lastModified = Date.now();
+  try { localStorage.setItem('alhafiz_reg_v12', JSON.stringify(state)); } catch (e) {}
+}
+window.state = state;
 </script>
-<!-- End Firebase Cloud Sync, Analytics & App Connectivity Engine -->
 
-<div id="toastBanner" class="toast-banner"></div>
-</body>
-</html>
