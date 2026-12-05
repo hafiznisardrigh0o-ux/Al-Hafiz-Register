@@ -967,7 +967,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <header>
- <h1 id="appTitle">Al Hafiz Register <small style="font-size:0.68rem;opacity:0.9;">V14 · V 0.01</small></h1>
+ <h1 id="appTitle">Al Hafiz Register <small style="font-size:0.68rem;opacity:0.9;">V 0.02</small></h1>
  <div class="controls">
 <select id="langSelect" class="lang-select" onchange="changeLang()" title="Language">
 <option value="en">🌐 English</option>
@@ -1509,13 +1509,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  </div>
  <div class="aligned-box">
  <div class="aligned-label">Owner / Creator</div>
- <div class="aligned-value" style="font-size: 0.98rem; color: var(--text);">H.NISAR.A.D (HAFIZ NISAR AHMED)</div>
+ <div class="aligned-value" style="font-size: 0.98rem; color: var(--text);">Hafiz Nisar Ahmed Drigh · H.NISAR.A.D</div>
  <div class="aligned-sub">Founder & Dairy Register Architect</div>
  </div>
  <div class="aligned-box">
  <div class="aligned-label">Application</div>
  <div class="aligned-value" style="font-size: 1rem;">AL HAFIZ REGISTER</div>
- <div class="aligned-sub">Version 14 · V 0.01 (Web / PWA / Play Ready)</div>
+ <div class="aligned-sub">Version 0.02 (Web / PWA / Play Ready)</div>
  </div>
  </div>
  <div class="alert-box alert-good" style="margin-bottom: 0;">
@@ -1580,7 +1580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  • <strong>Local + Backup Protection:</strong> Aapka register data aapke browser/device storage aur backup files mein mehfooz rehta hai, aur timestamp + backup guard se nayi entries ko purane data se overwrite hone se bachaya jata hai.
  </div>
  <div class="alert-box" style="margin-bottom: 0;">
- • <strong>Ownership &amp; Transparency:</strong> Developed &amp; published by <strong>AL HAFIZ</strong> · Owner: <strong>H.NISAR.A.D (HAFIZ NISAR AHMED)</strong>. Aap kisi bhi waqt JSON/CSV backup download ya restore kar sakte hain.
+ • <strong>Ownership &amp; Transparency:</strong> Developed &amp; published by <strong>AL HAFIZ</strong> · Owner: <strong>Hafiz Nisar Ahmed Drigh · H.NISAR.A.D</strong>. Aap kisi bhi waqt JSON/CSV backup download ya restore kar sakte hain.
  </div>
  </div>
  <div class="card" style="border: 2px solid var(--primary);">
@@ -1592,7 +1592,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <strong>2. User Separation &amp; Privacy:</strong> Each user has a distinct Profile Name and isolated storage key (`alhafiz_user_&lt;id&gt;`) so one user's entries do not overwrite another user's business records. Users can export (JSON/CSV) or clear/reset their own data anytime.
  </div>
  <div class="alert-box alert-tip" style="margin-bottom:0;">
- <strong>3. Play Store Publishing Readiness:</strong> App includes <code>manifest.json</code>, offline/online <code>sw.js</code> service worker, responsive mobile layout, developer/owner attribution (<strong>AL HAFIZ</strong> · <strong>H.NISAR.A.D / HAFIZ NISAR AHMED</strong>), and issue reporting. When ready to publish on Google Play, host this Privacy Policy on a public HTTPS URL and complete the Play Console Data Safety form.
+ <strong>3. Play Store Publishing Readiness:</strong> App includes <code>manifest.json</code>, offline/online <code>sw.js</code> service worker, responsive mobile layout, developer/owner attribution (<strong>AL HAFIZ</strong> · <strong>Hafiz Nisar Ahmed Drigh · H.NISAR.A.D</strong>), and issue reporting. When ready to publish on Google Play, host this Privacy Policy on a public HTTPS URL and complete the Play Console Data Safety form.
  </div>
  </div>
 </div>
@@ -1863,7 +1863,7 @@ function changeLang() {
 function applyLang() {
  const t = i18n[state.lang] || i18n.en;
  document.getElementById('langSelect').value = state.lang;
- document.getElementById('appTitle').innerHTML = `${t.appTitle} <small style="font-size:0.68rem;opacity:0.9;">V14 · V 0.01</small>`;
+ document.getElementById('appTitle').innerHTML = `${t.appTitle} <small style="font-size:0.68rem;opacity:0.9;">V 0.02</small>`;
  document.getElementById('tabCoach').innerText = t.tabCoach;
  document.getElementById('tabAssistant').innerText = t.tabAssistant || '💼 Assistant';
  document.getElementById('tabBack').innerText = t.tabBack;
@@ -3136,7 +3136,7 @@ function getCurrentProfileMeta() {
     const existingId = sanitizeProfileId((window.state && window.state.userProfile && window.state.userProfile.id) || 'hafiz_nisar_main');
     meta = {
       id: existingId,
-      name: (window.state && window.state.userProfile && window.state.userProfile.name) || 'H.NISAR.A.D (AL HAFIZ)',
+      name: (window.state && window.state.userProfile && window.state.userProfile.name) || 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
       knownIds: [existingId]
     };
     try { localStorage.setItem('alhafiz_active_profile_v1', JSON.stringify(meta)); } catch (e) {}
@@ -3185,7 +3185,7 @@ function ensureSafeStateShape(obj, profileMeta) {
     },
     devInfo: (base.devInfo && typeof base.devInfo === 'object') ? base.devInfo : {
       company: 'AL HAFIZ',
-      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      owner: 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
       phone: '',
       email: '',
       location: ''
@@ -3305,7 +3305,7 @@ function createNewSeparateUser() {
     userProfile: { id: newId, name: newName },
     devInfo: {
       company: 'AL HAFIZ',
-      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      owner: 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
       phone: '',
       email: '',
       location: ''
@@ -3373,7 +3373,7 @@ function ensureAboutState() {
   if (!window.state.devInfo || typeof window.state.devInfo !== 'object') {
     window.state.devInfo = {
       company: 'AL HAFIZ',
-      owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+      owner: 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
       phone: '',
       email: '',
       location: ''
@@ -3391,7 +3391,7 @@ function saveDevInfo() {
   const lEl = document.getElementById('devLocationInput');
   window.state.devInfo = {
     company: 'AL HAFIZ',
-    owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    owner: 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
     phone: pEl ? pEl.value.trim() : (window.state.devInfo.phone || ''),
     email: eEl ? eEl.value.trim() : (window.state.devInfo.email || ''),
     location: lEl ? lEl.value.trim() : (window.state.devInfo.location || '')
@@ -3410,7 +3410,7 @@ function buildDeveloperCardText() {
   return [
     'AL HAFIZ REGISTER — Developer & Support',
     'Company / Developer: AL HAFIZ',
-    'Owner: H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    'Owner: Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
     info.phone ? ('WhatsApp / Phone: ' + info.phone) : null,
     info.email ? ('Email: ' + info.email) : null,
     info.location ? ('Location: ' + info.location) : null
@@ -3437,7 +3437,7 @@ function openDevEmail() {
   ensureAboutState();
   const email = (document.getElementById('devEmailInput')?.value || window.state.devInfo.email || '').trim();
   const subject = encodeURIComponent('Al Hafiz Register — Support & Feedback');
-  const body = encodeURIComponent('Developer: AL HAFIZ\nOwner: H.NISAR.A.D (HAFIZ NISAR AHMED)\n\nDetails:\n');
+  const body = encodeURIComponent('Developer: AL HAFIZ\nOwner: Hafiz Nisar Ahmed Drigh · H.NISAR.A.D\n\nDetails:\n');
   window.location.href = `mailto:${encodeURIComponent(email)}?subject=${subject}&body=${body}`;
 }
 
@@ -3516,7 +3516,7 @@ function downloadIssueLog() {
   const payload = {
     app: 'AL HAFIZ REGISTER',
     developer: 'AL HAFIZ',
-    owner: 'H.NISAR.A.D (HAFIZ NISAR AHMED)',
+    owner: 'Hafiz Nisar Ahmed Drigh · H.NISAR.A.D',
     exportedAt: new Date().toISOString(),
     devInfo: window.state.devInfo,
     issueLogs: window.state.issueLogs

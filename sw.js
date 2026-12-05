@@ -1,4 +1,4 @@
-const CACHE_NAME = 'al-hafiz-register-v0.01-v18-final-audit-zip';
+const CACHE_NAME = 'al-hafiz-register-v0.02-final';
 const ASSETS = [
   './',
   './index.html',
