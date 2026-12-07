@@ -1,9 +1,9 @@
 {
-  "name": "Al Hafiz Register",
-  "short_name": "Al Hafiz",
+  "name": "Al-Hafez Register V0.05",
+  "short_name": "Al-Hafez Reg",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f1f5f9",
+  "background_color": "#0b1220",
   "theme_color": "#0f766e",
-  "icons": []
+  "orientation": "portrait-primary"
 }
